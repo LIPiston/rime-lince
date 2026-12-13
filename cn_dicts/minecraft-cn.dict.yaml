@@ -6,7 +6,7 @@
 
 ---
 name: minecraft-cn
-version: "2026-12-06"
+version: "2026-12-13"
 sort: by_weight
 ...
 
@@ -1128,6 +1128,7 @@ sort: by_weight
 防止窒息	fang zhi zhi xi	100
 防止恶意破坏	fang zhi e yi po huai	100
 防御	fang yu	100
+防越片	fang yue pian	100
 防卫僵尸围城	fang wei jiang shi wei cheng	100
 房屋	fang wu	100
 房屋类型	fang wu lei xing	100
@@ -2430,6 +2431,7 @@ sort: by_weight
 团簇	tuan cu	100
 奶桶	nai tong	100
 奶牛	nai niu	100
+奶酪	nai lao	100
 奶酪洞穴	nai lao dong xue	100
 耐力	nai li	100
 耐久	nai jiu	100
@@ -4226,6 +4228,7 @@ sort: by_weight
 急速	ji su	100
 计算器	ji suan qi	100
 挤压	ji ya	100
+挤压伤害	ji ya shang hai	100
 基岩	ji yan	100
 基岩版	ji yan ban	100
 基岩版版本	ji yan ban ban ben	100
@@ -6253,6 +6256,7 @@ sort: by_weight
 成群生成	cheng qun sheng cheng	100
 诚挚的药水	cheng zhi de yao shui	100
 橙床	cheng chuang	100
+城市	cheng shi	100
 城市街区距离	cheng shi jie qu ju li	100
 成书	cheng shu	100
 成书本	cheng shu ben	100
@@ -6368,6 +6372,7 @@ sort: by_weight
 出口之眼	chu kou zhi yan	100
 初级红石电路	chu ji hong shi dian lu	100
 初级红石教程	chu ji hong shi jiao cheng	100
+除锈	chu xiu	100
 出生	chu sheng	100
 出生点	chu sheng dian	100
 出生点保护	chu sheng dian bao hu	100
@@ -7081,7 +7086,9 @@ sort: by_weight
 刷新	shua xin	100
 刷雪	shua xue	100
 刷雪机	shua xue ji	100
+刷沙	shua sha	100
 刷沙机	shua sha ji	100
+刷沙子	shua sha zi	100
 刷石	shua shi	100
 刷石机	shua shi ji	100
 刷肉	shua rou	100
