@@ -3,11 +3,9 @@
 
 LIPiston 维护的 Rime 中文输入方案。
 
-> **项目来源与迁移说明**：Lince 是西班牙语和葡萄牙语中“猞猁”的意思，对应英语的 *lynx*。本项目从 [rime-ice（雾凇拼音）](https://github.com/iDvel/rime-ice) 分支出来，是在原项目基础上进行独立修改、功能扩展和持续维护的衍生版本，并非雾凇拼音官方发行版。项目准备迁移到独立仓库 [LIPiston/rime-lince](https://github.com/LIPiston/rime-lince)，后续会在此基础上同步上游词库、修复和兼容的功能更新，同时保留原项目及第三方贡献的来源、版权和许可说明。
+> **项目来源**：Lince 是西班牙语和葡萄牙语中“猞猁”的意思，对应英语的 *lynx*。本项目从原始上游 [rime-ice（雾凇拼音）](https://github.com/iDvel/rime-ice) 分支发展而来，是在原项目基础上独立修改、扩展和维护的衍生版本，并非雾凇拼音官方发行版。猞猁拼音现由独立仓库 [LIPiston/rime-lince](https://github.com/LIPiston/rime-lince) 承载；上游词库、修复和功能会按猞猁拼音的配置、项目结构与发布方式逐项适配，并保留原项目及第三方内容的来源、版权和许可说明。
 
-**[功能输入与快捷键速查](others/docs/功能速查.md)**：全拼和双拼都可输入 **`uhelp`**，在候选窗查看日期时间、`uU` 拆字、计算器等功能的触发词和常用快捷键，按 `-` / `=` 翻页、Esc 退出。全拼 `vhelp` / `vlist`、双拼 `Vhelp` / `Vlist` 专门查看 v/V 模式的字符变体和符号分类，例如 `vsj` 是时间符号，`sj` 才是全拼的当前时间。更新配置后需重新部署。
-
-原本的[readme](README-original.md)
+**[文档中心](others/docs/README.md)** | **[功能输入与快捷键速查](others/docs/Feature-Reference.md)**：全拼和双拼都可输入 **`uhelp`**，在候选窗查看日期时间、`uU` 拆字、计算器等功能的触发词和常用快捷键，按 `-` / `=` 翻页、Esc 退出。全拼 `vhelp` / `vlist`、双拼 `Vhelp` / `Vlist` 专门查看 v/V 模式的字符变体和符号分类，例如 `vsj` 是时间符号，`sj` 才是全拼的当前时间。更新配置后需重新部署。
 
 默认翻页键是退格键前面的`- =`
 
@@ -41,80 +39,37 @@ LIPiston 维护的 Rime 中文输入方案。
 Android MT 管理器、Linux、macOS 和 Git Bash：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/helper.sh | sh
+curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/script/helper.sh | sh
 ```
 
 Windows PowerShell：
 
 ```powershell
-irm https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/helper.ps1 | iex
+irm https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/script/helper.ps1 | iex
 ```
 
 也可以直接指定操作：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/helper.sh | sh -s -- --install
-curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/helper.sh | sh -s -- --grammar
-curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/helper.sh | sh -s -- --version
+curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/script/helper.sh | sh -s -- --install
+curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/script/helper.sh | sh -s -- --grammar
+curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/script/helper.sh | sh -s -- --version
 ```
 
 请在 Rime 用户文件夹中运行。配置助手会保留自定义补丁、自定义短语、语言模型、用户词库和 `build/`，更新或下载完成后请重新部署 Rime。没有 `.git` 的普通用户目录使用配置助手；Git 管理的目录请使用 `git pull` 更新。
 
 ### 语言模型 / 语法模型
 
-语法模型可以让长句候选更自然。默认推荐使用[万象语法模型](https://github.com/amzxyz/RIME-LMDG/releases/tag/LTS)，也可以选择[现代汉语常用语库 / 华宇语言模型](https://github.com/boomker/rime-fast-xhup/releases/tag/v1.0.0)。
-
-在 Rime 用户文件夹运行脚本，下载 `.gram` 并生成对应的 `<方案名>.custom.yaml`，然后重新部署 Rime。
-
-Unix-like / Git Bash：
+语法模型可以让长句候选更自然。配置助手已经包含语言模型下载与配置功能；在 Rime 用户文件夹中运行：
 
 ```bash
-curl -sL https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/get-grammar-bash.sh | bash
+curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/script/helper.sh | sh -s -- --grammar
 ```
-
-脚本会从当前终端读取选项，因此可直接使用上面的命令；不要将额外输入再管道给 `bash`。
 
 Windows PowerShell：
 
 ```powershell
-irm https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/get-grammar-powershell.ps1 | iex
+irm https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/script/helper.ps1 | iex
 ```
 
-默认会配置 `rime_ice.custom.yaml`。如果要给双拼方案配置，可以传入方案名：
-
-```bash
-bash others/get-grammar-bash.sh double_pinyin_flypy
-```
-
-```powershell
-powershell -ExecutionPolicy Bypass -File others/get-grammar-powershell.ps1 double_pinyin_flypy
-```
-
-脚本会询问是否启用拼音纠错（如 `ign` → `ing`）。Fcitx5-Android 用户建议选择开启；其他平台可按需开启，不会默认强制开启。
-
-脚本生成的配置会覆盖对应的 `<方案名>.custom.yaml`，并先创建 `.bak.时间戳` 备份。生成的配置默认使用更稳的模型参数。开启拼音纠错后会额外写入 `"translator/enable_correction": true`：
-
-```yaml
-patch:
-  # 启用拼音纠错（如 ign → ing），Fcitx5-Android 用户建议开启
-  "translator/enable_correction": true
-  grammar:
-    language: wanxiang-lts-zh-hans
-    collocation_max_length: 6
-    collocation_min_length: 3
-    collocation_penalty: -14
-    non_collocation_penalty: -6
-    weak_collocation_penalty: -100
-    rear_penalty: -20
-  translator/contextual_suggestions: false
-  translator/max_homophones: 8
-  translator/max_homographs: 8
-```
-
-Fcitx5-Android 用户如果没有运行脚本，也可以把下面这段补丁加到对应方案的 `<方案名>.custom.yaml`：
-
-```yaml
-patch:
-  # 启用拼音纠错（如 ign → ing），建议保持 true
-  "translator/enable_correction": true
-```
+下载时可选择万象或华宇语言模型，并可指定双拼方案。helper 会先备份已有的 `<方案名>.custom.yaml`，再写入语言模型配置。

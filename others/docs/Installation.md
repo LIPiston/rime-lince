@@ -1,14 +1,16 @@
 # 安装指南
 
+本文介绍猞猁拼音的运行要求、安装和更新方式，以及不同平台的配置方法。
+
+[文档中心](README.md) | [功能输入与快捷键速查](Feature-Reference.md) | [仓库文件说明](Repository-Guide.md) | [上游更新与适配](Upstream-Integration.md)
+
 - [要求](#要求)
 - [安装](#安装)
   - [手动安装](#手动安装)
   - [东风破 plum](#东风破-plum)
   - [Git 安装](#git-安装)
-  - [仓输入法 Hamster](#仓输入法-hamster)
   - [Arch Linux](#arch-linux)（AUR）
   - [Fcitx5.js](#fcitx5js)
-  - [无法使用 lua 的客户端（e.g. Fcitx4）](#linux-fcitx4-或其他无法使用-lua-的客户端)
   - [Fcitx For Android](#fcitx-for-android)
 
 ## 要求
@@ -31,22 +33,22 @@
 
 ### helper 在线安装与更新
 
-`others/helper.sh` 和 `others/helper.ps1` 提供一个简单的配置助手，菜单包含安装/更新配置、下载语言模型和查看当前版本。脚本以当前目录作为 Rime 用户目录，因此可以直接在手机文件管理器或终端进入 Rime 用户目录后运行。
+`others/script/helper.sh` 和 `others/script/helper.ps1` 提供一个简单的配置助手，菜单包含安装/更新配置、下载语言模型和查看当前版本。脚本以当前目录作为 Rime 用户目录，因此可以直接在手机文件管理器或终端进入 Rime 用户目录后运行。
 
 Unix-like、Linux、macOS、Git Bash 或 Android shell：
 
 ```bash
 cd /path/to/rime
-curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/helper.sh | sh
+curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/script/helper.sh | sh
 ```
 
 也可以指定目录，或直接执行某一项：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/helper.sh \
+curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/script/helper.sh \
   | RIME_DIR=/path/to/rime sh -s -- --install
-sh others/helper.sh --grammar double_pinyin_flypy
-sh others/helper.sh --version
+sh others/script/helper.sh --grammar double_pinyin_flypy
+sh others/script/helper.sh --version
 ```
 
 在 Android 的 MT 管理器中可直接使用第一条命令，或先下载 `helper.sh` 再运行 `sh helper.sh --install`。脚本只依赖 POSIX shell、`curl`/`wget` 以及 `tar`/`unzip` 中的一组工具。
@@ -55,7 +57,7 @@ Windows PowerShell：
 
 ```powershell
 Set-Location C:\path\to\rime
-irm https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/helper.ps1 | iex
+irm https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/script/helper.ps1 | iex
 ```
 
 更新配置时，helper 不删除本地文件，并保留 `*.custom.yaml`、`custom_phrase.txt`、`.gram`、用户数据库和 `build/`。更新完成后需要重新部署 Rime。项目版本来自 `others/version`；实际安装的提交记录在用户目录根部的 `.rime-lince-installed-revision`，helper 也能读取旧版 `.rime-ice-installed-revision`，因此没有 `.git` 目录也可以判断更新状态。GitHub API 限流时会尝试提交 Atom 源；两者都不可用时仍可下载分支内容，但会把提交记录标记为未知。
@@ -202,14 +204,6 @@ plum_legacy=1 bash rime-install iDvel/rime-ice@2024.05.21:others/recipes/full
 
 </details>
 
-<details><summary>℞ 移除所有 lua 依赖</summary>
-
-```bash
-plum_legacy=1 bash rime-install LIPiston/rime-lince:others/recipes/no_lua_schema
-```
-
-</details>
-
 ### Git 安装
 
 您如果熟悉 git 常用操作，可以使用 git clone 命令将本仓库克隆到对应前端的用户目录。由于本库提交历史较多且更改频繁，添加 `--depth` 参数可以显著减少传输体积。
@@ -223,14 +217,6 @@ git pull
 ```
 
 通过 checkout 命令，您也可以实现更新部分文件的效果。
-
-### 仓输入法 Hamster
-
-参考 [如何导入 Rime 输入方案](https://github.com/imfuxiao/Hamster/wiki/%E5%A6%82%E4%BD%95%E5%AF%BC%E5%85%A5%22%E9%9B%BE%E6%B7%9E%E6%8B%BC%E9%9F%B3%E8%BE%93%E5%85%A5%E6%96%B9%E6%A1%88%22)
-
-仓输入法目前已内置相关 Rime 方案，具体支持情况以客户端版本为准。
-
-使用九宫格，需要同时启用九宫格方案（输入方案设置）和九宫格布局（键盘设置 - 键盘布局 - 中文 9 键）。
 
 ### Arch Linux
 
@@ -274,16 +260,6 @@ patch:
 
 在 Release 界面，下载 fcitx5_rime_js-rime_ice.zip，将配置 zip 目标指向此压缩包即可。
 
-### Linux Fcitx4 或其他无法使用 lua 的客户端
-
-1. 完整安装猞猁拼音后，再使用 Plum 配方安装无 Lua 配置：
-
-```bash
-plum_legacy=1 bash rime-install LIPiston/rime-lince:others/recipes/no_lua_schema
-```
-
-2. 或者手动将 `others/no_lua_schema/` 目录下的文件粘贴并替换用户目录下文件。
-
 ### Fcitx For Android
 
 先下载并安装 `Fcitx For Android app` + `plugin.rime`：
@@ -294,3 +270,9 @@ plum_legacy=1 bash rime-install LIPiston/rime-lince:others/recipes/no_lua_schema
 4. 文件夹若不存在 `rime` 目录，新建名为 `rime` 的文件夹；如果存在，首次安装请清空该文件夹，后续更新不需要清空。
 5. 解压、替换压缩包里面的所有内容到 `rime` 目录下
 6. 返回主界面，点击 `Reload Config`，部署完成后，点击 `🌐`，切换为 Rime。
+
+## 相关主题
+
+- 安装后查询输入入口：参阅[功能输入与快捷键速查](Feature-Reference.md)。
+- 查看配置文件用途：参阅[仓库文件说明](Repository-Guide.md)。
+- 返回[文档中心](README.md)浏览全部项目文档。
