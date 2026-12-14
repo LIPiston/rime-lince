@@ -27,7 +27,6 @@ bash others/script/lint/run.sh all
 make -C others/script lint-yaml
 make -C others/script lint-lua
 make -C others/script lint
-make -C others/script smoke
 ```
 
 ## Notes
@@ -41,7 +40,3 @@ make -C others/script smoke
   with a repository-local configuration derived from the librime-lua globals
   currently used by this repository. The syntax check uses `$LUAC` when set,
   otherwise it prefers `luac5.5`, then `luac5.4`, then `luac`.
-- `lua-format-check` is reserved for a later stage.
-- `smoke` mirrors the current CI smoke invocation and runs
-  `bash ./others/script/smoke/run.sh rime_ice` through Make.
-- GitHub Actions are intentionally not changed in this stage.

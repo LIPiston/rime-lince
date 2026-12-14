@@ -247,11 +247,6 @@ run_lua_lint() {
   return 1
 }
 
-run_lua_format_check() {
-  log_warn 'lua-format-check is not enabled yet'
-  return 1
-}
-
 run_all() {
   run_yaml_lint
   run_lua_lint
@@ -264,7 +259,6 @@ Usage: bash others/script/lint/run.sh <command>
 Commands:
   yaml-lint
   lua-lint
-  lua-format-check
   all
 EOF
 }
@@ -277,9 +271,6 @@ main() {
       ;;
     lua-lint)
       run_lua_lint
-      ;;
-    lua-format-check)
-      run_lua_format_check
       ;;
     all)
       run_all

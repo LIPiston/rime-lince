@@ -39,80 +39,37 @@ LIPiston 维护的 Rime 中文输入方案。
 Android MT 管理器、Linux、macOS 和 Git Bash：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/helper.sh | sh
+curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/script/helper.sh | sh
 ```
 
 Windows PowerShell：
 
 ```powershell
-irm https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/helper.ps1 | iex
+irm https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/script/helper.ps1 | iex
 ```
 
 也可以直接指定操作：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/helper.sh | sh -s -- --install
-curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/helper.sh | sh -s -- --grammar
-curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/helper.sh | sh -s -- --version
+curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/script/helper.sh | sh -s -- --install
+curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/script/helper.sh | sh -s -- --grammar
+curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/script/helper.sh | sh -s -- --version
 ```
 
 请在 Rime 用户文件夹中运行。配置助手会保留自定义补丁、自定义短语、语言模型、用户词库和 `build/`，更新或下载完成后请重新部署 Rime。没有 `.git` 的普通用户目录使用配置助手；Git 管理的目录请使用 `git pull` 更新。
 
 ### 语言模型 / 语法模型
 
-语法模型可以让长句候选更自然。默认推荐使用[万象语法模型](https://github.com/amzxyz/RIME-LMDG/releases/tag/LTS)，也可以选择[现代汉语常用语库 / 华宇语言模型](https://github.com/boomker/rime-fast-xhup/releases/tag/v1.0.0)。
-
-在 Rime 用户文件夹运行脚本，下载 `.gram` 并生成对应的 `<方案名>.custom.yaml`，然后重新部署 Rime。
-
-Unix-like / Git Bash：
+语法模型可以让长句候选更自然。配置助手已经包含语言模型下载与配置功能；在 Rime 用户文件夹中运行：
 
 ```bash
-curl -sL https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/get-grammar-bash.sh | bash
+curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/script/helper.sh | sh -s -- --grammar
 ```
-
-脚本会从当前终端读取选项，因此可直接使用上面的命令；不要将额外输入再管道给 `bash`。
 
 Windows PowerShell：
 
 ```powershell
-irm https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/get-grammar-powershell.ps1 | iex
+irm https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/script/helper.ps1 | iex
 ```
 
-默认会配置 `rime_ice.custom.yaml`。如果要给双拼方案配置，可以传入方案名：
-
-```bash
-bash others/get-grammar-bash.sh double_pinyin_flypy
-```
-
-```powershell
-powershell -ExecutionPolicy Bypass -File others/get-grammar-powershell.ps1 double_pinyin_flypy
-```
-
-脚本会询问是否启用拼音纠错（如 `ign` → `ing`）。Fcitx5-Android 用户建议选择开启；其他平台可按需开启，不会默认强制开启。
-
-脚本生成的配置会覆盖对应的 `<方案名>.custom.yaml`，并先创建 `.bak.时间戳` 备份。生成的配置默认使用更稳的模型参数。开启拼音纠错后会额外写入 `"translator/enable_correction": true`：
-
-```yaml
-patch:
-  # 启用拼音纠错（如 ign → ing），Fcitx5-Android 用户建议开启
-  "translator/enable_correction": true
-  grammar:
-    language: wanxiang-lts-zh-hans
-    collocation_max_length: 6
-    collocation_min_length: 3
-    collocation_penalty: -14
-    non_collocation_penalty: -6
-    weak_collocation_penalty: -100
-    rear_penalty: -20
-  translator/contextual_suggestions: false
-  translator/max_homophones: 8
-  translator/max_homographs: 8
-```
-
-Fcitx5-Android 用户如果没有运行脚本，也可以把下面这段补丁加到对应方案的 `<方案名>.custom.yaml`：
-
-```yaml
-patch:
-  # 启用拼音纠错（如 ign → ing），建议保持 true
-  "translator/enable_correction": true
-```
+下载时可选择万象或华宇语言模型，并可指定双拼方案。helper 会先备份已有的 `<方案名>.custom.yaml`，再写入语言模型配置。

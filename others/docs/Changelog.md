@@ -6,6 +6,15 @@
 
 ---
 
+## 2026-12-14
+
+- ⚠️ chore：移除 Go 词库处理工具及其专用输入数据，不再提供 `make build`。词库、中英混输和 OpenCC 映射继续跟随 rime-ice 上游成品文件。
+- ci：移除测试工作流和 smoke 测试框架。保留本地 YAML、Lua 检查，以及词库更新和发布工作流；功能改动在本地客户端验证后提交。
+- chore：配置助手移至 `others/script/helper.sh` 和 `others/script/helper.ps1`，更新安装配方和文档入口；移除已由助手覆盖的独立语法模型下载脚本。
+- chore：移除 Hamster 专用补丁、安装说明和未被方案引用的 iRime 九键预编辑脚本，保留中文九键方案。
+
+---
+
 *2026.06.03 Release*
 
 ## 2026-05-30
