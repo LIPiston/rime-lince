@@ -71,6 +71,7 @@ engine:
   translators:
     - punct_translator
     - script_translator
+    - lua_translator@*usage_help         # uhelp 使用帮助
     - lua_translator@*date_translator    # 时间、日期、星期
     - lua_translator@*lunar              # 农历
     - lua_translator@*uuid               # UUID
@@ -301,6 +302,7 @@ radical_reverse_lookup:
 recognizer:
   import_preset: default                # 从 default.yaml 继承通用的
   patterns:                             # 再增加方案专有的：
+    usage_help: "^uhelp$"              # 使用帮助，与 Vhelp 符号索引分开
     punct: "^V([0-9]|10|[A-Za-z]+)$"    # 响应 symbols_caps_v.yaml 的 symbols
     radical_lookup: "^uU[a-z]+$"        # 响应部件拆字的反查，触发前缀与 radical_lookup/prefix 匹配
     unicode: "^U[a-f0-9]+"              # 脚本将自动获取第 2 个字符 U 作为触发前缀，响应 lua_translator@*unicode，输出 Unicode 字符

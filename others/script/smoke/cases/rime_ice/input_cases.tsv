@@ -1,3 +1,26 @@
+# 使用帮助：验证实际候选、注释、翻页、退出，以及与 v 模式的区别。
+使用帮助：全拼日期	rime_ice	uhelp{space}	rq
+使用帮助：全拼时间	rime_ice	uhelp{2}	sj
+使用帮助：全拼日期时间	rime_ice	uhelp{3}	dt
+使用帮助：说明文字	rime_ice	uhelp{Control+Shift+Return}	〔当前日期〕
+使用帮助：翻页	rime_ice	uhelp{equal}{space}	rqzh
+使用帮助：返回上一页	rime_ice	uhelp{equal}{minus}{space}	rq
+使用帮助：退出后输入	rime_ice	uhelp{Escape}nihao{space}	你好
+使用帮助：时间仍可用	rime_ice	sj{space}	@regex:^commit: [0-9]{2}:[0-9]{2}$
+使用帮助：时间符号保持原样	rime_ice	vsj{space}	㍘
+使用帮助：符号索引保持原样	rime_ice	vhelp{space}	va-Z(字母变体)
+使用帮助：自然码	double_pinyin	uhelp{space}	date
+使用帮助：智能ABC	double_pinyin_abc	uhelp{space}	date
+使用帮助：微软	double_pinyin_mspy	uhelp{space}	date
+使用帮助：搜狗	double_pinyin_sogou	uhelp{space}	date
+使用帮助：紫光	double_pinyin_ziguang	uhelp{space}	date
+使用帮助：拼音加加	double_pinyin_jiajia	uhelp{space}	date
+使用帮助：小鹤日期	double_pinyin_flypy	uhelp{space}	date
+使用帮助：小鹤时间	double_pinyin_flypy	uhelp{2}	time
+使用帮助：小鹤日期时间	double_pinyin_flypy	uhelp{3}	datetime
+使用帮助：双拼翻页	double_pinyin_flypy	uhelp{equal}{space}	datezh
+使用帮助：双拼符号索引保持原样	double_pinyin_flypy	Vhelp{space}	Va-Z(字母变体)
+
 # ------------------
 # 方案：rime_ice
 # ------ 基础 ------

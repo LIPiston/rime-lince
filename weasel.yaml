@@ -261,7 +261,7 @@ preset_color_schemes:
     hilited_candidate_shadow_color: 0xDDDDDD # 阴影
     # 候选框配色
     shadow_color: 0xDDDDDD
-  
+
   wechat_dark:
     name: '微信键盘_深色 / WeChat-keyboard_dark' # 配色取自微信键盘
     back_color: 0xC85D5D5D #设置输入条的背景色，色值是按照 BGR 的形式 16 进制填写
