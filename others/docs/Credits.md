@@ -4,6 +4,13 @@
 
 [文档中心](README.md) | [仓库文件说明](Repository-Guide.md) | [更新日志](Changelog.md) | [上游更新与适配](Upstream-Integration.md)
 
+项目作者（按署名顺序）：
+
+1. [Dvel](https://github.com/iDvel)：原始上游 [rime-ice（雾凇拼音）](https://github.com/iDvel/rime-ice) 作者。
+2. [LIPiston](https://github.com/LIPiston)：[rime-lince（猞猁拼音）](https://github.com/LIPiston/rime-lince) 作者及维护者。
+
+各第三方方案、词库和脚本保留其原有作者、版权与许可信息。
+
 字表和词库：
 
 - [通用规范汉字表](https://github.com/iDvel/The-Table-of-General-Standard-Chinese-Characters)（by 中华人民共和国教育部）8K 常用汉字

@@ -69,7 +69,7 @@ body:
       description: 请选择你在使用的，或者此 issue 涉及的主要输入方案
       options:
         - '-- 请选择 --'
-        - 猞猁拼音 全拼 rime_ice
+        - 猞猁拼音 全拼 rime-lince
         - 小鹤双拼 double_pinyin_flypy
         - 智能 ABC double_pinyin_abc
         - 微软双拼 double_pinyin_mspy
@@ -86,7 +86,7 @@ body:
     id: step_to_reproduce
     attributes:
       label: 复现办法和预期行为
-      description: 重现该问题的办法，雾凇在你预期中应当如何行为
+      description: 重现该问题的办法，猞猁拼音在你预期中应当如何行为
       value: |
         1.
         2.
@@ -101,7 +101,7 @@ body:
     id: config
     attributes:
       label: 自定义配置
-      description: 如果你对雾凇进行了修改或者打了补丁，请在此处提供你的自定义配置
+      description: 如果你对猞猁拼音进行了修改或者打了补丁，请在此处提供你的自定义配置
       placeholder: |
         你可以将自定义文件打包为 zip（请不要包含 build 文件夹和 userdb 文件夹），拖放到此处。
 

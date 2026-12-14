@@ -1,7 +1,7 @@
 # 猞猁拼音（rime-lince）
 ![alt text](others/demo-lipiston.png)
 
-LIPiston 维护的 Rime 中文输入方案。
+Rime 中文输入方案。第一作者：[Dvel](https://github.com/iDvel)（原始上游 rime-ice 作者）；第二作者：[LIPiston](https://github.com/LIPiston)（猞猁拼音维护者）。
 
 > **项目来源**：Lince 是西班牙语和葡萄牙语中“猞猁”的意思，对应英语的 *lynx*。本项目从原始上游 [rime-ice（雾凇拼音）](https://github.com/iDvel/rime-ice) 分支发展而来，是在原项目基础上独立修改、扩展和维护的衍生版本，并非雾凇拼音官方发行版。猞猁拼音现由独立仓库 [LIPiston/rime-lince](https://github.com/LIPiston/rime-lince) 承载；上游词库、修复和功能会按猞猁拼音的配置、项目结构与发布方式逐项适配，并保留原项目及第三方内容的来源、版权和许可说明。
 
@@ -19,7 +19,7 @@ LIPiston 维护的 Rime 中文输入方案。
 
 ## HOW-TO-USE
 
-如果你需要完整使用猞猁拼音，请将整个 `full.zip` 解压到 Rime 用户文件夹。猞猁拼音保留了 `rime_ice` 方案 ID、词典文件名和相关文件名，方便从 rime-ice 平滑迁移；如果与已有配置冲突，建议先备份用户文件夹，再导入完整压缩包。
+如果你需要完整使用猞猁拼音，请先备份 Rime 用户文件夹，再将整个 `full.zip` 解压到该目录并重新部署。项目和全拼方案 ID 统一使用 `rime-lince`，主方案与主词典文件分别为 `rime-lince.schema.yaml`、`rime-lince.dict.yaml`。从旧 `rime_ice` 配置升级时，需要迁移自定义补丁、方案列表和用户词库设置，详见[旧 ID 迁移说明](others/docs/Installation.md#从旧-rime_ice-id-迁移)。
 
 ### 用户文件夹路径
 
