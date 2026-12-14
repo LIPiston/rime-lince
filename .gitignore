@@ -21,4 +21,6 @@ rime_patch
 *.gram
 .env
 
+.rime-ice-installed-revision
+
 .zcode/

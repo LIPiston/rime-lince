@@ -1,0 +1,328 @@
+#!/bin/sh
+# 支持 Android/MT 管理器、Linux、macOS、Git Bash；也可通过 curl | sh 运行。
+# 用一个完整的复合命令读取脚本，避免更新 helper 自身时影响尚未执行的代码。
+(
+set -eu
+REPO=${RIME_REPO:-LIPiston/rime-ice}
+BRANCH=${RIME_BRANCH:-main}
+RIME_DIR=${RIME_DIR:-$PWD}
+WORK=''
+STATE='.rime-ice-installed-revision'
+API_URL=${RIME_API_URL:-https://api.github.com/repos/$REPO/commits/$BRANCH}
+ATOM_URL=${RIME_ATOM_URL:-https://github.com/$REPO/commits/$BRANCH.atom}
+ARCHIVE_BASE_URL=${RIME_ARCHIVE_BASE_URL:-https://github.com/$REPO/archive}
+
+fail() { printf '错误：%s\n' "$*" >&2; exit 1; }
+cleanup() { if [ -n "$WORK" ]; then rm -rf "$WORK"; fi; }
+trap cleanup 0
+trap 'exit 130' INT
+trap 'exit 143' TERM
+
+# 不依赖 Bash、Python、jq 或 Git。MT 自带工具缺失时给出明确提示。
+download() {
+  if command -v curl >/dev/null 2>&1; then
+    curl -fsSL --retry 2 --connect-timeout 20 -o "$2" "$1"
+  elif command -v wget >/dev/null 2>&1; then
+    wget -O "$2" "$1"
+  else
+    fail '需要 curl 或 wget，请在 MT 终端启用这些工具或使用 Termux。'
+  fi
+}
+
+valid_sha() { printf '%s\n' "$1" | LC_ALL=C grep -Eq '^[0-9a-f]{40}$'; }
+remote_revision() (
+  revision=''
+  if command -v curl >/dev/null 2>&1; then
+    revision=$(curl -fsSL --connect-timeout 10 --max-time 30 \
+      -A 'rime-ice-helper/1.0' -H 'Accept: application/vnd.github.sha' "$API_URL" 2>/dev/null) || revision=''
+  elif command -v wget >/dev/null 2>&1; then
+    revision=$(wget -qO- --timeout=30 --header='Accept: application/vnd.github.sha' "$API_URL" 2>/dev/null) || revision=''
+  fi
+  if valid_sha "$revision"; then
+    printf '%s\n' "$revision"
+    exit 0
+  fi
+
+  # GitHub API 有匿名请求限额；提交 Atom 源不需要 API 配额。
+  if command -v curl >/dev/null 2>&1; then
+    atom=$(curl -fsSL --connect-timeout 10 --max-time 30 -A 'rime-ice-helper/1.0' "$ATOM_URL" 2>/dev/null) || exit 1
+  elif command -v wget >/dev/null 2>&1; then
+    atom=$(wget -qO- --timeout=30 "$ATOM_URL" 2>/dev/null) || exit 1
+  else
+    exit 1
+  fi
+  revision=$(printf '%s\n' "$atom" | sed -n 's#.*Grit::Commit/\([0-9a-f][0-9a-f]*\).*#\1#p' | head -n 1)
+  valid_sha "$revision" || exit 1
+  printf '%s\n' "$revision"
+)
+
+local_revision() (
+  if [ -f "$RIME_DIR/$STATE" ]; then
+    revision=$(head -n 1 "$RIME_DIR/$STATE")
+    if valid_sha "$revision"; then printf '%s\n' "$revision"; else printf '未知（安装记录不完整）\n'; fi
+  elif [ -e "$RIME_DIR/.git" ] && command -v git >/dev/null 2>&1; then
+    git -C "$RIME_DIR" rev-parse HEAD 2>/dev/null || printf '未知\n'
+  else
+    printf '未知（尚无安装记录）\n'
+  fi
+)
+
+show_version() {
+  if [ -f "$RIME_DIR/others/version" ]; then
+    printf '项目版本：%s\n' "$(head -n 1 "$RIME_DIR/others/version")"
+  else
+    printf '项目版本：未知\n'
+  fi
+  local_rev=$(local_revision)
+  printf '本地提交：%s\n' "$local_rev"
+  if [ -e "$RIME_DIR/.git" ] && command -v git >/dev/null 2>&1; then
+    if [ -n "$(git -C "$RIME_DIR" status --porcelain --untracked-files=no 2>/dev/null)" ]; then
+      printf '工作区：有本地修改，提交号不能代表全部文件\n'
+    fi
+  fi
+  if latest=$(remote_revision 2>/dev/null); then
+    printf '远端提交：%s\n' "$latest"
+    if [ "$local_rev" = "$latest" ]; then
+      printf '状态：本地记录与远端一致（未校验本地文件）\n'
+    elif valid_sha "$local_rev"; then
+      printf '状态：本地与远端提交不同\n'
+    else
+      printf '状态：无法比较；可通过安装/更新建立记录\n'
+    fi
+  else
+    printf '远端提交：无法查询；以上为本地记录\n'
+  fi
+}
+
+prompt() {
+  printf '%s' "$1" >&2
+  # 管道运行时必须从终端读，不能把后续脚本内容当作答案。
+  if ( : </dev/tty ) 2>/dev/null; then
+    IFS= read -r answer </dev/tty || return 1
+  elif [ -t 0 ] || [ -f "$0" ]; then
+    IFS= read -r answer || return 1
+  else
+    printf '\n无法读取终端，请下载脚本后运行，或使用 --install / --version。\n' >&2
+    return 1
+  fi
+  printf '%s' "${answer:-$2}"
+}
+
+prepare_work() {
+  mkdir -p "$RIME_DIR"
+  RIME_DIR=$(cd "$RIME_DIR" && pwd -P)
+  [ -z "$WORK" ] || cleanup
+  # Android 不一定有可写的 /tmp，使用用户目录，且不放入 build/。
+  WORK=$(mktemp -d "$RIME_DIR/.rime-ice-helper.XXXXXX")
+}
+
+# 限定安装范围，不覆盖其他方案、开发文件和用户数据。
+installable() {
+  case "$1" in
+    *.custom.yaml|*.gram|*.userdb/*) return 1 ;;
+    cn_dicts/*|en_dicts/*|opencc/*|lua/*) return 0 ;;
+    custom_phrase.txt|others/version|others/helper.sh|others/helper.ps1|others/get-grammar-bash.sh|others/get-grammar-powershell.ps1) return 0 ;;
+    */*|recipe.yaml|installation.yaml|user.yaml) return 1 ;;
+    *.yaml) return 0 ;;
+    *) return 1 ;;
+  esac
+}
+
+# 不跟随目标中的符号链接，不用文件覆盖已有目录。
+check_target() (
+  relative=$1
+  target="$RIME_DIR/$relative"
+  [ ! -L "$target" ] || fail "目标是符号链接：$relative"
+  if [ -e "$target" ] && [ ! -f "$target" ]; then fail "目标不是普通文件：$relative"; fi
+  parent=$(dirname "$target")
+  while [ "$parent" != "$RIME_DIR" ]; do
+    [ ! -L "$parent" ] || fail "目标目录是符号链接：$parent"
+    if [ -e "$parent" ] && [ ! -d "$parent" ]; then fail "目标目录被文件占用：$parent"; fi
+    parent=$(dirname "$parent")
+  done
+)
+
+new_backup() {
+  [ ! -L "$RIME_DIR/.rime-ice-backups" ] || fail '备份目录不能是符号链接。'
+  mkdir -p "$RIME_DIR/.rime-ice-backups"
+  BACKUP=$(mktemp -d "$RIME_DIR/.rime-ice-backups/$(date +%Y%m%d-%H%M%S).XXXXXX")
+  printf '备份目录：%s\n' "$BACKUP"
+}
+
+install_or_update() {
+  [ ! -e "$RIME_DIR/.git" ] || fail '此目录由 Git 管理，请用 git pull 更新；helper 安装用于无 .git 的用户目录。'
+  revision=$(remote_revision 2>/dev/null || true)
+  current=$(local_revision)
+  if [ -n "$revision" ] && [ "$current" = "$revision" ]; then
+    printf '当前已经是最新提交：%s\n' "$revision"
+    return 0
+  fi
+  if [ -n "$revision" ]; then
+    printf '用户目录：%s\n目标提交：%s\n' "$RIME_DIR" "$revision"
+    archive_ref=$revision
+  else
+    printf '用户目录：%s\n目标提交：无法确认，将下载 %s 分支\n' "$RIME_DIR" "$BRANCH"
+    archive_ref=$BRANCH
+  fi
+  prepare_work
+  mkdir "$WORK/extract"
+  # 固定 SHA，避免查询提交后分支继续变化，使版本记录和内容一致。
+  if command -v tar >/dev/null 2>&1; then
+    download "$ARCHIVE_BASE_URL/$archive_ref.tar.gz" "$WORK/source.tar.gz"
+    tar -xzf "$WORK/source.tar.gz" -C "$WORK/extract"
+  elif command -v unzip >/dev/null 2>&1; then
+    download "$ARCHIVE_BASE_URL/$archive_ref.zip" "$WORK/source.zip"
+    unzip -q "$WORK/source.zip" -d "$WORK/extract"
+  else
+    fail '需要 tar 或 unzip 解压更新包。'
+  fi
+  set -- "$WORK/extract"/*
+  [ "$#" -eq 1 ] && [ -d "$1" ] || fail '更新包目录结构无效。'
+  SOURCE=$1
+  [ -f "$SOURCE/rime_ice.schema.yaml" ] && [ -f "$SOURCE/rime_ice.dict.yaml" ] &&
+    [ -d "$SOURCE/cn_dicts" ] && [ -f "$SOURCE/others/version" ] || fail '更新包缺少方案、词库或版本文件。'
+  [ -z "$(find "$SOURCE" -type l -print)" ] || fail '更新包含符号链接，停止安装。'
+  (cd "$SOURCE" && find . -type f -print) > "$WORK/files"
+  : > "$WORK/plan"
+  while IFS= read -r item; do
+    relative=${item#./}
+    installable "$relative" || continue
+    # 新安装提供默认短语；已有的短语文件始终保留。
+    if [ "$relative" = custom_phrase.txt ] && [ -e "$RIME_DIR/$relative" ]; then continue; fi
+    check_target "$relative"
+    if [ -f "$RIME_DIR/$relative" ] && cmp -s "$SOURCE/$relative" "$RIME_DIR/$relative"; then continue; fi
+    printf '%s\n' "$relative" >> "$WORK/plan"
+  done < "$WORK/files"
+  check_target "$STATE"
+  new_backup
+  # 先完成全部备份，再写文件；复制中断会留下 incomplete 而不是旧的成功记录。
+  if [ -f "$RIME_DIR/$STATE" ]; then cp "$RIME_DIR/$STATE" "$BACKUP/$STATE"; fi
+  while IFS= read -r relative; do
+    if [ -f "$RIME_DIR/$relative" ]; then
+      mkdir -p "$BACKUP/$(dirname "$relative")"
+      cp "$RIME_DIR/$relative" "$BACKUP/$relative"
+    fi
+  done < "$WORK/plan"
+  cp "$WORK/plan" "$BACKUP/installed-files.txt"
+  printf 'incomplete\n' > "$WORK/revision"
+  mv -f "$WORK/revision" "$RIME_DIR/$STATE"
+  count=0
+  while IFS= read -r relative; do
+    mkdir -p "$RIME_DIR/$(dirname "$relative")"
+    cp "$SOURCE/$relative" "$WORK/next"
+    mv -f "$WORK/next" "$RIME_DIR/$relative"
+    count=$((count + 1))
+  done < "$WORK/plan"
+  if [ -n "$revision" ]; then revision_record=$revision; else revision_record=unknown; fi
+  printf '%s\n' "$revision_record" > "$WORK/revision"
+  mv -f "$WORK/revision" "$RIME_DIR/$STATE"
+  if [ -n "$revision" ]; then
+    printf '已更新 %s 个文件，提交：%s\n请重新部署 Rime。\n' "$count" "$revision"
+  else
+    printf '已更新 %s 个文件，但无法确认提交 SHA。\n请重新部署 Rime，并在网络恢复后查看版本。\n' "$count"
+  fi
+  cleanup
+  WORK=''
+}
+
+choose_model() {
+  cat <<'MENU'
+请选择语法模型：
+1. 万象通用版（GitHub 官方源，推荐）
+2. 现代汉语常用语库 / 华宇（GitHub 官方源）
+3. 万象通用版（镜像加速源）
+4. 现代汉语常用语库 / 华宇（镜像加速源）
+MENU
+  choice=$(prompt '请输入数字 (1-4，默认 1): ' 1) || fail '未读取到模型选项。'
+  case "$choice" in
+    1|3)
+      MODEL_FILENAME='wanxiang-lts-zh-hans.gram'
+      MODEL_URL="https://github.com/amzxyz/RIME-LMDG/releases/download/LTS/$MODEL_FILENAME" ;;
+    2|4)
+      MODEL_FILENAME='zh-hans-t-huayu-v7-bgw.gram'
+      MODEL_URL="https://github.com/boomker/rime-fast-xhup/releases/download/v1.0.0/$MODEL_FILENAME" ;;
+    *) fail '无效的模型选项。' ;;
+  esac
+  case "$choice" in 3|4) MODEL_URL="https://gh-proxy.org/$MODEL_URL" ;; esac
+}
+
+download_model() {
+  schema=${1:-}
+  if [ -z "$schema" ]; then schema=$(prompt '方案名（默认 rime_ice）: ' rime_ice) || fail '未读取到方案名。'; fi
+  case "$schema" in ''|*[!a-zA-Z0-9_-]*) fail '方案名只能包含字母、数字、下划线和短横线。' ;; esac
+  choose_model
+  correction=$(prompt '是否启用拼音纠错（ign → ing，Fcitx5-Android 建议开启）？[y/N]: ' N) || fail '未读取到纠错选项。'
+  case "$correction" in
+    y|Y|yes|YES|Yes) correction=true ;;
+    n|N|no|NO|No) correction=false ;;
+    *) fail '无效的纠错选项。' ;;
+  esac
+  printf '将下载模型，并备份、重新生成 %s.custom.yaml。\n' "$schema"
+  prepare_work
+  check_target "$MODEL_FILENAME"
+  check_target "$schema.custom.yaml"
+  download "$MODEL_URL" "$WORK/model.gram"
+  [ -s "$WORK/model.gram" ] || fail '模型下载为空，未修改配置。'
+  {
+    printf '# encoding: utf-8\n# 由 others/helper.sh 生成；原配置保存在 .rime-ice-backups/。\npatch:\n'
+    if [ "$correction" = true ]; then printf '  "translator/enable_correction": true\n'; fi
+    cat <<YAML
+  grammar:
+    language: ${MODEL_FILENAME%.gram}
+    collocation_max_length: 6
+    collocation_min_length: 3
+    collocation_penalty: -14
+    non_collocation_penalty: -6
+    weak_collocation_penalty: -100
+    rear_penalty: -20
+  translator/contextual_suggestions: false
+  translator/max_homophones: 8
+  translator/max_homographs: 8
+YAML
+  } > "$WORK/model.custom.yaml"
+  new_backup
+  if [ -f "$RIME_DIR/$schema.custom.yaml" ]; then cp "$RIME_DIR/$schema.custom.yaml" "$BACKUP/$schema.custom.yaml"; fi
+  if [ -f "$RIME_DIR/$MODEL_FILENAME" ]; then cp "$RIME_DIR/$MODEL_FILENAME" "$BACKUP/$MODEL_FILENAME"; fi
+  mv -f "$WORK/model.gram" "$RIME_DIR/$MODEL_FILENAME"
+  mv -f "$WORK/model.custom.yaml" "$RIME_DIR/$schema.custom.yaml"
+  printf '模型与配置已写入 %s，请重新部署 Rime。\n' "$RIME_DIR"
+  cleanup
+  WORK=''
+}
+
+usage() {
+  cat <<'USAGE'
+用法（在 Rime 用户目录运行）：
+  sh others/helper.sh                         打开菜单
+  sh others/helper.sh --install               安装/更新配置
+  sh others/helper.sh --grammar [方案名]      下载语言模型
+  sh others/helper.sh --version               查看当前版本（网络失败时显示本地记录）
+可用 RIME_DIR 指定用户目录，RIME_REPO / RIME_BRANCH 指定来源（默认 LIPiston/rime-ice / main）。
+在线运行：
+  curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-ice/main/others/helper.sh | sh
+USAGE
+}
+
+main() {
+  case "${1:-menu}" in
+    --install|install|update) install_or_update ;;
+    --grammar|grammar) download_model "${2:-}" ;;
+    --version|version) show_version ;;
+    --help|-h|help) usage ;;
+    menu)
+      while :; do
+        printf '\nRime 配置助手\n1. 安装/更新\n2. 下载语言模型\n3. 当前版本\n0. 退出\n'
+        choice=$(prompt '请选择操作: ' '') || fail '未读取到菜单选项。'
+        case "$choice" in
+          1) install_or_update ;;
+          2) download_model ;;
+          3) show_version ;;
+          0) break ;;
+          *) printf '请输入 0、1、2 或 3。\n' ;;
+        esac
+      done ;;
+    *) usage; exit 1 ;;
+  esac
+}
+main "$@"
+)

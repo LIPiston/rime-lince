@@ -29,6 +29,37 @@
 > [!IMPORTANT]
 > 雾凇拼音官方仅维护手动和 plum 安装方式，其余方式由社区维护，不保证及时更新和兼容性。如遇问题，请在 issue 中反馈。
 
+### helper 在线安装与更新
+
+`others/helper.sh` 和 `others/helper.ps1` 提供一个简单的配置助手，菜单包含安装/更新配置、下载语言模型和查看当前版本。脚本以当前目录作为 Rime 用户目录，因此可以直接在手机文件管理器或终端进入 Rime 用户目录后运行。
+
+Unix-like、Linux、macOS、Git Bash 或 Android shell：
+
+```bash
+cd /path/to/rime
+curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-ice/main/others/helper.sh | sh
+```
+
+也可以指定目录，或直接执行某一项：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-ice/main/others/helper.sh \
+  | RIME_DIR=/path/to/rime sh -s -- --install
+sh others/helper.sh --grammar double_pinyin_flypy
+sh others/helper.sh --version
+```
+
+在 Android 的 MT 管理器中可直接使用第一条命令，或先下载 `helper.sh` 再运行 `sh helper.sh --install`。脚本只依赖 POSIX shell、`curl`/`wget` 以及 `tar`/`unzip` 中的一组工具。
+
+Windows PowerShell：
+
+```powershell
+Set-Location C:\path\to\rime
+irm https://raw.githubusercontent.com/LIPiston/rime-ice/main/others/helper.ps1 | iex
+```
+
+更新配置时，helper 不删除本地文件，并保留 `*.custom.yaml`、`custom_phrase.txt`、`.gram`、用户数据库和 `build/`。更新完成后需要重新部署 Rime。项目版本来自 `others/version`；实际安装的提交记录在用户目录根部的 `.rime-ice-installed-revision`，因此没有 `.git` 目录也可以判断更新状态。GitHub API 限流时会尝试提交 Atom 源；两者都不可用时仍可下载分支内容，但会把提交记录标记为未知。
+
 ### 手动安装
 
 将仓库打包下载，或者前往 [Release](https://github.com/iDvel/rime-ice/releases) 界面下载 full.zip，将所有文件复制粘贴到 Rime 前端的配置目录，重新部署即可。
