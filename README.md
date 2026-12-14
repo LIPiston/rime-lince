@@ -30,6 +30,36 @@ LIPiston 修改的 rime-ice
 - iBus: `~/.config/ibus/rime`
 - Fcitx5: `~/.local/share/fcitx5/rime/`
 
+### 配置助手
+
+可以在 Rime 用户文件夹中在线运行配置助手，菜单提供：
+
+- 安装/更新配置
+- 下载语言模型
+- 查看当前版本
+
+Android MT 管理器、Linux、macOS 和 Git Bash：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-ice/main/others/helper.sh | sh
+```
+
+Windows PowerShell：
+
+```powershell
+irm https://raw.githubusercontent.com/LIPiston/rime-ice/main/others/helper.ps1 | iex
+```
+
+也可以直接指定操作：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-ice/main/others/helper.sh | sh -s -- --install
+curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-ice/main/others/helper.sh | sh -s -- --grammar
+curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-ice/main/others/helper.sh | sh -s -- --version
+```
+
+请在 Rime 用户文件夹中运行。配置助手会保留自定义补丁、自定义短语、语言模型、用户词库和 `build/`，更新或下载完成后请重新部署 Rime。没有 `.git` 的普通用户目录使用配置助手；Git 管理的目录请使用 `git pull` 更新。
+
 ### 语言模型 / 语法模型
 
 语法模型可以让长句候选更自然。默认推荐使用[万象语法模型](https://github.com/amzxyz/RIME-LMDG/releases/tag/LTS)，也可以选择[现代汉语常用语库 / 华宇语言模型](https://github.com/boomker/rime-fast-xhup/releases/tag/v1.0.0)。
