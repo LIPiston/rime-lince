@@ -7,7 +7,7 @@ This directory contains the shell-based smoke test framework for the current rep
 - `run.sh`: suite entrypoint
 - `lib/common.sh`: shared shell helpers
 - `suites/config_repo.sh`: generic suite implementation for the current config repository
-- `cases/rime_ice/input_cases.tsv`: data-driven input cases
+- `cases/rime-lince/input_cases.tsv`: data-driven input cases
 
 ## Current Flow
 
@@ -39,7 +39,7 @@ SMOKE_ALLOW_DESTRUCTIVE=1 ./others/script/smoke/run.sh
 
 ## Extending
 
-Add more rows to `cases/rime_ice/input_cases.tsv`.
+Add more rows to `cases/rime-lince/input_cases.tsv`.
 The current tab-separated case format is:
 
 - `case_id`

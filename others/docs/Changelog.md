@@ -2,6 +2,16 @@
 
 除日常更新词库外的一些主要更新 🆕、破坏性变更 ⚠️。
 
+[文档中心](README.md) | [安装指南](Installation.md) | [功能输入与快捷键速查](Feature-Reference.md) | [仓库文件说明](Repository-Guide.md) | [上游更新与适配](Upstream-Integration.md)
+
+---
+
+## 2026-12-14
+
+- ⚠️ refactor(config)!：项目统一使用“猞猁拼音”和 `rime-lince`；全拼方案 ID、主词典名及相关文件由 `rime_ice` 改为 `rime-lince`。默认方案、双拼词典引用、安装配方、脚本和测试同步更新。已有用户需迁移自定义补丁、方案列表及用户词库设置，详见[迁移说明](Installation.md#从旧-rime_ice-id-迁移)。
+- 全拼算法节点由 `algebra_rime_ice` 改为 `algebra_rime-lince`，引用该节点的自定义补丁需同步修改。
+- 项目署名保留原始上游作者 Dvel 为第一作者，LIPiston 为第二作者；各第三方内容保留原有署名和许可。
+
 ---
 
 *2026.06.03 Release*

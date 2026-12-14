@@ -43,5 +43,5 @@ make -C others/script smoke
   otherwise it prefers `luac5.5`, then `luac5.4`, then `luac`.
 - `lua-format-check` is reserved for a later stage.
 - `smoke` mirrors the current CI smoke invocation and runs
-  `bash ./others/script/smoke/run.sh rime_ice` through Make.
+  `bash ./others/script/smoke/run.sh rime-lince` through Make.
 - GitHub Actions are intentionally not changed in this stage.

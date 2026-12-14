@@ -1,13 +1,11 @@
 # 猞猁拼音（rime-lince）
 ![alt text](others/demo-lipiston.png)
 
-LIPiston 维护的 Rime 中文输入方案。
+Rime 中文输入方案。第一作者：[Dvel](https://github.com/iDvel)（原始上游 rime-ice 作者）；第二作者：[LIPiston](https://github.com/LIPiston)（猞猁拼音维护者）。
 
-> **项目来源与迁移说明**：Lince 是西班牙语和葡萄牙语中“猞猁”的意思，对应英语的 *lynx*。本项目从 [rime-ice（雾凇拼音）](https://github.com/iDvel/rime-ice) 分支出来，是在原项目基础上进行独立修改、功能扩展和持续维护的衍生版本，并非雾凇拼音官方发行版。项目准备迁移到独立仓库 [LIPiston/rime-lince](https://github.com/LIPiston/rime-lince)，后续会在此基础上同步上游词库、修复和兼容的功能更新，同时保留原项目及第三方贡献的来源、版权和许可说明。
+> **项目来源**：Lince 是西班牙语和葡萄牙语中“猞猁”的意思，对应英语的 *lynx*。本项目从原始上游 [rime-ice（雾凇拼音）](https://github.com/iDvel/rime-ice) 分支发展而来，是在原项目基础上独立修改、扩展和维护的衍生版本，并非雾凇拼音官方发行版。猞猁拼音现由独立仓库 [LIPiston/rime-lince](https://github.com/LIPiston/rime-lince) 承载；上游词库、修复和功能会按猞猁拼音的配置、项目结构与发布方式逐项适配，并保留原项目及第三方内容的来源、版权和许可说明。
 
-**[功能输入与快捷键速查](others/docs/功能速查.md)**：全拼和双拼都可输入 **`uhelp`**，在候选窗查看日期时间、`uU` 拆字、计算器等功能的触发词和常用快捷键，按 `-` / `=` 翻页、Esc 退出。全拼 `vhelp` / `vlist`、双拼 `Vhelp` / `Vlist` 专门查看 v/V 模式的字符变体和符号分类，例如 `vsj` 是时间符号，`sj` 才是全拼的当前时间。更新配置后需重新部署。
-
-原本的[readme](README-original.md)
+**[文档中心](others/docs/README.md)** | **[功能输入与快捷键速查](others/docs/Feature-Reference.md)**：全拼和双拼都可输入 **`uhelp`**，在候选窗查看日期时间、`uU` 拆字、计算器等功能的触发词和常用快捷键，按 `-` / `=` 翻页、Esc 退出。全拼 `vhelp` / `vlist`、双拼 `Vhelp` / `Vlist` 专门查看 v/V 模式的字符变体和符号分类，例如 `vsj` 是时间符号，`sj` 才是全拼的当前时间。更新配置后需重新部署。
 
 默认翻页键是退格键前面的`- =`
 
@@ -21,7 +19,7 @@ LIPiston 维护的 Rime 中文输入方案。
 
 ## HOW-TO-USE
 
-如果你需要完整使用猞猁拼音，请将整个 `full.zip` 解压到 Rime 用户文件夹。猞猁拼音保留了 `rime_ice` 方案 ID、词典文件名和相关文件名，方便从 rime-ice 平滑迁移；如果与已有配置冲突，建议先备份用户文件夹，再导入完整压缩包。
+如果你需要完整使用猞猁拼音，请先备份 Rime 用户文件夹，再将整个 `full.zip` 解压到该目录并重新部署。项目和全拼方案 ID 统一使用 `rime-lince`，主方案与主词典文件分别为 `rime-lince.schema.yaml`、`rime-lince.dict.yaml`。从旧 `rime_ice` 配置升级时，需要迁移自定义补丁、方案列表和用户词库设置，详见[旧 ID 迁移说明](others/docs/Installation.md#从旧-rime_ice-id-迁移)。
 
 ### 用户文件夹路径
 
@@ -80,7 +78,7 @@ Windows PowerShell：
 irm https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/get-grammar-powershell.ps1 | iex
 ```
 
-默认会配置 `rime_ice.custom.yaml`。如果要给双拼方案配置，可以传入方案名：
+默认会配置 `rime-lince.custom.yaml`。如果要给双拼方案配置，可以传入方案名：
 
 ```bash
 bash others/get-grammar-bash.sh double_pinyin_flypy

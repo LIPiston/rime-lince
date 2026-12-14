@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-SCHEMA="${1:-rime_ice}"
+SCHEMA="${1:-rime-lince}"
 CUSTOM_FILE="${SCHEMA}.custom.yaml"
 
 MODEL_NAME=""

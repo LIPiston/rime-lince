@@ -1,6 +1,6 @@
 ﻿# encoding: utf-8
 param(
-    [string]$Schema = "rime_ice"
+    [string]$Schema = "rime-lince"
 )
 
 $ErrorActionPreference = "Stop"

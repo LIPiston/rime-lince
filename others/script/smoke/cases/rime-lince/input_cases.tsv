@@ -1,14 +1,14 @@
 # 使用帮助：验证实际候选、注释、翻页、退出，以及与 v 模式的区别。
-使用帮助：全拼日期	rime_ice	uhelp{space}	rq
-使用帮助：全拼时间	rime_ice	uhelp{2}	sj
-使用帮助：全拼日期时间	rime_ice	uhelp{3}	dt
-使用帮助：说明文字	rime_ice	uhelp{Control+Shift+Return}	〔当前日期〕
-使用帮助：翻页	rime_ice	uhelp{equal}{space}	rqzh
-使用帮助：返回上一页	rime_ice	uhelp{equal}{minus}{space}	rq
-使用帮助：退出后输入	rime_ice	uhelp{Escape}nihao{space}	你好
-使用帮助：时间仍可用	rime_ice	sj{space}	@regex:^commit: [0-9]{2}:[0-9]{2}$
-使用帮助：时间符号保持原样	rime_ice	vsj{space}	㍘
-使用帮助：符号索引保持原样	rime_ice	vhelp{space}	va-Z(字母变体)
+使用帮助：全拼日期	rime-lince	uhelp{space}	rq
+使用帮助：全拼时间	rime-lince	uhelp{2}	sj
+使用帮助：全拼日期时间	rime-lince	uhelp{3}	dt
+使用帮助：说明文字	rime-lince	uhelp{Control+Shift+Return}	〔当前日期〕
+使用帮助：翻页	rime-lince	uhelp{equal}{space}	rqzh
+使用帮助：返回上一页	rime-lince	uhelp{equal}{minus}{space}	rq
+使用帮助：退出后输入	rime-lince	uhelp{Escape}nihao{space}	你好
+使用帮助：时间仍可用	rime-lince	sj{space}	@regex:^commit: [0-9]{2}:[0-9]{2}$
+使用帮助：时间符号保持原样	rime-lince	vsj{space}	㍘
+使用帮助：符号索引保持原样	rime-lince	vhelp{space}	va-Z(字母变体)
 使用帮助：自然码	double_pinyin	uhelp{space}	date
 使用帮助：智能ABC	double_pinyin_abc	uhelp{space}	date
 使用帮助：微软	double_pinyin_mspy	uhelp{space}	date
@@ -22,35 +22,35 @@
 使用帮助：双拼符号索引保持原样	double_pinyin_flypy	Vhelp{space}	Va-Z(字母变体)
 
 # ------------------
-# 方案：rime_ice
+# 方案：rime-lince
 # ------ 基础 ------
 # case_id	schema_id	key_sequence	expected_text
-基础：中文输入	rime_ice	wusongpinyin{space}	雾凇拼音
-基础：英文输入	rime_ice	hello{space}	hello
-基础：英文派生	rime_ice	PtwoP{space}	P2P
-基础：中英混输	rime_ice	Xguang{space}	X光
-基础：自定义短语	rime_ice	ig{space}	一个
-基础：Emoji输入	rime_ice	nihao{2}	👋
-基础：uU拆字反查	rime_ice	uUrenrenren{space}	众
-基础：v键符号输入	rime_ice	v1{space}	一
-插件：英文全大写	rime_ice	HELLO{space}	HELLO
-插件：英文首字母大写	rime_ice	Hello{space}	Hello
-插件：置顶候选	rime_ice	d{space}	的
-插件：Unicode输入	rime_ice	U4f60{space}	你
-插件：日期输入	rime_ice	rq{space}	@today:%Y-%m-%d
-插件：UUID输入	rime_ice	uuid{space}	@regex:^commit: [0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$
-插件：英文降权	rime_ice	ranch{space}	染成
-插件：英文降权	rime_ice	ranch{2}	ranch
-插件：数字输入	rime_ice	R123{space}	一百二十三
-插件：计算器	rime_ice	cC1+2{space}	3
-插件：农历输入：农历	rime_ice	N19700101{space}	己酉鸡年十一月二十四
-插件：以词定字：左中括号取首字	rime_ice	nihao{bracketleft}	你
-插件：以词定字：右中括号取尾字	rime_ice	nihao{bracketright}	好
-插件：以词定字：URL识别态放行左中括号	rime_ice	http://{bracketleft}{space}	http://[
-插件：以词定字：URL含模式字符不报错	rime_ice	http://my-site.com{bracketleft}{space}	http://my-site.com[
-插件：数字输入：不劫持R开头邮箱	rime_ice	R123@a.com{space}	R123@a.com
-插件：部件辅码	rime_ice	ni`ren{space}	你
-插件：错字错音提示	rime_ice	qikefu{Control+Shift+Return}	契诃(hē)夫
+基础：中文输入	rime-lince	wusongpinyin{space}	雾凇拼音
+基础：英文输入	rime-lince	hello{space}	hello
+基础：英文派生	rime-lince	PtwoP{space}	P2P
+基础：中英混输	rime-lince	Xguang{space}	X光
+基础：自定义短语	rime-lince	ig{space}	一个
+基础：Emoji输入	rime-lince	nihao{2}	👋
+基础：uU拆字反查	rime-lince	uUrenrenren{space}	众
+基础：v键符号输入	rime-lince	v1{space}	一
+插件：英文全大写	rime-lince	HELLO{space}	HELLO
+插件：英文首字母大写	rime-lince	Hello{space}	Hello
+插件：置顶候选	rime-lince	d{space}	的
+插件：Unicode输入	rime-lince	U4f60{space}	你
+插件：日期输入	rime-lince	rq{space}	@today:%Y-%m-%d
+插件：UUID输入	rime-lince	uuid{space}	@regex:^commit: [0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$
+插件：英文降权	rime-lince	ranch{space}	染成
+插件：英文降权	rime-lince	ranch{2}	ranch
+插件：数字输入	rime-lince	R123{space}	一百二十三
+插件：计算器	rime-lince	cC1+2{space}	3
+插件：农历输入：农历	rime-lince	N19700101{space}	己酉鸡年十一月二十四
+插件：以词定字：左中括号取首字	rime-lince	nihao{bracketleft}	你
+插件：以词定字：右中括号取尾字	rime-lince	nihao{bracketright}	好
+插件：以词定字：URL识别态放行左中括号	rime-lince	http://{bracketleft}{space}	http://[
+插件：以词定字：URL含模式字符不报错	rime-lince	http://my-site.com{bracketleft}{space}	http://my-site.com[
+插件：数字输入：不劫持R开头邮箱	rime-lince	R123@a.com{space}	R123@a.com
+插件：部件辅码	rime-lince	ni`ren{space}	你
+插件：错字错音提示	rime-lince	qikefu{Control+Shift+Return}	契诃(hē)夫
 
 # ------------------
 # 方案：自然码双拼
