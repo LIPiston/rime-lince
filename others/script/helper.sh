@@ -184,7 +184,7 @@ install_or_update() {
   set -- "$WORK/extract"/*
   [ "$#" -eq 1 ] && [ -d "$1" ] || fail '更新包目录结构无效。'
   SOURCE=$1
-  [ -f "$SOURCE/rime_ice.schema.yaml" ] && [ -f "$SOURCE/rime_ice.dict.yaml" ] &&
+  [ -f "$SOURCE/rime-lince.schema.yaml" ] && [ -f "$SOURCE/rime-lince.dict.yaml" ] &&
     [ -d "$SOURCE/cn_dicts" ] && [ -f "$SOURCE/others/version" ] || fail '更新包缺少方案、词库或版本文件。'
   [ -z "$(find "$SOURCE" -type l -print)" ] || fail '更新包含符号链接，停止安装。'
   (cd "$SOURCE" && find . -type f -print) > "$WORK/files"
@@ -254,7 +254,7 @@ MENU
 
 download_model() {
   schema=${1:-}
-  if [ -z "$schema" ]; then schema=$(prompt '方案名（默认 rime_ice）: ' rime_ice) || fail '未读取到方案名。'; fi
+  if [ -z "$schema" ]; then schema=$(prompt '方案名（默认 rime-lince）: ' rime-lince) || fail '未读取到方案名。'; fi
   case "$schema" in ''|*[!a-zA-Z0-9_-]*) fail '方案名只能包含字母、数字、下划线和短横线。' ;; esac
   choose_model
   correction=$(prompt '是否启用拼音纠错（ign → ing，Fcitx5-Android 建议开启）？[y/N]: ' N) || fail '未读取到纠错选项。'

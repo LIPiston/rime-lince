@@ -4,7 +4,7 @@
 # 中文九键方案，使用数字键映射拼音。
 # 英文翻译器默认未启用；如需启用，需要另行配置适合九键的英文拼写规则。
 
-__include: rime_ice.schema.yaml:/
+__include: rime-lince.schema.yaml:/
 
 t9:
   # 是否显示 rime 中原始的预编辑文本，默认为 true
@@ -20,6 +20,7 @@ schema:
   version: "3.0.0"
   author:
     - Dvel
+    - LIPiston
     - "[morse.hsiao](https://github.com/imfuxiao)"
   description: |
     中文九键

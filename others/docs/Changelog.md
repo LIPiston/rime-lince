@@ -12,6 +12,9 @@
 - ci：移除测试工作流和 smoke 测试框架。保留本地 YAML、Lua 检查，以及词库更新和发布工作流；功能改动在本地客户端验证后提交。
 - chore：配置助手移至 `others/script/helper.sh` 和 `others/script/helper.ps1`，更新安装配方和文档入口；移除已由助手覆盖的独立语法模型下载脚本。
 - chore：移除 Hamster 专用补丁、安装说明和未被方案引用的 iRime 九键预编辑脚本，保留中文九键方案。
+- ⚠️ refactor(config)!：项目统一使用“猞猁拼音”和 `rime-lince`；全拼方案 ID、主词典名及相关文件由 `rime_ice` 改为 `rime-lince`。默认方案、双拼词典引用、安装配方、脚本和测试同步更新。已有用户需迁移自定义补丁、方案列表及用户词库设置，详见[迁移说明](Installation.md#从旧-rime_ice-id-迁移)。
+- 全拼算法节点由 `algebra_rime_ice` 改为 `algebra_rime-lince`，引用该节点的自定义补丁需同步修改。
+- 项目署名保留原始上游作者 Dvel 为第一作者，LIPiston 为第二作者；各第三方内容保留原有署名和许可。
 
 ---
 
