@@ -1,6 +1,8 @@
 # 更新日志
 
-除日常更新词库外的一些主要更新 🆕、破坏性变更 ⚠️。
+本文记录猞猁拼音的重要更新和破坏性变更；日常词库更新不逐项列出。
+
+[文档中心](README.md) | [安装指南](Installation.md) | [功能输入与快捷键速查](Feature-Reference.md) | [仓库文件说明](Repository-Guide.md) | [上游更新与适配](Upstream-Integration.md)
 
 ---
 

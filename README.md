@@ -3,11 +3,9 @@
 
 LIPiston 维护的 Rime 中文输入方案。
 
-> **项目来源与迁移说明**：Lince 是西班牙语和葡萄牙语中“猞猁”的意思，对应英语的 *lynx*。本项目从 [rime-ice（雾凇拼音）](https://github.com/iDvel/rime-ice) 分支出来，是在原项目基础上进行独立修改、功能扩展和持续维护的衍生版本，并非雾凇拼音官方发行版。项目准备迁移到独立仓库 [LIPiston/rime-lince](https://github.com/LIPiston/rime-lince)，后续会在此基础上同步上游词库、修复和兼容的功能更新，同时保留原项目及第三方贡献的来源、版权和许可说明。
+> **项目来源**：Lince 是西班牙语和葡萄牙语中“猞猁”的意思，对应英语的 *lynx*。本项目从原始上游 [rime-ice（雾凇拼音）](https://github.com/iDvel/rime-ice) 分支发展而来，是在原项目基础上独立修改、扩展和维护的衍生版本，并非雾凇拼音官方发行版。猞猁拼音现由独立仓库 [LIPiston/rime-lince](https://github.com/LIPiston/rime-lince) 承载；上游词库、修复和功能会按猞猁拼音的配置、项目结构与发布方式逐项适配，并保留原项目及第三方内容的来源、版权和许可说明。
 
-**[功能输入与快捷键速查](others/docs/功能速查.md)**：全拼和双拼都可输入 **`uhelp`**，在候选窗查看日期时间、`uU` 拆字、计算器等功能的触发词和常用快捷键，按 `-` / `=` 翻页、Esc 退出。全拼 `vhelp` / `vlist`、双拼 `Vhelp` / `Vlist` 专门查看 v/V 模式的字符变体和符号分类，例如 `vsj` 是时间符号，`sj` 才是全拼的当前时间。更新配置后需重新部署。
-
-原本的[readme](README-original.md)
+**[文档中心](others/docs/README.md)** | **[功能输入与快捷键速查](others/docs/Feature-Reference.md)**：全拼和双拼都可输入 **`uhelp`**，在候选窗查看日期时间、`uU` 拆字、计算器等功能的触发词和常用快捷键，按 `-` / `=` 翻页、Esc 退出。全拼 `vhelp` / `vlist`、双拼 `Vhelp` / `Vlist` 专门查看 v/V 模式的字符变体和符号分类，例如 `vsj` 是时间符号，`sj` 才是全拼的当前时间。更新配置后需重新部署。
 
 默认翻页键是退格键前面的`- =`
 

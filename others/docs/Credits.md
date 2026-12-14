@@ -1,4 +1,8 @@
-# Credits
+# 致谢与许可
+
+本文记录项目使用的词表、词库、方案和扩展脚本的来源及其许可信息。
+
+[文档中心](README.md) | [仓库文件说明](Repository-Guide.md) | [更新日志](Changelog.md) | [上游更新与适配](Upstream-Integration.md)
 
 字表和词库：
 

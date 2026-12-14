@@ -1,5 +1,9 @@
 # 安装指南
 
+本文介绍猞猁拼音的运行要求、安装和更新方式，以及不同平台的配置方法。
+
+[文档中心](README.md) | [功能输入与快捷键速查](Feature-Reference.md) | [仓库文件说明](Repository-Guide.md) | [上游更新与适配](Upstream-Integration.md)
+
 - [要求](#要求)
 - [安装](#安装)
   - [手动安装](#手动安装)
@@ -294,3 +298,9 @@ plum_legacy=1 bash rime-install LIPiston/rime-lince:others/recipes/no_lua_schema
 4. 文件夹若不存在 `rime` 目录，新建名为 `rime` 的文件夹；如果存在，首次安装请清空该文件夹，后续更新不需要清空。
 5. 解压、替换压缩包里面的所有内容到 `rime` 目录下
 6. 返回主界面，点击 `Reload Config`，部署完成后，点击 `🌐`，切换为 Rime。
+
+## 相关主题
+
+- 安装后查询输入入口：参阅[功能输入与快捷键速查](Feature-Reference.md)。
+- 查看配置文件用途：参阅[仓库文件说明](Repository-Guide.md)。
+- 返回[文档中心](README.md)浏览全部项目文档。
