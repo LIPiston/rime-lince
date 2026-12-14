@@ -1,4 +1,4 @@
-# 雾凇拼音 AGENTS 约定
+# 猞猁拼音 AGENTS 约定
 
 本仓库是 Rime 输入法配置仓库，包含输入方案、词库、OpenCC 映射和 Lua 扩展。
 

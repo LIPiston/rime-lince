@@ -2,16 +2,16 @@ blank_issues_enabled: false
 
 contact_links:
   - name: 词库问题
-    url: https://github.com/iDvel/rime-ice/issues/666
-    about: 如果你发现了词库中有字词音形有错讹、缺漏等情况，请直接在这个链接中评论。鼓励你直接 PR，参与雾凇的维护。
+    url: https://github.com/LIPiston/rime-lince/issues
+    about: 如果你发现了词库中有字词音形有错讹、缺漏等情况，请在本项目提交 issue。也欢迎直接提交 PR。
 
-  - name: 雾凇拼音详细介绍
+  - name: 猞猁拼音详细介绍
     url: https://dvel.me/posts/rime-ice/
-    about: 这里是雾凇拼音的详细介绍，包括了安装、配置、使用和配置思路等内容。
+    about: 这里是上游雾凇拼音的详细介绍，猞猁拼音从该项目分支发展而来。
 
-  - name: 雾凇拼音常见问题
-    url: https://github.com/iDvel/rime-ice#常见问题
-    about: 这里有一些重要问题的答案，提问前请查看，也请事先搜索 issue，你的问题也许已经有现成的答案。
+  - name: 猞猁拼音常见问题
+    url: https://github.com/LIPiston/rime-lince#readme
+    about: 项目说明和使用文档在这里，提问前请先查看并搜索本项目 issue。
 
   - name: RIME 定制文档
     url: https://github.com/rime/home/wiki

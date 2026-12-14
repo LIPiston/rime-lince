@@ -1,9 +1,9 @@
-# LIPiston/rime-ice 
+# 猞猁拼音（rime-lince）
 ![alt text](others/demo-lipiston.png)
 
-LIPiston 修改的 rime-ice  
+LIPiston 维护的 Rime 中文输入方案。
 
-> **准备迁移**：本项目正在准备以独立名称迁移，作为基于 [雾凇拼音（rime-ice）](https://github.com/iDvel/rime-ice) 衍生、由 LIPiston 独立维护的 Rime 输入方案继续发展。迁移后计划定期同步上游词库、修复与兼容的功能更新，并保留原项目及第三方贡献的版权、来源和许可说明。本项目并非雾凇拼音官方发行版。新名称、仓库地址和迁移时间尚未确定，将在此公布；目前继续使用本仓库。
+> **项目来源与迁移说明**：Lince 是西班牙语和葡萄牙语中“猞猁”的意思，对应英语的 *lynx*。本项目从 [rime-ice（雾凇拼音）](https://github.com/iDvel/rime-ice) 分支出来，是在原项目基础上进行独立修改、功能扩展和持续维护的衍生版本，并非雾凇拼音官方发行版。项目准备迁移到独立仓库 [LIPiston/rime-lince](https://github.com/LIPiston/rime-lince)，后续会在此基础上同步上游词库、修复和兼容的功能更新，同时保留原项目及第三方贡献的来源、版权和许可说明。
 
 **[功能输入与快捷键速查](others/docs/功能速查.md)**：全拼和双拼都可输入 **`uhelp`**，在候选窗查看日期时间、`uU` 拆字、计算器等功能的触发词和常用快捷键，按 `-` / `=` 翻页、Esc 退出。全拼 `vhelp` / `vlist`、双拼 `Vhelp` / `Vlist` 专门查看 v/V 模式的字符变体和符号分类，例如 `vsj` 是时间符号，`sj` 才是全拼的当前时间。更新配置后需重新部署。
 
@@ -21,7 +21,7 @@ LIPiston 修改的 rime-ice
 
 ## HOW-TO-USE
 
-如果你需要使用一整个由 LIPiston 修改的 rime-ice，就需要将一整个`full.zip`解压导入到用户文件夹（其实最好是删完整个用户文件夹然后导入一整个`full.zip`，因为我的rime-ice跟原本的rime-ice有点冲突）
+如果你需要完整使用猞猁拼音，请将整个 `full.zip` 解压到 Rime 用户文件夹。猞猁拼音保留了 `rime_ice` 方案 ID、词典文件名和相关文件名，方便从 rime-ice 平滑迁移；如果与已有配置冲突，建议先备份用户文件夹，再导入完整压缩包。
 
 ### 用户文件夹路径
 
@@ -41,21 +41,21 @@ LIPiston 修改的 rime-ice
 Android MT 管理器、Linux、macOS 和 Git Bash：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-ice/main/others/helper.sh | sh
+curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/helper.sh | sh
 ```
 
 Windows PowerShell：
 
 ```powershell
-irm https://raw.githubusercontent.com/LIPiston/rime-ice/main/others/helper.ps1 | iex
+irm https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/helper.ps1 | iex
 ```
 
 也可以直接指定操作：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-ice/main/others/helper.sh | sh -s -- --install
-curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-ice/main/others/helper.sh | sh -s -- --grammar
-curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-ice/main/others/helper.sh | sh -s -- --version
+curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/helper.sh | sh -s -- --install
+curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/helper.sh | sh -s -- --grammar
+curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/helper.sh | sh -s -- --version
 ```
 
 请在 Rime 用户文件夹中运行。配置助手会保留自定义补丁、自定义短语、语言模型、用户词库和 `build/`，更新或下载完成后请重新部署 Rime。没有 `.git` 的普通用户目录使用配置助手；Git 管理的目录请使用 `git pull` 更新。
@@ -69,7 +69,7 @@ curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-ice/main/others/helpe
 Unix-like / Git Bash：
 
 ```bash
-curl -sL https://raw.githubusercontent.com/LIPiston/rime-ice/main/others/get-grammar-bash.sh | bash
+curl -sL https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/get-grammar-bash.sh | bash
 ```
 
 脚本会从当前终端读取选项，因此可直接使用上面的命令；不要将额外输入再管道给 `bash`。
@@ -77,7 +77,7 @@ curl -sL https://raw.githubusercontent.com/LIPiston/rime-ice/main/others/get-gra
 Windows PowerShell：
 
 ```powershell
-irm https://raw.githubusercontent.com/LIPiston/rime-ice/main/others/get-grammar-powershell.ps1 | iex
+irm https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/get-grammar-powershell.ps1 | iex
 ```
 
 默认会配置 `rime_ice.custom.yaml`。如果要给双拼方案配置，可以传入方案名：

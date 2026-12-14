@@ -8,7 +8,7 @@ on:
 jobs:
   Release:
     runs-on: ubuntu-latest
-    if: github.repository == 'LIPiston/rime-ice'
+    if: github.repository == 'LIPiston/rime-lince'
 
     steps:
       - name: Checkout

@@ -3,11 +3,12 @@
 # 用一个完整的复合命令读取脚本，避免更新 helper 自身时影响尚未执行的代码。
 (
 set -eu
-REPO=${RIME_REPO:-LIPiston/rime-ice}
+REPO=${RIME_REPO:-LIPiston/rime-lince}
 BRANCH=${RIME_BRANCH:-main}
 RIME_DIR=${RIME_DIR:-$PWD}
 WORK=''
-STATE='.rime-ice-installed-revision'
+STATE='.rime-lince-installed-revision'
+LEGACY_STATE='.rime-ice-installed-revision'
 API_URL=${RIME_API_URL:-https://api.github.com/repos/$REPO/commits/$BRANCH}
 ATOM_URL=${RIME_ATOM_URL:-https://github.com/$REPO/commits/$BRANCH.atom}
 ARCHIVE_BASE_URL=${RIME_ARCHIVE_BASE_URL:-https://github.com/$REPO/archive}
@@ -34,7 +35,7 @@ remote_revision() (
   revision=''
   if command -v curl >/dev/null 2>&1; then
     revision=$(curl -fsSL --connect-timeout 10 --max-time 30 \
-      -A 'rime-ice-helper/1.0' -H 'Accept: application/vnd.github.sha' "$API_URL" 2>/dev/null) || revision=''
+      -A 'rime-lince-helper/1.0' -H 'Accept: application/vnd.github.sha' "$API_URL" 2>/dev/null) || revision=''
   elif command -v wget >/dev/null 2>&1; then
     revision=$(wget -qO- --timeout=30 --header='Accept: application/vnd.github.sha' "$API_URL" 2>/dev/null) || revision=''
   fi
@@ -45,7 +46,7 @@ remote_revision() (
 
   # GitHub API 有匿名请求限额；提交 Atom 源不需要 API 配额。
   if command -v curl >/dev/null 2>&1; then
-    atom=$(curl -fsSL --connect-timeout 10 --max-time 30 -A 'rime-ice-helper/1.0' "$ATOM_URL" 2>/dev/null) || exit 1
+    atom=$(curl -fsSL --connect-timeout 10 --max-time 30 -A 'rime-lince-helper/1.0' "$ATOM_URL" 2>/dev/null) || exit 1
   elif command -v wget >/dev/null 2>&1; then
     atom=$(wget -qO- --timeout=30 "$ATOM_URL" 2>/dev/null) || exit 1
   else
@@ -57,8 +58,12 @@ remote_revision() (
 )
 
 local_revision() (
-  if [ -f "$RIME_DIR/$STATE" ]; then
-    revision=$(head -n 1 "$RIME_DIR/$STATE")
+  state_file="$RIME_DIR/$STATE"
+  if [ ! -f "$state_file" ] && [ -f "$RIME_DIR/$LEGACY_STATE" ]; then
+    state_file="$RIME_DIR/$LEGACY_STATE"
+  fi
+  if [ -f "$state_file" ]; then
+    revision=$(head -n 1 "$state_file")
     if valid_sha "$revision"; then printf '%s\n' "$revision"; else printf '未知（安装记录不完整）\n'; fi
   elif [ -e "$RIME_DIR/.git" ] && command -v git >/dev/null 2>&1; then
     git -C "$RIME_DIR" rev-parse HEAD 2>/dev/null || printf '未知\n'
@@ -113,7 +118,7 @@ prepare_work() {
   RIME_DIR=$(cd "$RIME_DIR" && pwd -P)
   [ -z "$WORK" ] || cleanup
   # Android 不一定有可写的 /tmp，使用用户目录，且不放入 build/。
-  WORK=$(mktemp -d "$RIME_DIR/.rime-ice-helper.XXXXXX")
+  WORK=$(mktemp -d "$RIME_DIR/.rime-lince-helper.XXXXXX")
 }
 
 # 限定安装范围，不覆盖其他方案、开发文件和用户数据。
@@ -143,9 +148,9 @@ check_target() (
 )
 
 new_backup() {
-  [ ! -L "$RIME_DIR/.rime-ice-backups" ] || fail '备份目录不能是符号链接。'
-  mkdir -p "$RIME_DIR/.rime-ice-backups"
-  BACKUP=$(mktemp -d "$RIME_DIR/.rime-ice-backups/$(date +%Y%m%d-%H%M%S).XXXXXX")
+  [ ! -L "$RIME_DIR/.rime-lince-backups" ] || fail '备份目录不能是符号链接。'
+  mkdir -p "$RIME_DIR/.rime-lince-backups"
+  BACKUP=$(mktemp -d "$RIME_DIR/.rime-lince-backups/$(date +%Y%m%d-%H%M%S).XXXXXX")
   printf '备份目录：%s\n' "$BACKUP"
 }
 
@@ -197,6 +202,7 @@ install_or_update() {
   new_backup
   # 先完成全部备份，再写文件；复制中断会留下 incomplete 而不是旧的成功记录。
   if [ -f "$RIME_DIR/$STATE" ]; then cp "$RIME_DIR/$STATE" "$BACKUP/$STATE"; fi
+  if [ -f "$RIME_DIR/$LEGACY_STATE" ]; then cp "$RIME_DIR/$LEGACY_STATE" "$BACKUP/$LEGACY_STATE"; fi
   while IFS= read -r relative; do
     if [ -f "$RIME_DIR/$relative" ]; then
       mkdir -p "$BACKUP/$(dirname "$relative")"
@@ -264,7 +270,7 @@ download_model() {
   download "$MODEL_URL" "$WORK/model.gram"
   [ -s "$WORK/model.gram" ] || fail '模型下载为空，未修改配置。'
   {
-    printf '# encoding: utf-8\n# 由 others/helper.sh 生成；原配置保存在 .rime-ice-backups/。\npatch:\n'
+    printf '# encoding: utf-8\n# 由 others/helper.sh 生成；原配置保存在 .rime-lince-backups/。\npatch:\n'
     if [ "$correction" = true ]; then printf '  "translator/enable_correction": true\n'; fi
     cat <<YAML
   grammar:
@@ -297,9 +303,9 @@ usage() {
   sh others/helper.sh --install               安装/更新配置
   sh others/helper.sh --grammar [方案名]      下载语言模型
   sh others/helper.sh --version               查看当前版本（网络失败时显示本地记录）
-可用 RIME_DIR 指定用户目录，RIME_REPO / RIME_BRANCH 指定来源（默认 LIPiston/rime-ice / main）。
+可用 RIME_DIR 指定用户目录，RIME_REPO / RIME_BRANCH 指定来源（默认 LIPiston/rime-lince / main）。
 在线运行：
-  curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-ice/main/others/helper.sh | sh
+  curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/helper.sh | sh
 USAGE
 }
 

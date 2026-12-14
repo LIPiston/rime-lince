@@ -6,7 +6,7 @@ recipe:
     - schema=rime_ice
   description: >-
     配置语法模型（万象）。
-      - rime_ice（雾凇拼音、全拼）
+      - rime_ice（猞猁拼音、全拼）
       - double_pinyin（自然码双拼）
       - double_pinyin_flypy（小鹤双拼）
       - double_pinyin_mspy（微软双拼）

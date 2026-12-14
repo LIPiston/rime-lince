@@ -21,8 +21,8 @@ schema:
   author:
     - Dvel
   description: |
-    雾凇拼音 - 智能 ABC 双拼
-    https://github.com/iDvel/rime-ice
+    猞猁拼音 - 智能 ABC 双拼
+    https://github.com/LIPiston/rime-lince
   dependencies:
     - melt_eng        # 英文输入，作为次翻译器挂载到拼音方案
     - radical_pinyin  # 部件拆字，反查及辅码

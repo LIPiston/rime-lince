@@ -7,7 +7,7 @@ if [[ -z "${SMOKE_REPO_ROOT:-}" ]]; then
   SMOKE_REPO_ROOT="$(cd "${SMOKE_ROOT}/../../.."; pwd)"
 fi
 if [[ -z "${SMOKE_WORK_ROOT:-}" ]]; then
-  SMOKE_WORK_ROOT="${RUNNER_TEMP:-/tmp}/rime-ice-smoke"
+  SMOKE_WORK_ROOT="${RUNNER_TEMP:-/tmp}/rime-lince-smoke"
 fi
 if [[ -z "${SMOKE_LOG_ROOT:-}" ]]; then
   SMOKE_LOG_ROOT="${SMOKE_WORK_ROOT}/logs"

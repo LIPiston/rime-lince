@@ -9,14 +9,16 @@ param(
 
 $ErrorActionPreference = "Stop"
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
-$Repository = if ($env:RIME_REPO) { $env:RIME_REPO } else { "LIPiston/rime-ice" }
+$Repository = if ($env:RIME_REPO) { $env:RIME_REPO } else { "LIPiston/rime-lince" }
 $Branch = if ($env:RIME_BRANCH) { $env:RIME_BRANCH } else { "main" }
 if ([string]::IsNullOrWhiteSpace($RimeDir)) {
     $RimeDir = if ($env:RIME_DIR) { $env:RIME_DIR } else { (Get-Location).Path }
 }
 $RimeDir = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($RimeDir)
-$StateName = ".rime-ice-installed-revision"
+$StateName = ".rime-lince-installed-revision"
+$LegacyStateName = ".rime-ice-installed-revision"
 $StateFile = Join-Path $RimeDir $StateName
+$LegacyStateFile = Join-Path $RimeDir $LegacyStateName
 $ApiUrl = if ($env:RIME_API_URL) { $env:RIME_API_URL } else { "https://api.github.com/repos/$Repository/commits/$Branch" }
 $AtomUrl = if ($env:RIME_ATOM_URL) { $env:RIME_ATOM_URL } else { "https://github.com/$Repository/commits/$Branch.atom" }
 $ArchiveBaseUrl = if ($env:RIME_ARCHIVE_BASE_URL) { $env:RIME_ARCHIVE_BASE_URL } else { "https://github.com/$Repository/archive" }
@@ -26,7 +28,7 @@ function Get-RemoteRevision {
     try {
         $response = Invoke-WebRequest -UseBasicParsing -TimeoutSec 30 -Uri $ApiUrl -Headers @{
             "Accept" = "application/vnd.github.sha"
-            "User-Agent" = "rime-ice-helper"
+            "User-Agent" = "rime-lince-helper"
         }
         $revision = $response.Content
         if ($revision -is [byte[]]) { $revision = [Text.Encoding]::UTF8.GetString($revision) }
@@ -36,15 +38,19 @@ function Get-RemoteRevision {
     catch { }
 
     # GitHub API 有匿名请求限额；提交 Atom 源不需要 API 配额。
-    $atom = Invoke-WebRequest -UseBasicParsing -TimeoutSec 30 -Uri $AtomUrl -Headers @{ "User-Agent" = "rime-ice-helper" }
+    $atom = Invoke-WebRequest -UseBasicParsing -TimeoutSec 30 -Uri $AtomUrl -Headers @{ "User-Agent" = "rime-lince-helper" }
     $match = [regex]::Match([string]$atom.Content, 'Grit::Commit/([0-9a-f]{40})')
     if (-not $match.Success) { throw "远端返回了无效的提交号。" }
     return $match.Groups[1].Value
 }
 
 function Get-LocalRevision {
-    if (Test-Path -LiteralPath $StateFile -PathType Leaf) {
-        $revision = [string](Get-Content -LiteralPath $StateFile -TotalCount 1)
+    $statePath = $StateFile
+    if (-not (Test-Path -LiteralPath $statePath -PathType Leaf) -and (Test-Path -LiteralPath $LegacyStateFile -PathType Leaf)) {
+        $statePath = $LegacyStateFile
+    }
+    if (Test-Path -LiteralPath $statePath -PathType Leaf) {
+        $revision = [string](Get-Content -LiteralPath $statePath -TotalCount 1)
         if ($revision -cmatch '^[0-9a-f]{40}$') { return $revision }
         return "未知（安装记录不完整）"
     }
@@ -79,7 +85,7 @@ function Show-Version {
 }
 
 function New-WorkDirectory {
-    $path = Join-Path $RimeDir (".rime-ice-helper." + [guid]::NewGuid().ToString("N"))
+    $path = Join-Path $RimeDir (".rime-lince-helper." + [guid]::NewGuid().ToString("N"))
     [IO.Directory]::CreateDirectory($path) | Out-Null
     return $path
 }
@@ -102,7 +108,7 @@ function Assert-Target {
 }
 
 function New-BackupDirectory {
-    $root = Join-Path $RimeDir ".rime-ice-backups"
+    $root = Join-Path $RimeDir ".rime-lince-backups"
     $item = Get-Item -LiteralPath $root -Force -ErrorAction SilentlyContinue
     if ($item -and ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw "备份目录不能是符号链接或目录联接。" }
     $path = Join-Path $root ((Get-Date -Format 'yyyyMMdd-HHmmss') + "." + [guid]::NewGuid().ToString("N"))
@@ -180,6 +186,7 @@ function Install-Or-Update {
         Assert-Target $StateName
         $backup = New-BackupDirectory
         if (Test-Path -LiteralPath $StateFile -PathType Leaf) { Copy-Item -LiteralPath $StateFile -Destination (Join-Path $backup $StateName) }
+        if (Test-Path -LiteralPath $LegacyStateFile -PathType Leaf) { Copy-Item -LiteralPath $LegacyStateFile -Destination (Join-Path $backup $LegacyStateName) }
         foreach ($entry in $plan) {
             if (Test-Path -LiteralPath $entry.Destination -PathType Leaf) {
                 $backupPath = Join-Path $backup $entry.Relative
@@ -251,7 +258,7 @@ function Download-Model {
         Invoke-WebRequest -Uri $model.Url -OutFile $download -UseBasicParsing
         if ((Get-Item -LiteralPath $download).Length -eq 0) { throw "模型下载为空，未修改配置。" }
         $language = [IO.Path]::GetFileNameWithoutExtension($model.Filename)
-        $lines = @("# encoding: utf-8", "# 由 others/helper.ps1 生成；原配置保存在 .rime-ice-backups/。", "patch:")
+        $lines = @("# encoding: utf-8", "# 由 others/helper.ps1 生成；原配置保存在 .rime-lince-backups/。", "patch:")
         if ($correction -match '^(y|yes)$') { $lines += '  "translator/enable_correction": true' }
         $lines += @(
             "  grammar:", "    language: $language", "    collocation_max_length: 6", "    collocation_min_length: 3",
@@ -278,7 +285,7 @@ switch ($Action) {
     "version" { Show-Version }
     "help" {
         Write-Host "在 Rime 用户目录运行 others/helper.ps1；参数 -Action install / grammar / version，-Schema 方案名，-RimeDir 用户目录。"
-        Write-Host "在线运行：irm https://raw.githubusercontent.com/LIPiston/rime-ice/main/others/helper.ps1 | iex"
+        Write-Host "在线运行：irm https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/helper.ps1 | iex"
     }
     default {
         while ($true) {

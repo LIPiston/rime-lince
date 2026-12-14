@@ -30,7 +30,7 @@ concurrency:
 
 jobs:
   sync:
-    if: github.repository == 'LIPiston/rime-ice'
+    if: github.repository == 'LIPiston/rime-lince'
     runs-on: ubuntu-latest
     env:
       TARGET_BRANCH: ${{ inputs.target_branch || 'main' }}

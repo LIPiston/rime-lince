@@ -11,7 +11,7 @@ jobs:
   smoke-linux:
     name: Lint and Test
     runs-on: ubuntu-26.04
-    if: github.repository == 'iDvel/rime-ice'
+    if: github.repository == 'LIPiston/rime-lince'
 
     steps:
       - name: Checkout repository
@@ -33,6 +33,7 @@ jobs:
 
       - name: Run test suite
         env:
+          # 新仓库初期沿用上游提供的测试 CLI；项目自身的发布包不包含该工具。
           RIME_CLI_URL: https://github.com/iDvel/rime-ice/releases/download/tools/rime-1.17.0-lua-5.4-cli-linux-x86_64.zip
           RIME_CLI_CACHE_PATH: ${{ runner.temp }}/rime-cli-cache/rime-cli.zip
         run: make -C others/script smoke

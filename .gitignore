@@ -22,5 +22,6 @@ rime_patch
 .env
 
 .rime-ice-installed-revision
+.rime-lince-installed-revision
 
 .zcode/
