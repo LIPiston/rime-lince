@@ -1,8 +1,8 @@
 # 功能输入与快捷键速查
 
-[文档中心](README.md) | [项目 README](../../README.md) | [安装指南](Installation.md) | [仓库文件说明](Repository-Guide.md) | [上游更新与适配](Upstream-Integration.md)
-
 本文按当前仓库的方案配置、Lua 脚本和符号表整理。主要适用于「猞猁拼音」全拼和仓库内的七种双拼；[九键方案](#九键与其他版本)另有说明。个人补丁可能改变触发词或快捷键，以实际部署的配置为准。
+
+[文档中心](README.md) | [项目 README](../../README.md) | [安装指南](Installation.md) | [仓库文件说明](Repository-Guide.md) | [上游更新与适配](Upstream-Integration.md)
 
 请在 **Rime 中文模式**、输入框获得焦点时输入下面的编码，区分大小写。例如 `uU` 是小写 `u` 加大写 `U`，`cC` 是小写 `c` 加大写 `C`。可以按住 Shift 输入大写字母；单独点按左 Shift 会切换中英文。
 
@@ -271,7 +271,6 @@
 - 自定义短语使用 `custom_phrase_t9.txt`，编码应为数字。
 - 默认未挂载拆字、农历、Unicode、数字金额、UUID、以词定字等全拼中的组件；英文翻译器默认也未启用。
 - `uhelp` 使用帮助目前接入全拼和七种双拼，九键未接入。
-- `others/no_lua_schema/` 等替代配置有自己的能力范围；不带 Lua 的版本不提供依赖 Lua 的日期时间、计算器等功能。
 
 ## 输入时怎样查功能
 

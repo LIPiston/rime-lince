@@ -1,6 +1,6 @@
 # 更新日志
 
-除日常更新词库外的一些主要更新 🆕、破坏性变更 ⚠️。
+本文记录猞猁拼音的重要更新和破坏性变更；日常词库更新不逐项列出。
 
 [文档中心](README.md) | [安装指南](Installation.md) | [功能输入与快捷键速查](Feature-Reference.md) | [仓库文件说明](Repository-Guide.md) | [上游更新与适配](Upstream-Integration.md)
 
@@ -8,6 +8,10 @@
 
 ## 2026-12-14
 
+- ⚠️ chore：移除 Go 词库处理工具及其专用输入数据，不再提供 `make build`。词库、中英混输和 OpenCC 映射继续跟随 rime-ice 上游成品文件。
+- ci：移除测试工作流和 smoke 测试框架。保留本地 YAML、Lua 检查，以及词库更新和发布工作流；功能改动在本地客户端验证后提交。
+- chore：配置助手移至 `others/script/helper.sh` 和 `others/script/helper.ps1`，更新安装配方和文档入口；移除已由助手覆盖的独立语法模型下载脚本。
+- chore：移除 Hamster 专用补丁、安装说明和未被方案引用的 iRime 九键预编辑脚本，保留中文九键方案。
 - ⚠️ refactor(config)!：项目统一使用“猞猁拼音”和 `rime-lince`；全拼方案 ID、主词典名及相关文件由 `rime_ice` 改为 `rime-lince`。默认方案、双拼词典引用、安装配方、脚本和测试同步更新。已有用户需迁移自定义补丁、方案列表及用户词库设置，详见[迁移说明](Installation.md#从旧-rime_ice-id-迁移)。
 - 全拼算法节点由 `algebra_rime_ice` 改为 `algebra_rime-lince`，引用该节点的自定义补丁需同步修改。
 - 项目署名保留原始上游作者 Dvel 为第一作者，LIPiston 为第二作者；各第三方内容保留原有署名和许可。

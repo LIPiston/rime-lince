@@ -33,5 +33,5 @@ install_files: >-
   melt_eng.dict.yaml
   custom_phrase.txt
   others/version
-  others/helper.sh
-  others/helper.ps1
+  others/script/helper.sh
+  others/script/helper.ps1

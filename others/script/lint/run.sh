@@ -35,8 +35,6 @@ find_business_yaml_files() {
         \( -path "./.git" -o -path "./.git/*" -o -path "./.github" -o -path "./.github/*" -o -path "./others" -o -path "./others/*" \) -prune \
         -o \
         \( -maxdepth 1 -type f \( -name "*.yaml" -o -name "*.yml" \) ! -name "*.dict.yaml" -print \)
-      find ./others/no_lua_schema \
-        -maxdepth 1 -type f \( -name "*.yaml" -o -name "*.yml" \) ! -name "*.dict.yaml" -print
     }
   ) | sort -u
 }
@@ -249,11 +247,6 @@ run_lua_lint() {
   return 1
 }
 
-run_lua_format_check() {
-  log_warn 'lua-format-check is not enabled yet'
-  return 1
-}
-
 run_all() {
   run_yaml_lint
   run_lua_lint
@@ -266,7 +259,6 @@ Usage: bash others/script/lint/run.sh <command>
 Commands:
   yaml-lint
   lua-lint
-  lua-format-check
   all
 EOF
 }
@@ -279,9 +271,6 @@ main() {
       ;;
     lua-lint)
       run_lua_lint
-      ;;
-    lua-format-check)
-      run_lua_format_check
       ;;
     all)
       run_all

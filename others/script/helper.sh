@@ -126,7 +126,7 @@ installable() {
   case "$1" in
     *.custom.yaml|*.gram|*.userdb/*) return 1 ;;
     cn_dicts/*|en_dicts/*|opencc/*|lua/*) return 0 ;;
-    custom_phrase.txt|others/version|others/helper.sh|others/helper.ps1|others/get-grammar-bash.sh|others/get-grammar-powershell.ps1) return 0 ;;
+    custom_phrase.txt|others/version|others/script/helper.sh|others/script/helper.ps1) return 0 ;;
     */*|recipe.yaml|installation.yaml|user.yaml) return 1 ;;
     *.yaml) return 0 ;;
     *) return 1 ;;
@@ -270,7 +270,7 @@ download_model() {
   download "$MODEL_URL" "$WORK/model.gram"
   [ -s "$WORK/model.gram" ] || fail '模型下载为空，未修改配置。'
   {
-    printf '# encoding: utf-8\n# 由 others/helper.sh 生成；原配置保存在 .rime-lince-backups/。\npatch:\n'
+    printf '# encoding: utf-8\n# 由 others/script/helper.sh 生成；原配置保存在 .rime-lince-backups/。\npatch:\n'
     if [ "$correction" = true ]; then printf '  "translator/enable_correction": true\n'; fi
     cat <<YAML
   grammar:
@@ -299,13 +299,13 @@ YAML
 usage() {
   cat <<'USAGE'
 用法（在 Rime 用户目录运行）：
-  sh others/helper.sh                         打开菜单
-  sh others/helper.sh --install               安装/更新配置
-  sh others/helper.sh --grammar [方案名]      下载语言模型
-  sh others/helper.sh --version               查看当前版本（网络失败时显示本地记录）
+  sh others/script/helper.sh                         打开菜单
+  sh others/script/helper.sh --install               安装/更新配置
+  sh others/script/helper.sh --grammar [方案名]      下载语言模型
+  sh others/script/helper.sh --version               查看当前版本（网络失败时显示本地记录）
 可用 RIME_DIR 指定用户目录，RIME_REPO / RIME_BRANCH 指定来源（默认 LIPiston/rime-lince / main）。
 在线运行：
-  curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/helper.sh | sh
+  curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/script/helper.sh | sh
 USAGE
 }
 
