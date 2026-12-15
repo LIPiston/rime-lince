@@ -21,17 +21,18 @@ jobs:
           # opencc_dict -i opencc/emoji.txt -o opencc/emoji.ocd2 -f text -t ocd2
 
           mkdir dist
+          notices=(LICENSE others/docs/Credits.md others/docs/licenses/*.txt)
           echo "Pack all ..."
-          zip -r dist/full.zip *.schema.yaml *.dict.yaml default.yaml symbols*.yaml squirrel.yaml weasel.yaml custom_phrase.txt cn_dicts en_dicts lua opencc LICENSE
+          zip -r dist/full.zip *.schema.yaml *.dict.yaml default.yaml symbols*.yaml squirrel.yaml weasel.yaml custom_phrase.txt cn_dicts en_dicts lua opencc "${notices[@]}"
           python3 others/scripts/pack_cyime.py
           echo "Pack dicts ..."
-          zip -r dist/all_dicts.zip cn_dicts en_dicts opencc radical_pinyin.dict.yaml
+          zip -r dist/all_dicts.zip cn_dicts en_dicts opencc radical_pinyin.dict.yaml "${notices[@]}"
           echo "Pack cn_dicts ..."
-          zip -r dist/cn_dicts.zip cn_dicts
+          zip -r dist/cn_dicts.zip cn_dicts "${notices[@]}"
           echo "Pack en_dicts ..."
-          zip -r dist/en_dicts.zip en_dicts
+          zip -r dist/en_dicts.zip en_dicts "${notices[@]}"
           echo "Pack opencc ..."
-          zip -r dist/opencc.zip opencc
+          zip -r dist/opencc.zip opencc "${notices[@]}"
           echo "copy LICENSE and README.md..."
           cp LICENSE dist/LICENSE.txt
           cp README.md dist/README.md
@@ -66,7 +67,9 @@ jobs:
             - `en_dicts.zip`：英文词库
             - `opencc.zip`：opencc 词库（emoji 等）
             - `all_dicts.zip`：以上四个词库的整合
-            - `LICENSE.txt`：开源协议
+            - `LICENSE.txt`：猞猁拼音主体的 GPL-3.0-only 许可
+
+            各压缩包内均附有 `others/docs/Credits.md` 和许可正文（CyIME 包在 `lince/` 下）。部分词库限非商业性使用，详见[致谢与许可](https://github.com/LIPiston/rime-lince/blob/${{ github.sha }}/others/docs/Credits.md)。
 
           tag_name: nightly
           name: "nightly build"

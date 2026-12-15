@@ -5,6 +5,9 @@ recipe:
   description: >-
     猞猁拼音（完整安装、更新）
 install_files: >-
+  LICENSE
+  others/docs/Credits.md
+  others/docs/licenses/*.txt
   cn_dicts/*.dict.yaml
   en_dicts/*.dict.yaml
   en_dicts/cn_en*.txt

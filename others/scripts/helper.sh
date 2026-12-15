@@ -1,4 +1,5 @@
 #!/bin/sh
+# 2026-12-15 猞猁拼音修改自 iDvel/rime-ice，适配安装路径和随附许可。
 # 支持 Android/MT 管理器、Linux、macOS、Git Bash；也可通过 curl | sh 运行。
 # 用一个完整的复合命令读取脚本，避免更新 helper 自身时影响尚未执行的代码。
 (
@@ -126,6 +127,7 @@ installable() {
   case "$1" in
     *.custom.yaml|*.gram|*.userdb/*) return 1 ;;
     cn_dicts/*|en_dicts/*|opencc/*|lua/*) return 0 ;;
+    LICENSE|others/docs/Credits.md|others/docs/licenses/*.txt) return 0 ;;
     custom_phrase.txt|others/version|others/scripts/helper.sh|others/scripts/helper.ps1) return 0 ;;
     */*|recipe.yaml|installation.yaml|user.yaml) return 1 ;;
     *.yaml) return 0 ;;

@@ -1,5 +1,6 @@
 ﻿# encoding: utf-8
 # Windows PowerShell 5.1 / PowerShell 7；在 Rime 用户目录运行，或通过 irm | iex 运行。
+# 2026-12-15 猞猁拼音修改自 iDvel/rime-ice，适配安装路径和随附许可。
 param(
     [ValidateSet("menu", "install", "update", "grammar", "version", "help")]
     [string]$Action = "menu",
@@ -121,6 +122,7 @@ function Test-Installable {
     param([string]$Relative)
     if ($Relative -match '\.custom\.yaml$|\.gram$|\.userdb/') { return $false }
     if ($Relative -match '^(cn_dicts|en_dicts|opencc|lua)/') { return $true }
+    if ($Relative -match '^(LICENSE|others/docs/Credits\.md|others/docs/licenses/[^/]+\.txt)$') { return $true }
     if ($Relative -match '^(custom_phrase\.txt|others/version|others/scripts/helper\.(sh|ps1))$') { return $true }
     if ($Relative -match '/|^(recipe|installation|user)\.yaml$') { return $false }
     return $Relative -match '\.yaml$'

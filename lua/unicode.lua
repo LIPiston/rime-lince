@@ -1,4 +1,7 @@
 -- Unicode
+-- Copyright (C) 2021 Shewer Lu <shewer@gmail.com>
+-- Distributed under terms of the MIT license. See others/docs/licenses/MIT.txt.
+-- 2026-12-15 猞猁拼音恢复原作者署名和许可声明，沿用雾凇拼音的实现。
 -- 复制自： https://github.com/shewer/librime-lua-script/blob/main/lua/component/unicode.lua
 -- 示例：输入 U62fc 得到「拼」
 -- 触发前缀默认为 recognizer/patterns/unicode 的第 2 个字符，即 U

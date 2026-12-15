@@ -1,5 +1,6 @@
 # Rime default settings
 # encoding: utf-8
+# 2026-12-14 猞猁拼音基于 iDvel/rime-ice 修改，将默认全拼方案改为 rime-lince。
 
 
 # 要比共享目录的同名文件的 config_version 大才可以生效

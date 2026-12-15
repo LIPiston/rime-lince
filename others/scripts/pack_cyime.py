@@ -36,7 +36,8 @@ def pack(archive):
 
     # CyIME 只从 default.yaml 读取首选方案，客户端管理全局配置和自定义短语。
     add("default.yaml", "schema_list:\n  - schema: rime-lince\n")
-    add("lince/LICENSE", (ROOT / "LICENSE").read_bytes())
+    for path in (ROOT / "LICENSE", ROOT / "others/docs/Credits.md", *sorted(ROOT.glob("others/docs/licenses/*.txt"))):
+        add("lince/" + path.relative_to(ROOT).as_posix(), path.read_bytes())
     modules = {"convert_ar_num_to_zh"}
     schemas = ["rime-lince", "t9", "melt_eng", "radical_pinyin"]
     schemas += sorted(p.name.removesuffix(".schema.yaml") for p in ROOT.glob("double_pinyin*.schema.yaml"))

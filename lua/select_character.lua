@@ -1,5 +1,8 @@
 -- 以词定字
 -- 原脚本 https://github.com/BlindingDark/rime-lua-select-character
+-- 原作由 BlindingDark 按 GNU LGPL v3 发布，见 others/docs/licenses/LGPL-3.0.txt。
+-- 下列取字和长句处理改动来自雾凇拼音 https://github.com/iDvel/rime-ice
+-- 2026-12-15 猞猁拼音补充许可和修改来源说明。
 -- 可在 default.yaml → key_binder 下配置快捷键，默认为左右中括号 [ ]
 -- 20230526195910 不再错误地获取commit_text，而是直接获取get_selected_candidate().text
 -- 20240128141207 重写：将读取设置移动到 init 方法中；简化中文取字方法；预先判断候选存在与否，无候选取 input

@@ -1,6 +1,7 @@
 # Rime schema
 # vim: set sw=2 sts=2 et:
 # encoding: utf-8
+# 2026-12-14 猞猁拼音基于 iDvel/rime-ice 修改，将全拼派生规则改为 algebra_rime-lince。
 #
 # 复制自 https://github.com/tumuyan/rime-melt，修改了拼写派生
 # 感谢 @[Mirtle](https://github.com/mirtlecn) 贡献的极其好用的拼写派生

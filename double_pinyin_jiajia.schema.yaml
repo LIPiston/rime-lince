@@ -1,5 +1,6 @@
 # Rime schema
 # encoding: utf-8
+# 2026-12-14 猞猁拼音基于 iDvel/rime-ice 修改，调整方案说明，改用 rime-lince 主词典和反查词典。
 
 # 复制自 rime-lince.schema.yaml ，适配了双拼。
 # 双拼键位映射复制自 https://github.com/rime/rime-double-pinyin

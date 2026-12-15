@@ -15,7 +15,9 @@
 - 自动更新的 [Minecraft 词库](https://github.com/LIPiston/fcitx5-pinyin-minecraft)
 - 添加了好几个配色（懒得做演示了）
 
-完整来源与许可见[致谢与许可](others/docs/Credits.md)。
+## 许可
+
+猞猁拼音主体及对雾凇拼音的修改采用 [GPL-3.0-only](LICENSE)。第三方词库、映射和脚本各自保留原许可。萌娘百科和 Minecraft Wiki 的相关内容限非商业性使用，英文主词库的部分数据商用前需核实授权。使用或再分发前，请按文件查阅[致谢与许可](others/docs/Credits.md)。
 
 ## HOW-TO-USE
 

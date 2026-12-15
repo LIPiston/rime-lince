@@ -4,6 +4,9 @@ name = "猞猁拼音（完整安装、更新）"
 
 [install]
 source = [
+  "LICENSE",
+  "others/docs/Credits.md",
+  "others/docs/licenses/*.txt",
   "cn_dicts/*.dict.yaml",
   "en_dicts/*.dict.yaml",
   "*.schema.yaml",
