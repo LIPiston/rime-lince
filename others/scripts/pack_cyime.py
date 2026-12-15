@@ -1,0 +1,97 @@
+"""生成可与 CyIME 内置雾凇拼音共存的方案包。"""
+
+import re
+from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+
+ROOT = Path(__file__).resolve().parents[2]
+OUTPUT = ROOT / "dist/cyime.zip"
+
+
+def adapt_schema(text, modules):
+    # 保留 rime-lince 和 CyIME 九键布局绑定的 t9。仅重命名资源引用，
+    # 不改 melt_eng 翻译器的配置节点或 algebra_double_pinyin 等拼写规则。
+    text = re.sub(
+        r"(?m)^( +(?:schema_id: |prism: |dictionary: |- ))(double_pinyin\w*|melt_eng|radical_pinyin)\b",
+        r"\1lince_\2", text,
+    )
+    text = text.replace("__include: symbols_", "__include: lince_symbols_")
+    text = text.replace("user_dict: en_dicts/", "user_dict: lince_en_dicts/")
+    text = text.replace("opencc_config: emoji.json", "opencc_config: lince_emoji.json")
+
+    # Lua 模块改名后仍用原配置节，例如 *lince_date_translator@date_translator。
+    def lua_component(match):
+        component, module, namespace = match.groups()
+        modules.add(module)
+        if namespace == "radical_pinyin":
+            namespace = "lince_radical_pinyin"
+        return f"{component}lince_{module}@{namespace or module}"
+
+    return re.sub(r"(?m)^( +- lua_\w+@\*)(\w+)(?:@(\w+))?", lua_component, text)
+
+
+def pack(archive):
+    def add(name, data):
+        archive.writestr(ZipInfo(name), data, compress_type=ZIP_DEFLATED)
+
+    # CyIME 只从 default.yaml 读取首选方案，客户端管理全局配置和自定义短语。
+    add("default.yaml", "schema_list:\n  - schema: rime-lince\n")
+    add("lince/LICENSE", (ROOT / "LICENSE").read_bytes())
+    modules = {"convert_ar_num_to_zh"}
+    schemas = ["rime-lince", "t9", "melt_eng", "radical_pinyin"]
+    schemas += sorted(p.name.removesuffix(".schema.yaml") for p in ROOT.glob("double_pinyin*.schema.yaml"))
+    required = set()
+    for schema in schemas:
+        name = f"{schema}.schema.yaml"
+        text = adapt_schema((ROOT / name).read_text(encoding="utf-8"), modules)
+        if schema not in ("rime-lince", "t9"):
+            name = "lince_" + name
+        if schema.startswith("double_pinyin") or schema == "t9":
+            text = text.replace("  name: ", "  name: 猞猁拼音 · ", 1)
+        schema_id = re.search(r"(?m)^  schema_id: ([\w-]+)", text)
+        if not schema_id or name != f"{schema_id[1]}.schema.yaml":
+            raise ValueError(f"{name} 与 schema_id 不匹配")
+        for ref in re.findall(r"(?m)^  dictionary: ([\w/-]+)", text):
+            required.add(f"{ref}.dict.yaml")
+        for ref in re.findall(r"(?m)^  user_dict: (\S+/\S+)", text):
+            required.add(f"{ref}.txt")
+        add(name, text)
+
+    for schema in ("rime-lince", "melt_eng", "radical_pinyin"):
+        name = f"{schema}.dict.yaml"
+        header, separator, entries = (ROOT / name).read_bytes().partition(b"\n...")
+        if schema != "rime-lince":
+            name = "lince_" + name
+            header = header.replace(b"\nname: ", b"\nname: lince_", 1)
+        header = header.replace(b"- cn_dicts/", b"- lince_cn_dicts/")
+        header = header.replace(b"- en_dicts/", b"- lince_en_dicts/")
+        for table in re.findall(rb"(?m)^  - ([\w/-]+)", header):
+            required.add(table.decode() + ".dict.yaml")
+        add(name, header + separator + entries)
+    for pattern in ("cn_dicts/*.dict.yaml", "en_dicts/*.dict.yaml", "en_dicts/cn_en*.txt"):
+        for path in sorted(ROOT.glob(pattern)):
+            add("lince_" + path.relative_to(ROOT).as_posix(), path.read_bytes())
+
+    for module in sorted(modules):
+        text = (ROOT / f"lua/{module}.lua").read_text(encoding="utf-8")
+        text = text.replace('require("convert_ar_num_to_zh")', 'require("lince_convert_ar_num_to_zh")')
+        text = text.replace("lua/lunar.db", "lua/lince_lunar.db")
+        add(f"lua/lince_{module}.lua", text)
+    add("lua/lince_lunar.db", (ROOT / "lua/lunar.db").read_bytes())
+    for name in ("symbols_v.yaml", "symbols_caps_v.yaml"):
+        add("lince_" + name, (ROOT / name).read_bytes())
+    emoji = (ROOT / "opencc/emoji.json").read_text(encoding="utf-8")
+    for name in ("emoji.txt", "others.txt"):
+        emoji = emoji.replace(f'"{name}"', f'"lince_{name}"')
+        add("opencc/lince_" + name, (ROOT / "opencc" / name).read_bytes())
+    add("opencc/lince_emoji.json", emoji)
+    missing = required.difference(archive.namelist())
+    if missing:
+        raise ValueError(f"方案包缺少依赖文件 {sorted(missing)}")
+
+
+if __name__ == "__main__":
+    OUTPUT.parent.mkdir(exist_ok=True)
+    with ZipFile(OUTPUT, "w") as archive:
+        pack(archive)
+    print(OUTPUT)

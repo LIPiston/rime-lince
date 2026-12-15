@@ -1,11 +1,11 @@
 [recipe]
-id = "all"
-name = "完整安装、更新"
+id = "rime-lince"
+name = "猞猁拼音（完整安装、更新）"
 
 [install]
 source = [
-  "cn_dicts/*",
-  "en_dicts/*",
+  "cn_dicts/*.dict.yaml",
+  "en_dicts/*.dict.yaml",
   "*.schema.yaml",
   "*.dict.yaml",
   "default.yaml",
@@ -13,6 +13,9 @@ source = [
   "weasel.yaml",
   "symbols_v.yaml",
   "symbols_caps_v.yaml",
-  "custom_phrase.txt",
+  "others/version",
+  "others/scripts/helper.sh",
+  "others/scripts/helper.ps1",
 ]
-assets = ["lua/**", "opencc/**"]
+# stabledb 短语和混输表由输入法在运行时读取。
+assets = ["custom_phrase.txt", "en_dicts/cn_en*.txt", "lua/**", "opencc/**"]

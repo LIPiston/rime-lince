@@ -18,6 +18,8 @@ schema:
   schema_id: double_pinyin
   name: 自然码双拼
   version: "1"
+  language: zh
+  input_scheme: double_pinyin
   author:
     - Dvel
     - LIPiston

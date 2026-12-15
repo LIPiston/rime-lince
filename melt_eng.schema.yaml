@@ -10,6 +10,8 @@ schema:
   schema_id: melt_eng
   name: Easy English Nano
   version: "2026-01-30"
+  language: en
+  input_scheme: words
   author:
     - Patrick <ipatrickmac@gmail.com>
     - tumuyan <tumuyan@21cn.com>

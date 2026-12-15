@@ -18,6 +18,8 @@ schema:
   schema_id: t9
   name: 中文九键
   version: "3.0.0"
+  language: zh
+  input_scheme: pinyin
   author:
     - Dvel
     - LIPiston
@@ -68,6 +70,7 @@ recognizer:
     calculator: "^=.+"                 # 响应 lua_translator@*calc_translator，计算器。前缀设定项 calculator/prefix
 
 translator:
+  dictionary: rime-lince  # 供导入时未展开 __include 的客户端识别词库
   prism: t9
   spelling_hints: 100
   comment_format: []

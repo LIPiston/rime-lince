@@ -18,6 +18,8 @@ schema:
   schema_id: double_pinyin_jiajia
   name: 拼音加加双拼
   version: "1"
+  language: zh
+  input_scheme: double_pinyin
   author:
     - Owen
   description: |

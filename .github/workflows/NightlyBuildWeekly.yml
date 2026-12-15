@@ -22,8 +22,8 @@ jobs:
 
           mkdir dist
           echo "Pack all ..."
-          find . -maxdepth 1 -name "*.lua" -o -name "*.yaml" -o -name "*.txt" | zip dist/full.zip -@
-          zip -r dist/full.zip cn_dicts cn_dicts_cell en_dicts lua opencc LICENSE
+          zip -r dist/full.zip *.schema.yaml *.dict.yaml default.yaml symbols*.yaml squirrel.yaml weasel.yaml custom_phrase.txt cn_dicts en_dicts lua opencc LICENSE
+          python3 others/scripts/pack_cyime.py
           echo "Pack dicts ..."
           zip -r dist/all_dicts.zip cn_dicts en_dicts opencc radical_pinyin.dict.yaml
           echo "Pack cn_dicts ..."
@@ -56,11 +56,12 @@ jobs:
           body: |
             ## 说明
 
-            这里是每次提交后自动打包的版本，包含最新的功能和词库
+            每周自动构建，也可手动触发，包含最新的功能和词库
             📅 构建时间：${{ steps.time.outputs.time }}
 
             - `README.md`：简易的使用说明
             - `full.zip` : 包含所有词典和方案文件
+            - `cyime.zip`：在 CyIME 的「语言与方案 → 导入方案」中直接选择此文件
             - `cn_dicts.zip`：中文词库
             - `en_dicts.zip`：英文词库
             - `opencc.zip`：opencc 词库（emoji 等）

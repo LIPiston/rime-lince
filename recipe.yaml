@@ -1,35 +1,23 @@
 # encoding: utf-8
 ---
 recipe:
-  Rx: all
+  Rx: rime-lince
   description: >-
-    完整安装、更新
+    猞猁拼音（完整安装、更新）
 install_files: >-
-  cn_dicts/*.*
-  en_dicts/*.*
+  cn_dicts/*.dict.yaml
+  en_dicts/*.dict.yaml
+  en_dicts/cn_en*.txt
   opencc/*.*
   lua/*.*
-  build/.gitkeep
   lua/cold_word_drop/*.*
   default.yaml
   squirrel.yaml
   weasel.yaml
-  rime-lince.schema.yaml
-  rime-lince.dict.yaml
-  t9.schema.yaml
-  double_pinyin.schema.yaml
-  double_pinyin_abc.schema.yaml
-  double_pinyin_mspy.schema.yaml
-  double_pinyin_sogou.schema.yaml
-  double_pinyin_flypy.schema.yaml
-  double_pinyin_ziguang.schema.yaml
-  double_pinyin_jiajia.schema.yaml
+  *.schema.yaml
+  *.dict.yaml
   symbols_v.yaml
   symbols_caps_v.yaml
-  radical_pinyin.schema.yaml
-  radical_pinyin.dict.yaml
-  melt_eng.schema.yaml
-  melt_eng.dict.yaml
   custom_phrase.txt
   others/version
   others/scripts/helper.sh

@@ -56,7 +56,7 @@
 - `default.yaml`：全局默认设置，包括启用方案和通用行为。
 - `weasel.yaml`：小狼毫配置。
 - `squirrel.yaml`：鼠须管配置。
-- `recipe.yaml`、`recipe.toml`：Plum 默认完整安装配方。
+- `recipe.toml` 和 `recipe.yaml` 分别供 Plum 2 和旧版 Plum 完整安装。两份配方应包含相同的文件。Plum 2 将词库源文件放到 `source`，将 Lua、OpenCC、自定义短语和中英混输表放到 `assets`。
 - `symbols_v.yaml`、`symbols_caps_v.yaml` 等 `symbols*` 文件：控制 `v`/`V` 模式下的符号输入。
 - `custom_phrase.txt`：全拼自定义短语。
 
@@ -65,6 +65,7 @@
 - `lua/`：使用 `librime-lua` API 的扩展脚本。
 - `radical_pinyin.*.yaml` 和 `lua/search.lua`：与 [部件拆字方案上游](https://github.com/mirtlecn/rime-radical-pinyin) 关联。改动前先核对上游实现，并检查猞猁拼音所需的兼容适配。
 - [others/scripts/helper.sh](../scripts/helper.sh)、[helper.ps1](../scripts/helper.ps1)：安装、更新配置，下载语言模型和查看版本。
+- [pack_cyime.py](../scripts/pack_cyime.py) 用于构建 [CyIME 方案包](Installation.md#cyime)。在仓库根目录运行 `python3 others/scripts/pack_cyime.py` 生成 `dist/cyime.zip`。资源改名只作用于包内文件。
 
 ## 本地验证
 

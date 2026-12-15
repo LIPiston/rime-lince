@@ -11,7 +11,8 @@
     - [指定操作](#指定操作)
     - [语言模型](#语言模型)
   - [手动安装](#手动安装)
-  - [东风破 plum](#东风破-plum)
+  - [东风破 Plum](#东风破-plum)
+  - [CyIME](#cyime)
   - [Git 安装](#git-安装)
   - [Fcitx5.js](#fcitx5js)
   - [Fcitx For Android](#fcitx-for-android)
@@ -51,7 +52,7 @@
 ## 安装
 
 > [!IMPORTANT]
-> 本项目目前维护手动、helper 和 Plum 安装方式，其余方式由社区维护，不保证及时更新和兼容性。如遇问题，请在本项目 issue 中反馈。
+> 本项目维护手动、helper、Plum 安装方式和 CyIME 方案包。其余方式由社区维护，如遇问题，请在本项目 issue 中反馈。
 
 ### helper 在线安装与更新
 
@@ -134,39 +135,43 @@ Invoke-WebRequest https://raw.githubusercontent.com/LIPiston/rime-lince/main/oth
 
 如果单独使用词库，注意：`rime-lince.dict.yaml` 下面包含了大写字母，这和配置有些许绑定，可以直接删除，详细说明：[#356](https://github.com/LIPiston/rime-lince/issues/356)
 
-### 东风破 plum
+### 东风破 Plum
 
-Plum 这是 [Rime 官方](https://github.com/rime/plum) 使用配置管理工具，可以一行命令安装、配置和更新猞猁拼音。
+[东风破 Plum](https://github.com/rime/plum) 是 Rime 的配置管理工具。仓库提供一套完整安装配方，包含全拼、七种双拼、九键和配套词库。安装或更新前请备份 Rime 用户目录，尤其是 `custom_phrase.txt`，旧版 Plum 会覆盖同名文件。
 
-**1. 安装 plum：**
+**Plum 2** 使用 [recipe.toml](../../recipe.toml)。已有 `rime` 命令可跳过工具安装。Linux 请先安装 librime 和 Lua 插件。Linux 和 macOS 用户可在终端运行以下命令安装 Plum。
 
 ```bash
-# 请先安装 git 和 bash，并加入环境变量
-# 请确保和 github.com 的连接稳定
-cd ~
-git clone https://github.com/rime/plum.git plum
-# 卸载 plum 只需要删除 ~/plum 文件夹即可
+curl -fsSL https://raw.githubusercontent.com/rime/plum/master/rime-install | bash
 ```
 
-plum 的一般用法是：
+Windows 用户可在 PowerShell 中安装 Plum。
 
-```bash
-cd ~/plum
-# 安装配方到官方客户端的 Rime 目录：
-bash rime-install {recipe_name}
-# 对于非 Squirrel、Weasel 和 iBus 客户端，请通过 rime_dir 变量，手动指定 Rime 用户目录：
-rime_dir="$HOME/.local/share/fcitx5/rime" bash rime-install {recipe_name}
+```powershell
+irm https://raw.githubusercontent.com/rime/plum/master/rime-install.ps1 | iex
 ```
 
-**2. 安装或更新完整配置**
+重新打开终端，运行以下命令安装或更新并部署到自动检测的输入法前端。需要指定 Fcitx5 时，将 `auto` 换成 `fcitx5-rime`。
 
-仓库根目录提供默认的完整安装配方：
+```sh
+rime install LIPiston/rime-lince --deploy --frontend auto
+```
+
+**旧版 Plum** 使用 [recipe.yaml](../../recipe.yaml)。在已克隆的 `plum` 目录中运行，安装后手动重新部署 Rime。使用非默认用户目录时，可在命令前加上 `rime_dir="$HOME/.local/share/fcitx5/rime"`。
 
 ```bash
-bash rime-install LIPiston/rime-lince --deploy
+plum_legacy=1 bash rime-install LIPiston/rime-lince
 ```
 
 如需单独更新词库，可按[手动安装](#手动安装)说明覆盖相应目录；语言模型可通过[配置助手](#helper-在线安装与更新)下载和配置。
+
+### CyIME
+
+1. 下载 Nightly 的 [cyime.zip](https://github.com/LIPiston/rime-lince/releases/download/nightly/cyime.zip)，保留 ZIP 格式。
+2. 在 [CyIME](https://github.com/Cyletix/CyIME) 打开「设置 → 语言与方案 → 导入方案」，选择 `cyime.zip`，等待部署完成。
+3. 默认启用「猞猁拼音」全拼。需要双拼或九键时，在已安装方案中启用对应的「猞猁拼音 · …」方案。英文与部件拆字作为依赖随包安装，无需单独启用。
+
+专用包保留全拼 ID `rime-lince` 和九键 ID `t9`，双拼和辅助方案 ID 加上 `lince_` 前缀以避开内置方案。全局设置和自定义短语由 CyIME 管理。请使用专用包，直接导入 `full.zip` 可能覆盖内置雾凇拼音的同名资源。
 
 ### Git 安装
 
