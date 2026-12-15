@@ -8,7 +8,9 @@ on:
 jobs:
   Release:
     runs-on: ubuntu-latest
-    if: github.repository == 'LIPiston/rime-lince'
+    if: github.repository == 'LIPiston/rime-lince' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout
@@ -43,15 +45,7 @@ jobs:
           export TZ='Asia/Shanghai'
           echo "time=$(date +'%Y-%m-%d %H:%M:%S UTC+8')" >> $GITHUB_OUTPUT
 
-      - name: Delete existing nightly release
-        if: ${{ github.ref == 'refs/heads/main' }}
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh release delete nightly -y || echo "No existing nightly release to delete"
-
-      - name: Create nightly release
-        if: ${{ github.ref == 'refs/heads/main' }}
+      - name: Create or update nightly release
         uses: "softprops/action-gh-release@v2"
         with:
           body: |
