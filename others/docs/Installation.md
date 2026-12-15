@@ -7,10 +7,12 @@
 - [要求](#要求)
 - [从旧 rime_ice ID 迁移](#从旧-rime_ice-id-迁移)
 - [安装](#安装)
+  - [helper 在线安装与更新](#helper-在线安装与更新)
+    - [指定操作](#指定操作)
+    - [语言模型](#语言模型)
   - [手动安装](#手动安装)
   - [东风破 plum](#东风破-plum)
   - [Git 安装](#git-安装)
-  - [Arch Linux](#arch-linux)
   - [Fcitx5.js](#fcitx5js)
   - [Fcitx For Android](#fcitx-for-android)
 
@@ -53,22 +55,13 @@
 
 ### helper 在线安装与更新
 
-`others/script/helper.sh` 和 `others/script/helper.ps1` 提供一个简单的配置助手，菜单包含安装/更新配置、下载语言模型和查看当前版本。脚本以当前目录作为 Rime 用户目录，因此可以直接在手机文件管理器或终端进入 Rime 用户目录后运行。
+[helper.sh](../scripts/helper.sh) 和 [helper.ps1](../scripts/helper.ps1) 提供一个简单的配置助手，菜单包含安装/更新配置、下载语言模型和查看当前版本。脚本以当前目录作为 Rime 用户目录，因此可以直接在手机文件管理器或终端进入 Rime 用户目录后运行。
 
 Unix-like、Linux、macOS、Git Bash 或 Android shell：
 
 ```bash
 cd /path/to/rime
-curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/script/helper.sh | sh
-```
-
-也可以指定目录，或直接执行某一项：
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/script/helper.sh \
-  | RIME_DIR=/path/to/rime sh -s -- --install
-sh others/script/helper.sh --grammar double_pinyin_flypy
-sh others/script/helper.sh --version
+curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/scripts/helper.sh | sh
 ```
 
 在 Android 的 MT 管理器中可直接使用第一条命令，或先下载 `helper.sh` 再运行 `sh helper.sh --install`。脚本只依赖 POSIX shell、`curl`/`wget` 以及 `tar`/`unzip` 中的一组工具。
@@ -77,10 +70,59 @@ Windows PowerShell：
 
 ```powershell
 Set-Location C:\path\to\rime
-irm https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/script/helper.ps1 | iex
+irm https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/scripts/helper.ps1 | iex
 ```
 
 更新配置时，helper 不删除本地文件，并保留 `*.custom.yaml`、`custom_phrase.txt`、`.gram`、用户数据库和 `build/`。更新完成后需要重新部署 Rime。项目版本来自 `others/version`；实际安装的提交记录在用户目录根部的 `.rime-lince-installed-revision`，helper 也能读取旧版 `.rime-ice-installed-revision`，因此没有 `.git` 目录也可以判断更新状态。GitHub API 限流时会尝试提交 Atom 源；两者都不可用时仍可下载分支内容，但会把提交记录标记为未知。
+
+没有 `.git` 的普通用户目录可以使用配置助手；Git 管理的目录请使用 [Git 安装](#git-安装)中的 `git pull` 更新。
+
+#### 指定操作
+
+在 Rime 用户目录中，可以跳过主菜单直接执行某一项：
+
+```bash
+# 安装或更新完整配置
+curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/scripts/helper.sh | sh -s -- --install
+# 下载语言模型
+curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/scripts/helper.sh | sh -s -- --grammar
+# 查看当前版本
+curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/scripts/helper.sh | sh -s -- --version
+```
+
+通过 `RIME_DIR` 指定 Rime 用户目录：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/scripts/helper.sh \
+  | RIME_DIR=/path/to/rime sh -s -- --install
+```
+
+下载语言模型时可在 `--grammar` 后附带方案 ID，例如小鹤双拼：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/scripts/helper.sh \
+  | sh -s -- --grammar double_pinyin_flypy
+```
+
+Windows PowerShell 可先下载脚本，再使用 `-Action` 指定操作。以下命令同样在 Rime 用户目录运行：
+
+```powershell
+Invoke-WebRequest https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/scripts/helper.ps1 -OutFile helper.ps1
+.\helper.ps1 -Action install
+.\helper.ps1 -Action grammar -Schema double_pinyin_flypy
+.\helper.ps1 -Action version
+```
+
+每条命令独立使用；`-Action grammar` 不附带 `-Schema` 时会提示输入方案 ID，默认 `rime-lince`。需要指定其他用户目录时，可附加 `-RimeDir "C:\path\to\rime"`。下载后的 shell 脚本也可以用 `sh helper.sh --install`、`sh helper.sh --grammar` 或 `sh helper.sh --version` 运行。
+
+#### 语言模型
+
+在配置助手菜单选择「下载语言模型」，或使用上面的 `--grammar` / `-Action grammar` 命令。模型选项来自：
+
+- [万象语言模型（RIME-LMDG）](https://github.com/amzxyz/RIME-LMDG)：下载 `wanxiang-lts-zh-hans.gram`，使用 [LTS 发布版本](https://github.com/amzxyz/RIME-LMDG/releases/tag/LTS)。
+- [现代汉语常用语库 / 华宇](https://github.com/boomker/rime-fast-xhup)：下载 `zh-hans-t-huayu-v7-bgw.gram`，使用 [v1.0.0 发布版本](https://github.com/boomker/rime-fast-xhup/releases/tag/v1.0.0)。
+
+指定方案后仍需按提示选择模型和是否启用拼音纠错。helper 会将已有的 `<方案名>.custom.yaml` 和同名模型文件备份到 `.rime-lince-backups/`，再重新生成语言模型补丁；原补丁不会自动合并，请按需从备份中合并其他自定义设置。完成后重新部署 Rime。
 
 ### 手动安装
 
@@ -139,35 +181,6 @@ git pull
 ```
 
 通过 checkout 命令，您也可以实现更新部分文件的效果。
-
-### Arch Linux
-
-猞猁拼音请使用上文的手动、helper 或 Plum 方式安装到用户目录。AUR 的 [rime-ice-git](https://aur.archlinux.org/packages/rime-ice-git) 安装的是上游雾凇拼音；猞猁拼音的独立 AUR 包尚未建立。
-
-导入猞猁拼音配置后，可使用[补丁](https://github.com/rime/home/wiki/Configuration#補靪)的方式选择方案。
-
-参考下面的配置示例，修改对应输入法框架用户目录（见下）中的 `default.custom.yaml` 文件
-
-- iBus 为 `$HOME/.config/ibus/rime/`
-- Fcitx5 为 `$HOME/.local/share/fcitx5/rime/`
-
-<details>
-<summary>default.custom.yaml</summary>
-
-```yaml
-patch:
-  # 仅使用「猞猁拼音」的默认配置，配置此行即可
-  __include: rime-lince_suggestion:/
-  # 以下根据自己所需自行定义，仅做参考。
-  # 针对对应处方的定制条目，请使用 <recipe>.custom.yaml 中配置，例如 rime-lince.custom.yaml
-  __patch:
-    key_binder/bindings/+:
-      # 开启逗号句号翻页
-      - { when: paging, accept: comma, send: Page_Up }
-      - { when: has_menu, accept: period, send: Page_Down }
-```
-
-</details>
 
 ### Fcitx5.js
 

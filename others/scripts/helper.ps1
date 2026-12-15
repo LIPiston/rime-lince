@@ -121,7 +121,7 @@ function Test-Installable {
     param([string]$Relative)
     if ($Relative -match '\.custom\.yaml$|\.gram$|\.userdb/') { return $false }
     if ($Relative -match '^(cn_dicts|en_dicts|opencc|lua)/') { return $true }
-    if ($Relative -match '^(custom_phrase\.txt|others/version|others/script/helper\.(sh|ps1))$') { return $true }
+    if ($Relative -match '^(custom_phrase\.txt|others/version|others/scripts/helper\.(sh|ps1))$') { return $true }
     if ($Relative -match '/|^(recipe|installation|user)\.yaml$') { return $false }
     return $Relative -match '\.yaml$'
 }
@@ -258,7 +258,7 @@ function Download-Model {
         Invoke-WebRequest -Uri $model.Url -OutFile $download -UseBasicParsing
         if ((Get-Item -LiteralPath $download).Length -eq 0) { throw "模型下载为空，未修改配置。" }
         $language = [IO.Path]::GetFileNameWithoutExtension($model.Filename)
-        $lines = @("# encoding: utf-8", "# 由 others/script/helper.ps1 生成；原配置保存在 .rime-lince-backups/。", "patch:")
+        $lines = @("# encoding: utf-8", "# 由 others/scripts/helper.ps1 生成；原配置保存在 .rime-lince-backups/。", "patch:")
         if ($correction -match '^(y|yes)$') { $lines += '  "translator/enable_correction": true' }
         $lines += @(
             "  grammar:", "    language: $language", "    collocation_max_length: 6", "    collocation_min_length: 3",
@@ -284,8 +284,8 @@ switch ($Action) {
     "grammar" { Download-Model $Schema }
     "version" { Show-Version }
     "help" {
-        Write-Host "在 Rime 用户目录运行 others/script/helper.ps1；参数 -Action install / grammar / version，-Schema 方案名，-RimeDir 用户目录。"
-        Write-Host "在线运行：irm https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/script/helper.ps1 | iex"
+        Write-Host "在 Rime 用户目录运行 others/scripts/helper.ps1；参数 -Action install / grammar / version，-Schema 方案名，-RimeDir 用户目录。"
+        Write-Host "在线运行：irm https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/scripts/helper.ps1 | iex"
     }
     default {
         while ($true) {

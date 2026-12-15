@@ -16,14 +16,13 @@
 - [上游更新与适配](Upstream-Integration.md)
 - [安装指南](Installation.md)
 - [功能输入与快捷键速查](Feature-Reference.md)
-- [更新日志](Changelog.md)
 - [致谢与许可](Credits.md)
 
 ## 词库与映射
 
 ### 中文词库
 
-`cn_dicts/` 保存 Rime 实际加载的中文词库。词库数据跟随 rime-ice 上游，本仓库按需同步，不单独维护词条：
+`cn_dicts/` 保存 Rime 实际加载的中文词库。字表、基础词库、扩展词库和杂项词库跟随 rime-ice 上游，其他词库使用各自来源的数据；本仓库不单独维护这些词条：
 
 | 文件 | 用途 |
 | --- | --- |
@@ -31,9 +30,13 @@
 | `41448` | 大字表，主要收录生僻字；是否启用以主词典引用清单为准。 |
 | `base` | 核心词库，收录两字词和常用词。 |
 | `ext` | 扩展词库，包含需要注音的扩展词条。 |
-| `tencent` | 大词库，主要收录不带注音的词条。 |
+| `cpd` | 来自 CustomPinyinDictionary 的大词库。 |
+| `others` | 容错词、叠字等杂项。 |
+| `hotwords` | 从搜狗「网络流行新词」转换的热词库。 |
+| `moegirl` | mw2fcitx 发布的萌娘百科词库。 |
+| `minecraft-cn` | 从中文 Minecraft Wiki 页面标题生成的词库。 |
 
-`rime-lince.dict.yaml` 是主词典引用清单，列出 Rime 加载的 `cn_dicts/` 词库，并包含少量字母、数字等条目。词库及引用清单随上游同步；猞猁拼音的本地功能改动不应顺带改写这些上游数据。
+`rime-lince.dict.yaml` 是主词典引用清单，列出 Rime 加载的 `cn_dicts/` 词库，并包含少量字母、数字等条目。各词库的来源链接见[致谢与许可](Credits.md)，自动更新方式见 [Update-dicts 工作流](../../.github/workflows/Update-dicts.yml)；猞猁拼音的本地功能改动不应顺带改写这些数据。
 
 ### 英文及中英混合词库
 
@@ -61,7 +64,7 @@
 
 - `lua/`：使用 `librime-lua` API 的扩展脚本。
 - `radical_pinyin.*.yaml` 和 `lua/search.lua`：与 [部件拆字方案上游](https://github.com/mirtlecn/rime-radical-pinyin) 关联。改动前先核对上游实现，并检查猞猁拼音所需的兼容适配。
-- `others/script/helper.sh`、`helper.ps1`：安装、更新配置，下载语言模型和查看版本。
+- [others/scripts/helper.sh](../scripts/helper.sh)、[helper.ps1](../scripts/helper.ps1)：安装、更新配置，下载语言模型和查看版本。
 
 ## 本地验证
 
@@ -73,5 +76,5 @@
 
 - 初次安装或更新：参阅[安装指南](Installation.md)。
 - 查询输入功能：参阅[功能输入与快捷键速查](Feature-Reference.md)。
-- 查看项目变更和来源：参阅[更新日志](Changelog.md)及[致谢与许可](Credits.md)。
+- 查看项目来源：参阅[致谢与许可](Credits.md)。
 - 查看如何审查和适配上游改动：参阅[上游更新与适配](Upstream-Integration.md)。

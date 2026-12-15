@@ -1,6 +1,8 @@
 # Squirrel settings
 # encoding: utf-8
 #
+# 鼠须管因为没有对应设备，所以猞猁拼音对其的维护会很慢或者很差，基本所有内容跟随rime-ice
+#
 # squirrel[.custom].yaml 是鼠须管的前端配置文件，小狼毫是 weasel[.custom].yaml
 # 各平台皮肤配置并不一致。
 #

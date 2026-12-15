@@ -1,9 +1,7 @@
 # 猞猁拼音（rime-lince）
 ![alt text](others/demo-lipiston.png)
 
-Rime 中文输入方案。第一作者：[Dvel](https://github.com/iDvel)（原始上游 rime-ice 作者）；第二作者：[LIPiston](https://github.com/LIPiston)（猞猁拼音维护者）。
-
-> **项目来源**：Lince 是西班牙语和葡萄牙语中“猞猁”的意思，对应英语的 *lynx*。本项目从原始上游 [rime-ice（雾凇拼音）](https://github.com/iDvel/rime-ice) 分支发展而来，是在原项目基础上独立修改、扩展和维护的衍生版本，并非雾凇拼音官方发行版。猞猁拼音现由独立仓库 [LIPiston/rime-lince](https://github.com/LIPiston/rime-lince) 承载；上游词库、修复和功能会按猞猁拼音的配置、项目结构与发布方式逐项适配，并保留原项目及第三方内容的来源、版权和许可说明。
+> Lince 是西班牙语和葡萄牙语中“猞猁”的意思，对应英语的 *lynx*。本项目从原始上游 [rime-ice（雾凇拼音）](https://github.com/iDvel/rime-ice) 分支发展而来，是在原项目基础上独立修改、扩展和维护的衍生版本，并非雾凇拼音官方发行版。猞猁拼音现由独立仓库 [LIPiston/rime-lince](https://github.com/LIPiston/rime-lince) 承载；上游词库、修复和功能会按猞猁拼音的配置、项目结构与发布方式逐项适配，并保留原项目及第三方内容的来源、版权和许可说明。
 
 **[文档中心](others/docs/README.md)** | **[功能输入与快捷键速查](others/docs/Feature-Reference.md)**：全拼和双拼都可输入 **`uhelp`**，在候选窗查看日期时间、`uU` 拆字、计算器等功能的触发词和常用快捷键，按 `-` / `=` 翻页、Esc 退出。全拼 `vhelp` / `vlist`、双拼 `Vhelp` / `Vlist` 专门查看 v/V 模式的字符变体和符号分类，例如 `vsj` 是时间符号，`sj` 才是全拼的当前时间。更新配置后需重新部署。
 
@@ -11,11 +9,13 @@ Rime 中文输入方案。第一作者：[Dvel](https://github.com/iDvel)（原�
 
 ## 修改清单  
 
-- 来自 [cpd](https://github.com/wuhgit/CustomPinyinDictionary) 的大词库
-- 萌娘百科词库
-- 自动更新的 搜狗热词
-- 自动更新的 Minecraft词库
+- 来自 [CPD](https://github.com/wuhgit/CustomPinyinDictionary) 的大词库
+- [萌娘百科词库](https://github.com/outloudvi/mw2fcitx)
+- 自动更新的[搜狗热词](https://pinyin.sogou.com/dict/detail/index/4)
+- 自动更新的 [Minecraft 词库](https://github.com/LIPiston/fcitx5-pinyin-minecraft)
 - 添加了好几个配色（懒得做演示了）
+
+完整来源与许可见[致谢与许可](others/docs/Credits.md)。
 
 ## HOW-TO-USE
 
@@ -36,40 +36,22 @@ Rime 中文输入方案。第一作者：[Dvel](https://github.com/iDvel)（原�
 - 下载语言模型
 - 查看当前版本
 
-Android MT 管理器、Linux、macOS 和 Git Bash：
+Linux、macOS、Git Bash 和 Android MT 管理器：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/script/helper.sh | sh
+curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/scripts/helper.sh | sh
 ```
 
 Windows PowerShell：
 
 ```powershell
-irm https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/script/helper.ps1 | iex
+irm https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/scripts/helper.ps1 | iex
 ```
 
-也可以直接指定操作：
+直接指定安装、下载语言模型或查看版本，以及指定目录、双拼方案的用法，见[安装指南：指定操作](others/docs/Installation.md#指定操作)。
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/script/helper.sh | sh -s -- --install
-curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/script/helper.sh | sh -s -- --grammar
-curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/script/helper.sh | sh -s -- --version
-```
-
-请在 Rime 用户文件夹中运行。配置助手会保留自定义补丁、自定义短语、语言模型、用户词库和 `build/`，更新或下载完成后请重新部署 Rime。没有 `.git` 的普通用户目录使用配置助手；Git 管理的目录请使用 `git pull` 更新。
+请在 Rime 用户文件夹中运行。安装/更新配置会保留自定义补丁、自定义短语、语言模型、用户词库和 `build/`，完成后请重新部署 Rime。没有 `.git` 的普通用户目录使用配置助手；Git 管理的目录请使用 `git pull` 更新。
 
 ### 语言模型 / 语法模型
 
-语法模型可以让长句候选更自然。配置助手已经包含语言模型下载与配置功能；在 Rime 用户文件夹中运行：
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/script/helper.sh | sh -s -- --grammar
-```
-
-Windows PowerShell：
-
-```powershell
-irm https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/script/helper.ps1 | iex
-```
-
-下载时可选择万象或华宇语言模型，并可指定双拼方案。helper 会先备份已有的 `<方案名>.custom.yaml`，再写入语言模型配置。
+语法模型可以让长句候选更自然。配置助手支持下载万象或华宇语言模型，并为全拼、双拼方案写入配置，具体操作和备份说明见[安装指南：语言模型](others/docs/Installation.md#语言模型)。
