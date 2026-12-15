@@ -5,7 +5,7 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[2]
-OUTPUT = ROOT / "dist/cyime.zip"
+OUTPUT = ROOT / "dist/rime-lince-cyime.zip"
 
 
 def adapt_t9(text):

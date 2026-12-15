@@ -167,11 +167,11 @@ plum_legacy=1 bash rime-install LIPiston/rime-lince
 
 ### CyIME
 
-1. 下载 Nightly 的 [cyime.zip](https://github.com/LIPiston/rime-lince/releases/download/nightly/cyime.zip)，保留 ZIP 格式。包内已包含 14 键方案和键盘绑定。
-2. 在 [CyIME](https://github.com/Cyletix/CyIME) 打开「设置 → 语言与方案 → 导入方案」，选择 `cyime.zip`，等待部署完成。
+1. 下载 Nightly 的 [rime-lince-cyime.zip](https://github.com/LIPiston/rime-lince/releases/download/nightly/rime-lince-cyime.zip)，保留 ZIP 格式。包内已包含 14 键方案和键盘绑定。
+2. 在 [CyIME](https://github.com/Cyletix/CyIME) 打开「设置 → 语言与方案 → 导入方案」，选择 `rime-lince-cyime.zip`，等待部署完成。
 3. 默认启用「猞猁拼音」全拼。需要双拼、九键或 14 键时，在已安装方案中启用对应的「猞猁拼音 · …」方案。英文与部件拆字作为依赖随包安装，无需单独启用。
 
-从旧版更新时请重新导入 `cyime.zip`。全拼和七种双拼显示为「自定义编码 · 26键」，这样 CyIME 会把大写字母、数字和运算符交给 Rime 处理。原有拼写方式不变，但不能使用 CyIME 内置的拼音编辑条。
+从旧版更新时请重新导入 `rime-lince-cyime.zip`。全拼和七种双拼显示为「自定义编码 · 26键」，这样 CyIME 会把大写字母、数字和运算符交给 Rime 处理。原有拼写方式不变，但不能使用 CyIME 内置的拼音编辑条。
 
 在中文 26 键键盘上输入 `uUshuishuishui` 可拆出「淼」，输入 `cC1+2` 可得到 `3`。请用数字行、角标或长按键输入数字和半角运算符。切到独立数字面板后，按键不会接入当前功能编码。
 

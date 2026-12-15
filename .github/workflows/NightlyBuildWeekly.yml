@@ -56,7 +56,7 @@ jobs:
 
             - `README.md`：简易的使用说明
             - `full.zip` : 包含所有词典和方案文件
-            - `cyime.zip`：包含 14 键方案及键盘绑定，在 CyIME 的「语言与方案 → 导入方案」中一次导入
+            - `rime-lince-cyime.zip`：包含 14 键方案及键盘绑定，在 CyIME 的「语言与方案 → 导入方案」中一次导入
             - `cn_dicts.zip`：中文词库
             - `en_dicts.zip`：英文词库
             - `opencc.zip`：opencc 词库（emoji 等）
