@@ -167,19 +167,24 @@ plum_legacy=1 bash rime-install LIPiston/rime-lince
 
 ### CyIME
 
-1. 下载 Nightly 的 [rime-lince-cyime.zip](https://github.com/LIPiston/rime-lince/releases/download/nightly/rime-lince-cyime.zip)，保留 ZIP 格式。包内已包含 14 键方案和键盘绑定。
+1. 下载 Nightly 的 [rime-lince-cyime.zip](https://github.com/LIPiston/rime-lince/releases/download/nightly/rime-lince-cyime.zip)，保留 ZIP 格式。包内已包含九键、14 键方案和键盘绑定。
 2. 在 [CyIME](https://github.com/Cyletix/CyIME) 打开「设置 → 语言与方案 → 导入方案」，选择 `rime-lince-cyime.zip`，等待部署完成。
 3. 默认启用「猞猁拼音」全拼。需要双拼、九键或 14 键时，在已安装方案中启用对应的「猞猁拼音 · …」方案。英文与部件拆字作为依赖随包安装，无需单独启用。
+4. 打开键盘工具栏的键盘布局面板，选择九键或 14 键后，还要在下方方案列表选中对应的「猞猁拼音 · …」。只切换布局可能仍在使用 CyIME 内置方案。
+
+CyIME 1.16.11 导入后可能仍缓存旧的前端配置；已完成安装和部署却看不到新绑定时，重启 CyIME 再选择方案。
 
 从旧版更新时请重新导入 `rime-lince-cyime.zip`。全拼和七种双拼显示为「自定义编码 · 26键」，这样 CyIME 会把大写字母、数字和运算符交给 Rime 处理。原有拼写方式不变，但不能使用 CyIME 内置的拼音编辑条。
 
-在中文 26 键键盘上输入 `uUshuishuishui` 可拆出「淼」，输入 `cC1+2` 可得到 `3`。请用数字行、角标或长按键输入数字和半角运算符。切到独立数字面板后，按键不会接入当前功能编码。
+在中文 26 键键盘上输入 `uUshuishuishui` 可拆出「淼」，输入 `cC1+2` 可得到 `3`。请用数字行、角标或长按键输入数字和半角运算符。切到独立数字面板后，按键不会接入当前功能编码。专用包在全拼、双拼方案中保留半角 `/`，普通拼音后输入 `/` 会上屏首选词及斜杠，计算器中的除号也使用 `/`。
 
-专用包保留全拼 ID `rime-lince` 和九键 ID `t9`，14 键使用 `lince_14jian`，双拼和辅助方案 ID 加上 `lince_` 前缀以避开内置方案。全局设置和自定义短语由 CyIME 管理。请使用专用包，直接导入 `full.zip` 可能覆盖内置雾凇拼音的同名资源。
+专用包保留全拼 ID `rime-lince`，九键使用 `lince_t9`，14 键使用 `lince_14jian`，双拼和辅助方案 ID 加上 `lince_` 前缀以避开内置方案。旧包的九键 ID `t9` 会被 CyIME 归并为内置 `t9_pinyin`；更新后请重新启用猞猁九键。全局设置和自定义短语由 CyIME 管理。请使用专用包，直接导入 `full.zip` 可能覆盖内置雾凇拼音的同名资源。
 
-九键和 14 键在导入后均可直接启用。包内的 `xime.custom.yaml` 将 `lince_14jian` 加入 14 键键盘绑定，并保留 CyIME 内置的两种 14 键方案绑定。已有个人 `xime.custom.yaml` 时，导入前请备份；导入会替换同名文件。
+包内的 `xime.custom.yaml` 将 `lince_t9` 和 `lince_14jian` 绑定到对应键盘，CyIME 同时保留内置键盘绑定。它属于 CyIME 前端配置，使用顶层 `keyboard:` 等字段，不使用 Rime 的 `patch:` 格式。CyIME 1.16.11 从本地 ZIP 导入时会整体替换已有同名文件，且冲突列表不列出该文件。已有个人键帽、手势、主题或其他方案绑定时，先备份，导入后将这些设置合并回去。Rime 的 `<方案ID>.custom.yaml` 也可能被同名导入文件替换；`default.custom.yaml` 由客户端管理，ZIP 导入保留已有文件。
 
 切换到「猞猁拼音 · 中文14键」，点按 `bn ui gh as op` 可得到「不好」和「你好」等候选。首键滑动选 `n` 可排除「不好」。
+
+CyIME 1.16.11 尚未接通 Rime 原生方案选单的 `F4`、Ctrl+反引号快捷键。切换方案请使用客户端的布局面板；桌面端的方案选单说明不直接适用于 CyIME。
 
 ### Git 安装
 

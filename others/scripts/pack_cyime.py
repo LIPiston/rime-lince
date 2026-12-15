@@ -51,14 +51,23 @@ def adapt_keyboard(text):
     if schemes != 1 or alphabets != 1 or text.count(processors) != 1:
         raise ValueError("无法适配 CyIME 的输入类型、拼写字母表或按键处理顺序")
     text = text.replace(processors, "    - selector\n    - lua_processor@*cyime_punct\n    - speller\n    - punctuator\n")
+    # 客户端的 default.custom.yaml 将 / 改成顿号；保留猞猁半角斜杠，
+    # 也让普通拼音后的 / 与计算器中的除号保持一致。
+    text, slashes = re.subn(
+        r"(?m)^(    __include: default:/punctuator/half_shape[^\n]*\n)",
+        r"\g<1>    '/': '/'\n", text,
+    )
+    if slashes != 1:
+        raise ValueError("无法适配 CyIME 的半角斜杠")
     return text + "\nusage_help:\n  inline_description: true\n"
 
 
 def adapt_schema(text, modules):
-    # 保留 rime-lince 和 CyIME 九键布局绑定的 t9。仅重命名资源引用，
+    # t9 会被客户端归并为内置 t9_pinyin，必须使用独立 ID 并显式绑定键盘。
+    # 保留 rime-lince 和 lince_14jian。仅重命名资源引用，
     # 不改 melt_eng 翻译器的配置节点或 algebra_double_pinyin 等拼写规则。
     text = re.sub(
-        r"(?m)^( +(?:schema_id: |prism: |dictionary: |- ))(double_pinyin\w*|melt_eng|radical_pinyin)\b",
+        r"(?m)^( +(?:schema_id: |prism: |dictionary: |- ))(double_pinyin\w*|melt_eng|radical_pinyin|t9)\b",
         r"\1lince_\2", text,
     )
     text = text.replace("__include: symbols_", "__include: lince_symbols_")
@@ -84,8 +93,10 @@ def pack(archive):
     add("default.yaml", "schema_list:\n  - schema: rime-lince\n")
     add(
         "xime.custom.yaml",
-        "# 将猞猁拼音 14 键加入 CyIME 自带的 14 键键盘。\n"
+        "# 将猞猁九键和 14 键绑定到 CyIME 对应键盘；内置绑定由客户端保留。\n"
         "keyboard:\n"
+        "  t9:\n"
+        "    schemas: [lince_t9]\n"
         "  qwerty_14:\n"
         "    schemas: [pinyin_14jian, double_pinyin_flypy_14jian, lince_14jian]\n",
     )
@@ -103,7 +114,7 @@ def pack(archive):
         if schema == "t9":
             text = adapt_t9(text)
         text = adapt_schema(text, modules)
-        if schema not in ("rime-lince", "t9", "lince_14jian"):
+        if schema not in ("rime-lince", "lince_14jian"):
             name = "lince_" + name
         if schema.startswith("double_pinyin") or schema in ("t9", "lince_14jian"):
             text = text.replace("  name: ", "  name: 猞猁拼音 · ", 1)
