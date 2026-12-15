@@ -3,7 +3,7 @@
 recipe:
   Rx: rime-lince
   description: >-
-    猞猁拼音（完整安装、更新）
+    猞猁拼音（全拼、双拼、九键、14键）
 install_files: >-
   LICENSE
   others/docs/Credits.md

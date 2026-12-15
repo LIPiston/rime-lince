@@ -57,13 +57,14 @@ jobs:
             - `README.md`：简易的使用说明
             - `full.zip` : 包含所有词典和方案文件
             - `cyime.zip`：在 CyIME 的「语言与方案 → 导入方案」中直接选择此文件
+            - `cyime-14-keyboard.zip`：仅含 14 键绑定。会覆盖 `xime.custom.yaml`，已有配置请[手动合并](https://github.com/LIPiston/rime-lince/blob/${{ github.sha }}/others/docs/Installation.md#cyime)
             - `cn_dicts.zip`：中文词库
             - `en_dicts.zip`：英文词库
             - `opencc.zip`：opencc 词库（emoji 等）
             - `all_dicts.zip`：以上四个词库的整合
             - `LICENSE.txt`：猞猁拼音主体的 GPL-3.0-only 许可
 
-            各压缩包内均附有 `others/docs/Credits.md` 和许可正文（CyIME 包在 `lince/` 下）。部分词库限非商业性使用，详见[致谢与许可](https://github.com/LIPiston/rime-lince/blob/${{ github.sha }}/others/docs/Credits.md)。
+            方案包和词库包均附有 `others/docs/Credits.md` 和许可正文（CyIME 主包在 `lince/` 下）。部分词库限非商业性使用，详见[致谢与许可](https://github.com/LIPiston/rime-lince/blob/${{ github.sha }}/others/docs/Credits.md)。
 
           tag_name: nightly
           name: "nightly build"

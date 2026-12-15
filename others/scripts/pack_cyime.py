@@ -6,6 +6,41 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "dist/cyime.zip"
+KEYBOARD_OUTPUT = ROOT / "dist/cyime-14-keyboard.zip"
+
+
+def adapt_t9(text):
+    """启用 CyIME 内置的九键日期翻译器和过滤器。"""
+    # 原生日期翻译器必须排在第一位，过滤器在简繁和 Emoji 转换前读取拼音。
+    additions = """\
+  joint_decoder: true
+  source_budget: 128
+  pool_budget: 64
+  dictionary_beam: 16
+  sentence_beam: 24
+  result_budget: 12
+  enable_date_translator: true
+  enable_abbrev_recall: true
+  date_translator:
+    date: riqi
+    time: sj
+    week: xq
+    datetime: dt
+    timestamp: ts
+    lunar: nl
+    idx: 2
+
+"""
+    for section, content in (
+        ("t9", additions),
+        ("  translators", "    - t9_date_translator\n"),
+        ("  filters", "    - t9_filter\n"),
+    ):
+        marker = f"\n{section}:\n"
+        if text.count(marker) != 1:
+            raise ValueError(f"九键方案中找不到唯一的 {section.strip()} 配置段")
+        text = text.replace(marker, marker + content)
+    return text
 
 
 def adapt_keyboard(text):
@@ -51,7 +86,7 @@ def pack(archive):
     for path in (ROOT / "LICENSE", ROOT / "others/docs/Credits.md", *sorted(ROOT.glob("others/docs/licenses/*.txt"))):
         add("lince/" + path.relative_to(ROOT).as_posix(), path.read_bytes())
     modules = {"convert_ar_num_to_zh"}
-    schemas = ["rime-lince", "t9", "melt_eng", "radical_pinyin"]
+    schemas = ["rime-lince", "t9", "lince_14jian", "melt_eng", "radical_pinyin"]
     schemas += sorted(p.name.removesuffix(".schema.yaml") for p in ROOT.glob("double_pinyin*.schema.yaml"))
     required = set()
     for schema in schemas:
@@ -59,10 +94,12 @@ def pack(archive):
         text = (ROOT / name).read_text(encoding="utf-8")
         if schema == "rime-lince" or schema.startswith("double_pinyin"):
             text = adapt_keyboard(text)
+        if schema == "t9":
+            text = adapt_t9(text)
         text = adapt_schema(text, modules)
-        if schema not in ("rime-lince", "t9"):
+        if schema not in ("rime-lince", "t9", "lince_14jian"):
             name = "lince_" + name
-        if schema.startswith("double_pinyin") or schema == "t9":
+        if schema.startswith("double_pinyin") or schema in ("t9", "lince_14jian"):
             text = text.replace("  name: ", "  name: 猞猁拼音 · ", 1)
         schema_id = re.search(r"(?m)^  schema_id: ([\w-]+)", text)
         if not schema_id or name != f"{schema_id[1]}.schema.yaml":
@@ -106,8 +143,24 @@ def pack(archive):
         raise ValueError(f"方案包缺少依赖文件 {sorted(missing)}")
 
 
+def pack_keyboard():
+    """提供可选的 14 键键盘绑定，避免覆盖用户已有的 xime.custom.yaml。"""
+    with ZipFile(KEYBOARD_OUTPUT, "w") as archive:
+        archive.writestr(
+            ZipInfo("xime.custom.yaml"),
+            "# 将猞猁拼音 14 键绑定到 CyIME 自带的 14 键键盘。\n"
+            "# 已有 xime.custom.yaml 时，请手动合并此段，避免覆盖个人键盘设置。\n"
+            "keyboard:\n"
+            "  qwerty_14:\n"
+            "    schemas: [lince_14jian]\n",
+            compress_type=ZIP_DEFLATED,
+        )
+
+
 if __name__ == "__main__":
     OUTPUT.parent.mkdir(exist_ok=True)
     with ZipFile(OUTPUT, "w") as archive:
         pack(archive)
+    pack_keyboard()
     print(OUTPUT)
+    print(KEYBOARD_OUTPUT)

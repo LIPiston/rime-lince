@@ -21,9 +21,7 @@ schema:
   version: "1"
   language: zh
   input_scheme: double_pinyin
-  author:
-    - Dvel
-    - LIPiston
+  author: LIPiston
   description: |
     猞猁拼音 - 紫光双拼
     https://github.com/LIPiston/rime-lince

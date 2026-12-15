@@ -1,6 +1,6 @@
 [recipe]
 id = "rime-lince"
-name = "猞猁拼音（完整安装、更新）"
+name = "猞猁拼音（全拼、双拼、九键、14键）"
 
 [install]
 source = [

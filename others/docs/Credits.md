@@ -4,10 +4,7 @@
 
 [文档中心](README.md) | [仓库文件说明](Repository-Guide.md) | [上游更新与适配](Upstream-Integration.md)
 
-项目作者（按署名顺序）：
-
-1. [Dvel](https://github.com/iDvel)：原始上游 [rime-ice（雾凇拼音）](https://github.com/iDvel/rime-ice) 作者。
-2. [LIPiston](https://github.com/LIPiston)：[rime-lince（猞猁拼音）](https://github.com/LIPiston/rime-lince) 作者及维护者。
+[LIPiston](https://github.com/LIPiston) 是 [rime-lince（猞猁拼音）](https://github.com/LIPiston/rime-lince) 的作者及维护者。项目基于 [Dvel](https://github.com/iDvel) 的 [rime-ice（雾凇拼音）](https://github.com/iDvel/rime-ice) 配置和词库修改而来。
 
 ## 许可范围与修改记录
 
@@ -15,6 +12,7 @@
 
 - 2026-12-14，LIPiston 将全拼方案和主词典从 `rime_ice` 改为 `rime-lince`，相应调整了默认配置、双拼、九键、英文和拆字方案的引用，以及补丁示例与候选置顶脚本中的说明。
 - 2026-12-15，猞猁拼音项目调整了安装配方、配置助手、发布流程和文档，补充了方案元数据和许可声明。CyIME 包还调整了资源名称及引用，带 `lince_` 前缀的文件沿用对应源文件的许可。
+- 2026-12-15，LIPiston 参考 CyIME 的雾凇 14 键和九键方案，加入猞猁拼音 14 键方案并调整九键容错规则，同时提供 CyIME 的可选 14 键键盘绑定示例。
 
 下列许可正文随包提供，知识共享（CC）条款见各词库的许可链接。
 
@@ -61,6 +59,8 @@
 
 ## 方案和功能
 
+- 拼音加加双拼原方案署名 Owen，九键原方案署名包括 [morse.hsiao](https://github.com/imfuxiao)。
+- 14 键逐位派生规则和九键适配参考 Cyletix/CyIME 的 [pinyin_14jian](https://github.com/Cyletix/CyIME/blob/6ed9d3bda951e6226933b1d933a03bc106e5c6d3/app/src/main/assets/rime_chinese/pinyin_14jian.schema.yaml) 和 [t9_pinyin](https://github.com/Cyletix/CyIME/blob/6ed9d3bda951e6226933b1d933a03bc106e5c6d3/app/src/main/assets/rime_chinese/t9_pinyin.schema.yaml)（GPL 第 3 版）。九键使用 Xime 的 librime-t9 组件。
 - [双拼键位映射](https://github.com/rime/rime-double-pinyin)（[GPL 第 3 版](https://github.com/rime/rime-double-pinyin/blob/master/LICENSE)），由雾凇拼音整合到各双拼方案。
 - [melt_eng](https://github.com/tumuyan/rime-melt)（@tumuyan | [Apache 2.0](https://github.com/tumuyan/rime-melt/blob/master/LICENSE)）：提供了小部分（约 1000 条）英文词汇以及原始英文方案参考
 - [部件拆字方案](https://github.com/mirtlecn/rime-radical-pinyin)（@mirtlecn | [GPL 3.0](https://github.com/mirtlecn/rime-radical-pinyin/blob/master/LICENSE)）：提供的拆字反查和候选筛选插件

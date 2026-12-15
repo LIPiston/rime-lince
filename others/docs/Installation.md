@@ -137,7 +137,7 @@ Invoke-WebRequest https://raw.githubusercontent.com/LIPiston/rime-lince/main/oth
 
 ### 东风破 Plum
 
-[东风破 Plum](https://github.com/rime/plum) 是 Rime 的配置管理工具。仓库提供一套完整安装配方，包含全拼、七种双拼、九键和配套词库。安装或更新前请备份 Rime 用户目录，尤其是 `custom_phrase.txt`，旧版 Plum 会覆盖同名文件。
+[东风破 Plum](https://github.com/rime/plum) 是 Rime 的配置管理工具。仓库提供一套完整安装配方，包含全拼、七种双拼、九键、14 键和配套词库。安装或更新前请备份 Rime 用户目录，尤其是 `custom_phrase.txt`，旧版 Plum 会覆盖同名文件。
 
 **Plum 2** 使用 [recipe.toml](../../recipe.toml)。已有 `rime` 命令可跳过工具安装。Linux 请先安装 librime 和 Lua 插件。Linux 和 macOS 用户可在终端运行以下命令安装 Plum。
 
@@ -169,13 +169,26 @@ plum_legacy=1 bash rime-install LIPiston/rime-lince
 
 1. 下载 Nightly 的 [cyime.zip](https://github.com/LIPiston/rime-lince/releases/download/nightly/cyime.zip)，保留 ZIP 格式。
 2. 在 [CyIME](https://github.com/Cyletix/CyIME) 打开「设置 → 语言与方案 → 导入方案」，选择 `cyime.zip`，等待部署完成。
-3. 默认启用「猞猁拼音」全拼。需要双拼或九键时，在已安装方案中启用对应的「猞猁拼音 · …」方案。英文与部件拆字作为依赖随包安装，无需单独启用。
+3. 默认启用「猞猁拼音」全拼。需要双拼、九键或 14 键时，在已安装方案中启用对应的「猞猁拼音 · …」方案。英文与部件拆字作为依赖随包安装，无需单独启用。
 
 从旧版更新时请重新导入 `cyime.zip`。全拼和七种双拼显示为「自定义编码 · 26键」，这样 CyIME 会把大写字母、数字和运算符交给 Rime 处理。原有拼写方式不变，但不能使用 CyIME 内置的拼音编辑条。
 
 在中文 26 键键盘上输入 `uUshuishuishui` 可拆出「淼」，输入 `cC1+2` 可得到 `3`。请用数字行、角标或长按键输入数字和半角运算符。切到独立数字面板后，按键不会接入当前功能编码。
 
-专用包保留全拼 ID `rime-lince` 和九键 ID `t9`，双拼和辅助方案 ID 加上 `lince_` 前缀以避开内置方案。全局设置和自定义短语由 CyIME 管理。请使用专用包，直接导入 `full.zip` 可能覆盖内置雾凇拼音的同名资源。
+专用包保留全拼 ID `rime-lince` 和九键 ID `t9`，14 键使用 `lince_14jian`，双拼和辅助方案 ID 加上 `lince_` 前缀以避开内置方案。全局设置和自定义短语由 CyIME 管理。请使用专用包，直接导入 `full.zip` 可能覆盖内置雾凇拼音的同名资源。
+
+九键可直接启用。**14 键需要额外绑定键盘**，请根据是否已有个人配置选择一种方式。
+
+- 没有 `xime.custom.yaml` 时，从同一入口导入 [cyime-14-keyboard.zip](https://github.com/LIPiston/rime-lince/releases/download/nightly/cyime-14-keyboard.zip)。
+- 已有 `xime.custom.yaml` 时，**请勿导入绑定包，它会覆盖整个文件**。在「设置 → 语言与方案 → 已安装的方案 → Rime 配置文件（高级）」打开该文件，按下面的层级合并。已有 `schemas` 列表时只需追加 `lince_14jian`。
+
+```yaml
+keyboard:
+  qwerty_14:
+    schemas: [lince_14jian]
+```
+
+保存后重新部署，必要时重启 CyIME。切换到「猞猁拼音 · 中文14键」，点按 `bn ui gh as op` 可得到「不好」和「你好」等候选。首键滑动选 `n` 可排除「不好」。
 
 ### Git 安装
 
