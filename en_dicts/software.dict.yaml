@@ -1,0 +1,53 @@
+# Rime dictionary
+# encoding: utf-8
+#
+# ------- 软件名称 -------
+#
+# 软件、开发工具和实用程序名称
+# 格式：词条、编码、词频，用 Tab 分隔；名称中的空格不写入编码，词频默认 100。
+#
+---
+name: software
+version: "2026-12-15"
+sort: by_weight
+...
+
+Audacity	Audacity	100
+Aseprite	Aseprite	100
+balenaEtcher	balenaEtcher	100
+Brave Browser	BraveBrowser	100
+DaVinci Resolve	DaVinciResolve	100
+Deluge	Deluge	100
+Dolphin Emulator	DolphinEmulator	100
+Etcher	Etcher	100
+FileZilla	FileZilla	100
+FreeCAD	FreeCAD	100
+Geany	Geany	100
+Heroic Games Launcher	HeroicGamesLauncher	100
+Inkscape	Inkscape	100
+KiCad	KiCad	100
+Konsole	Konsole	100
+Krita	Krita	100
+Lutris	Lutris	100
+Meld	Meld	100
+Mullvad VPN	MullvadVPN	100
+OBS	OBS	100
+OBS Studio	OBSStudio	100
+ONLYOFFICE	ONLYOFFICE	100
+PCSX2	PCSX2	100
+Proton VPN	ProtonVPN	100
+RetroArch	RetroArch	100
+Rufus	Rufus	100
+Ryujinx	Ryujinx	100
+Scribus	Scribus	100
+Shotcut	Shotcut	100
+Signal Desktop	SignalDesktop	100
+Stellarium	Stellarium	100
+Tor Browser	TorBrowser	100
+Unity Hub	UnityHub	100
+Unreal Engine	UnrealEngine	100
+VLC	VLC	100
+VSCodium	VSCodium	100
+Yakuake	Yakuake	100
+YubiKey Manager	YubiKeyManager	100
+Zed	Zed	100

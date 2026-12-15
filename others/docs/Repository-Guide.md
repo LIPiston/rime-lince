@@ -42,6 +42,7 @@
 
 - `en_dicts/en.dict.yaml`：核心英文词库。
 - `en_dicts/en_ext.dict.yaml`：扩展英文词库，收录网络用语、产品名称、特别缩写和标准名称等。
+- `en_dicts/software.dict.yaml`：软件、开发工具和实用程序名称。
 - `en_dicts/cn_en*.txt`：全拼和各双拼直接使用的中英混合词库，跟随 rime-ice 上游同步。
 - `melt_eng.dict.yaml`：英文方案主词典引用清单，挂载具体英文词库。
 
