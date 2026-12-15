@@ -8,6 +8,18 @@ ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "dist/cyime.zip"
 
 
+def adapt_keyboard(text):
+    # CyIME 仅按自定义编码方案的字母表转发大写字母、数字和符号键。
+    text, schemes = re.subn(r"(?m)^  input_scheme: (?:double_)?pinyin$", "  input_scheme: external", text)
+    text, alphabets = re.subn(r"(?m)^(  alphabet: [a-zA-Z;`]+)$", r"\g<1>0123456789+-*/^%!.(),", text)
+    # recognizer 优先处理功能编码，其余数字和运算符仍用于选词和标点。
+    processors = "    - speller\n    - punctuator\n    - selector\n"
+    if schemes != 1 or alphabets != 1 or text.count(processors) != 1:
+        raise ValueError("无法适配 CyIME 的输入类型、拼写字母表或按键处理顺序")
+    text = text.replace(processors, "    - selector\n    - lua_processor@*cyime_punct\n    - speller\n    - punctuator\n")
+    return text + "\nusage_help:\n  inline_description: true\n"
+
+
 def adapt_schema(text, modules):
     # 保留 rime-lince 和 CyIME 九键布局绑定的 t9。仅重命名资源引用，
     # 不改 melt_eng 翻译器的配置节点或 algebra_double_pinyin 等拼写规则。
@@ -44,7 +56,10 @@ def pack(archive):
     required = set()
     for schema in schemas:
         name = f"{schema}.schema.yaml"
-        text = adapt_schema((ROOT / name).read_text(encoding="utf-8"), modules)
+        text = (ROOT / name).read_text(encoding="utf-8")
+        if schema == "rime-lince" or schema.startswith("double_pinyin"):
+            text = adapt_keyboard(text)
+        text = adapt_schema(text, modules)
         if schema not in ("rime-lince", "t9"):
             name = "lince_" + name
         if schema.startswith("double_pinyin") or schema == "t9":

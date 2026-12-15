@@ -5,11 +5,16 @@ local M = {}
 
 function M.init(env)
     local config = env.engine.schema.config
+    local inline = config:get_bool("usage_help/inline_description")
     env.entries = {}
 
     local function add(text, description)
         if text and text ~= "" then
-            env.entries[#env.entries + 1] = { text, description }
+            local comment = "〔" .. description .. "〕"
+            if inline then
+                text, comment = text .. comment, ""
+            end
+            env.entries[#env.entries + 1] = { text, comment }
         end
     end
 
@@ -64,7 +69,7 @@ function M.func(input, seg, env)
     end
 
     for _, entry in ipairs(env.entries) do
-        local cand = Candidate("usage_help", seg.start, seg._end, entry[1], "〔" .. entry[2] .. "〕")
+        local cand = Candidate("usage_help", seg.start, seg._end, entry[1], entry[2])
         cand.quality = 100
         yield(cand)
     end
