@@ -53,7 +53,7 @@
 - `default.yaml`：全局默认设置，包括启用方案和通用行为。
 - `weasel.yaml`：小狼毫配置。
 - `squirrel.yaml`：鼠须管配置。
-- `recipe.yaml`：Plum 默认配方。
+- `recipe.yaml`、`recipe.toml`：Plum 默认完整安装配方。
 - `symbols_v.yaml`、`symbols_caps_v.yaml` 等 `symbols*` 文件：控制 `v`/`V` 模式下的符号输入。
 - `custom_phrase.txt`：全拼自定义短语。
 
@@ -62,20 +62,12 @@
 - `lua/`：使用 `librime-lua` API 的扩展脚本。
 - `radical_pinyin.*.yaml` 和 `lua/search.lua`：与 [部件拆字方案上游](https://github.com/mirtlecn/rime-radical-pinyin) 关联。改动前先核对上游实现，并检查猞猁拼音所需的兼容适配。
 - `others/script/helper.sh`、`helper.ps1`：安装、更新配置，下载语言模型和查看版本。
-- `others/script/lint/` 和 `others/script/Makefile`：本地 YAML、Lua 检查工具。
-- `others/recipes/`：用于安装不同配置组合的 Plum 配方。
 
 ## 本地验证
 
-猞猁拼音以 rime-ice 的成品配置和数据为基础进行二次适配。仓库不再保留 Go 词库生成器；词库、中英混输和 OpenCC 映射由上游提供，项目功能变更在本地 Rime 客户端验证。
+猞猁拼音以 rime-ice 的成品配置和数据为基础进行二次适配。同步上游时使用其成品配置、词库、中英混输和 OpenCC 映射，按需适配项目功能与设置。
 
-修改配置或 Lua 文件后，运行本地检查：
-
-```bash
-make -C others/script/ lint
-```
-
-词库、映射和功能改动需要在本地客户端重新部署并验证后再提交。更多验证要求见[仓库协作指南](../../AGENTS.md#本地验证)。
+修改配置、词库、映射或 Lua 功能后，在本地 Rime 客户端重新部署并验证相关输入行为，再提交变更。更多验证要求见[仓库协作指南](../../AGENTS.md#本地验证)。
 
 ## 相关主题
 

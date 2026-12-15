@@ -116,113 +116,15 @@ bash rime-install {recipe_name}
 rime_dir="$HOME/.local/share/fcitx5/rime" bash rime-install {recipe_name}
 ```
 
-**2. 安装猞猁拼音配方**
+**2. 安装或更新完整配置**
 
-<details>
-<summary>℞ 安装或更新全部文件（初次安装先执行这个）</summary>
+仓库根目录提供默认的完整安装配方：
 
 ```bash
 bash rime-install LIPiston/rime-lince --deploy
 ```
 
-</details>
-
-<details>
-<summary>℞ 安装或更新所有词库文件（中文、英文和 Emoji）</summary>
-
-词库配方只是更新具体词库文件，并不更新 `rime-lince.dict.yaml` 和 `melt_eng.dict.yaml`，因为用户可能会挂载其他词库。如果更新后部署时报错，可能是增、删、改了文件名，需要检查上面两个文件和词库的对应关系。
-
-```bash
-bash rime-install LIPiston/rime-lince:others/recipes/all_dicts --deploy
-```
-
-</details>
-
-<details>
-<summary>℞ 安装或更新中文词库（`cn_dicts/` 目录内所有文件）</summary>
-
-词库配方只是更新具体词库文件，并不更新 `rime-lince.dict.yaml` 和 `melt_eng.dict.yaml`，因为用户可能会挂载其他词库。如果更新后部署时报错，可能是增、删、改了文件名，需要检查上面两个文件和词库的对应关系。
-
-```bash
-bash rime-install LIPiston/rime-lince:others/recipes/cn_dicts --deploy
-```
-
-</details>
-
-<details>
-<summary>℞ 安装或更新英文词库（`en_dicts/` 目录内所有文件）</summary>
-
-```bash
-bash rime-install LIPiston/rime-lince:others/recipes/en_dicts --deploy
-```
-
-</details>
-
-<details>
-<summary>℞ 安装或更新 Emoji（`opencc/` 目录内所有文件）</summary>
-
-```bash
-bash rime-install LIPiston/rime-lince:others/recipes/opencc --deploy
-```
-
-</details>
-
-<details><summary>℞ 自动双拼补丁（首次安装后执行，后续更新不需要执行）</summary>
-
-这个配方会在 `radical_pinyin.custom.yaml` 和 `melt_eng.custom.yaml` 里将 `speller/algebra` 修改为对应的双拼拼写，选择一个自己使用的双拼作为参数。
-
-```bash
-bash rime-install LIPiston/rime-lince:others/recipes/config:schema=double_pinyin_flypy
-bash rime-install LIPiston/rime-lince:others/recipes/config:schema=double_pinyin
-bash rime-install LIPiston/rime-lince:others/recipes/config:schema=double_pinyin_mspy
-bash rime-install LIPiston/rime-lince:others/recipes/config:schema=double_pinyin_sogou
-bash rime-install LIPiston/rime-lince:others/recipes/config:schema=double_pinyin_abc
-bash rime-install LIPiston/rime-lince:others/recipes/config:schema=double_pinyin_ziguang
-bash rime-install LIPiston/rime-lince:others/recipes/config:schema=double_pinyin_jiajia
-```
-
-</details>
-
-<details><summary>℞ 添加语法模型（万象语法模型）（首次安装后执行，后续更新不需要执行）</summary>
-
-```bash
-bash rime-install LIPiston/rime-lince:others/recipes/grammar:schema=rime-lince
-bash rime-install LIPiston/rime-lince:others/recipes/grammar:schema=double_pinyin_flypy
-bash rime-install LIPiston/rime-lince:others/recipes/grammar:schema=double_pinyin
-bash rime-install LIPiston/rime-lince:others/recipes/grammar:schema=double_pinyin_mspy
-bash rime-install LIPiston/rime-lince:others/recipes/grammar:schema=double_pinyin_sogou
-bash rime-install LIPiston/rime-lince:others/recipes/grammar:schema=double_pinyin_abc
-bash rime-install LIPiston/rime-lince:others/recipes/grammar:schema=double_pinyin_ziguang
-bash rime-install LIPiston/rime-lince:others/recipes/grammar:schema=double_pinyin_jiajia
-```
-
-</details>
-
-<details><summary>℞ 给反查添加音调（首次安装后执行，后续更新不需要执行）</summary>
-
-```bash
-bash rime-install LIPiston/rime-lince:others/recipes/reverse_tone:schema=rime-lince
-bash rime-install LIPiston/rime-lince:others/recipes/reverse_tone:schema=double_pinyin_flypy
-bash rime-install LIPiston/rime-lince:others/recipes/reverse_tone:schema=double_pinyin
-bash rime-install LIPiston/rime-lince:others/recipes/reverse_tone:schema=double_pinyin_mspy
-bash rime-install LIPiston/rime-lince:others/recipes/reverse_tone:schema=double_pinyin_sogou
-bash rime-install LIPiston/rime-lince:others/recipes/reverse_tone:schema=double_pinyin_abc
-bash rime-install LIPiston/rime-lince:others/recipes/reverse_tone:schema=double_pinyin_ziguang
-bash rime-install LIPiston/rime-lince:others/recipes/reverse_tone:schema=double_pinyin_jiajia
-```
-
-</details>
-
-<details><summary>℞ 下载特定版本的配置</summary>
-
-在仓库后加 `@tag` 即可，例如：
-
-```sh
-# Plum 2.0 安装没有 TOML 配方的历史版本时，可用 plum_legacy=1 启用 YAML 配方。
-plum_legacy=1 bash rime-install iDvel/rime-ice@2024.05.21:others/recipes/full
-```
-
-</details>
+如需单独更新词库，可按[手动安装](#手动安装)说明覆盖相应目录；语言模型可通过[配置助手](#helper-在线安装与更新)下载和配置。
 
 ### Git 安装
 

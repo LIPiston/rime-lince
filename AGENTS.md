@@ -4,7 +4,7 @@
 
 ## 项目与上游
 
-- 猞猁拼音从原有上游 [iDvel/rime-ice（雾凇拼音）](https://github.com/iDvel/rime-ice) 分支发展而来，并在 [LIPiston/rime-lince](https://github.com/LIPiston/rime-lince) 独立维护。
+- 猞猁拼音基于原有上游 [iDvel/rime-ice（雾凇拼音）](https://github.com/iDvel/rime-ice) 的成品配置和数据进行修改，并在 [LIPiston/rime-lince](https://github.com/LIPiston/rime-lince) 独立维护。
 - `origin` 指向猞猁拼音仓库；`rime-ice` 用于跟踪原始雾凇拼音上游。纳入上游更新的审查流程和适配要求见[上游更新与适配](others/docs/Upstream-Integration.md)。
 - `radical_pinyin.*.yaml` 和 `lua/search.lua` 与 [mirtlecn/rime-radical-pinyin](https://github.com/mirtlecn/rime-radical-pinyin) 相关。调整前核对上游实现，并确认对猞猁拼音的兼容性。
 
@@ -17,13 +17,8 @@
 
 ## 本地验证
 
-```bash
-make -C others/script/ lint
-```
-
-- `lint` 校验 YAML 和 Lua，依赖 `yamllint` 与 `luacheck`。配置或 Lua 文件变更后运行此命令。
 - 修改输入方案、词库、映射或 Lua 功能后，在本地 Rime 客户端重新部署并验证相关输入行为，再提交变更。
-- 仓库不再维护 Go 词库生成器和自动测试工作流。同步上游数据时使用成品词库和映射文件。
+- 同步上游时使用成品配置、词库和映射文件，按需适配猞猁拼音的功能与设置。
 
 ## 提交规范
 
