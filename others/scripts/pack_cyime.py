@@ -6,7 +6,6 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "dist/cyime.zip"
-KEYBOARD_OUTPUT = ROOT / "dist/cyime-14-keyboard.zip"
 
 
 def adapt_t9(text):
@@ -83,6 +82,13 @@ def pack(archive):
 
     # CyIME 只从 default.yaml 读取首选方案，客户端管理全局配置和自定义短语。
     add("default.yaml", "schema_list:\n  - schema: rime-lince\n")
+    add(
+        "xime.custom.yaml",
+        "# 将猞猁拼音 14 键加入 CyIME 自带的 14 键键盘。\n"
+        "keyboard:\n"
+        "  qwerty_14:\n"
+        "    schemas: [pinyin_14jian, double_pinyin_flypy_14jian, lince_14jian]\n",
+    )
     for path in (ROOT / "LICENSE", ROOT / "others/docs/Credits.md", *sorted(ROOT.glob("others/docs/licenses/*.txt"))):
         add("lince/" + path.relative_to(ROOT).as_posix(), path.read_bytes())
     modules = {"convert_ar_num_to_zh"}
@@ -143,24 +149,8 @@ def pack(archive):
         raise ValueError(f"方案包缺少依赖文件 {sorted(missing)}")
 
 
-def pack_keyboard():
-    """提供可选的 14 键键盘绑定，避免覆盖用户已有的 xime.custom.yaml。"""
-    with ZipFile(KEYBOARD_OUTPUT, "w") as archive:
-        archive.writestr(
-            ZipInfo("xime.custom.yaml"),
-            "# 将猞猁拼音 14 键绑定到 CyIME 自带的 14 键键盘。\n"
-            "# 已有 xime.custom.yaml 时，请手动合并此段，避免覆盖个人键盘设置。\n"
-            "keyboard:\n"
-            "  qwerty_14:\n"
-            "    schemas: [lince_14jian]\n",
-            compress_type=ZIP_DEFLATED,
-        )
-
-
 if __name__ == "__main__":
     OUTPUT.parent.mkdir(exist_ok=True)
     with ZipFile(OUTPUT, "w") as archive:
         pack(archive)
-    pack_keyboard()
     print(OUTPUT)
-    print(KEYBOARD_OUTPUT)

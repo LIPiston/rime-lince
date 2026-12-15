@@ -66,7 +66,7 @@
 - `lua/`：使用 `librime-lua` API 的扩展脚本。
 - `radical_pinyin.*.yaml` 和 `lua/search.lua`：与 [部件拆字方案上游](https://github.com/mirtlecn/rime-radical-pinyin) 关联。改动前先核对上游实现，并检查猞猁拼音所需的兼容适配。
 - [others/scripts/helper.sh](../scripts/helper.sh)、[helper.ps1](../scripts/helper.ps1)：安装、更新配置，下载语言模型和查看版本。
-- [pack_cyime.py](../scripts/pack_cyime.py) 用于构建 [CyIME 方案包](Installation.md#cyime)。在仓库根目录运行 `python3 others/scripts/pack_cyime.py` 生成主包 `dist/cyime.zip` 和独立的 14 键绑定包 `dist/cyime-14-keyboard.zip`。资源改名只作用于包内文件。
+- [pack_cyime.py](../scripts/pack_cyime.py) 用于构建 [CyIME 方案包](Installation.md#cyime)。在仓库根目录运行 `python3 others/scripts/pack_cyime.py` 生成 `dist/cyime.zip`，包含 14 键方案和 `xime.custom.yaml` 键盘绑定。资源改名只作用于包内文件。
 
 ## 本地验证
 

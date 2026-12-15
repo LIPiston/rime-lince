@@ -167,7 +167,7 @@ plum_legacy=1 bash rime-install LIPiston/rime-lince
 
 ### CyIME
 
-1. 下载 Nightly 的 [cyime.zip](https://github.com/LIPiston/rime-lince/releases/download/nightly/cyime.zip)，保留 ZIP 格式。
+1. 下载 Nightly 的 [cyime.zip](https://github.com/LIPiston/rime-lince/releases/download/nightly/cyime.zip)，保留 ZIP 格式。包内已包含 14 键方案和键盘绑定。
 2. 在 [CyIME](https://github.com/Cyletix/CyIME) 打开「设置 → 语言与方案 → 导入方案」，选择 `cyime.zip`，等待部署完成。
 3. 默认启用「猞猁拼音」全拼。需要双拼、九键或 14 键时，在已安装方案中启用对应的「猞猁拼音 · …」方案。英文与部件拆字作为依赖随包安装，无需单独启用。
 
@@ -177,18 +177,9 @@ plum_legacy=1 bash rime-install LIPiston/rime-lince
 
 专用包保留全拼 ID `rime-lince` 和九键 ID `t9`，14 键使用 `lince_14jian`，双拼和辅助方案 ID 加上 `lince_` 前缀以避开内置方案。全局设置和自定义短语由 CyIME 管理。请使用专用包，直接导入 `full.zip` 可能覆盖内置雾凇拼音的同名资源。
 
-九键可直接启用。**14 键需要额外绑定键盘**，请根据是否已有个人配置选择一种方式。
+九键和 14 键在导入后均可直接启用。包内的 `xime.custom.yaml` 将 `lince_14jian` 加入 14 键键盘绑定，并保留 CyIME 内置的两种 14 键方案绑定。已有个人 `xime.custom.yaml` 时，导入前请备份；导入会替换同名文件。
 
-- 没有 `xime.custom.yaml` 时，从同一入口导入 [cyime-14-keyboard.zip](https://github.com/LIPiston/rime-lince/releases/download/nightly/cyime-14-keyboard.zip)。
-- 已有 `xime.custom.yaml` 时，**请勿导入绑定包，它会覆盖整个文件**。在「设置 → 语言与方案 → 已安装的方案 → Rime 配置文件（高级）」打开该文件，按下面的层级合并。已有 `schemas` 列表时只需追加 `lince_14jian`。
-
-```yaml
-keyboard:
-  qwerty_14:
-    schemas: [lince_14jian]
-```
-
-保存后重新部署，必要时重启 CyIME。切换到「猞猁拼音 · 中文14键」，点按 `bn ui gh as op` 可得到「不好」和「你好」等候选。首键滑动选 `n` 可排除「不好」。
+切换到「猞猁拼音 · 中文14键」，点按 `bn ui gh as op` 可得到「不好」和「你好」等候选。首键滑动选 `n` 可排除「不好」。
 
 ### Git 安装
 
