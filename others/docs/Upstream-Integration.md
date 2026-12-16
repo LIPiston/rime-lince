@@ -37,7 +37,7 @@ Git 远程约定如下：
 
 ### 兼容性标识
 
-猞猁拼音的项目 ID、全拼方案 ID 和主词典名统一为 `rime-lince`，对应 `rime-lince.schema.yaml`、`rime-lince.dict.yaml` 和 `rime-lince.custom.yaml`。旧 `rime_ice` 配置需要按[安装指南](Installation.md#从旧-rime_ice-id-迁移)迁移。移入上游变更时检查方案 ID、词典名、配置节点、安装路径和版本状态文件，避免重新引入上游标识；来源链接及兼容旧数据所需的标识应保留。
+猞猁拼音的全拼方案 ID、主词典名和 Plum 配方 ID 统一为 `lince`，对应 `lince.schema.yaml`、`lince.dict.yaml` 和 `lince.custom.yaml`。仓库和发行物仍使用 `rime-lince`。旧 ID 和 userdb 数据按[安装指南](Installation.md#从旧-id-迁移)迁移。移入上游变更时检查方案 ID、词典名、配置节点、安装路径和版本状态文件，避免重新引入上游标识；来源链接及兼容旧数据所需的标识应保留。
 
 ### 自动化工作流
 

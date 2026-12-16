@@ -10,7 +10,7 @@
 
 猞猁拼音主体及对雾凇拼音的修改采用 [GNU GPL 第 3 版（GPL-3.0-only）](../../LICENSE)。第三方方案、词库、映射和脚本保留各自的版权和许可。合并打包不改变这些条款。分包用户可按实际包含的文件查阅下文。
 
-- 2026-12-14，LIPiston 将全拼方案和主词典从 `rime_ice` 改为 `rime-lince`，相应调整了默认配置、双拼、九键、英文和拆字方案的引用，以及补丁示例与候选置顶脚本中的说明。
+- 2026-12-16，LIPiston 将全拼方案、主词典和 Plum 配方 ID 统一为 `lince`，相应调整了默认配置、双拼、九键、英文和拆字方案的引用，以及补丁示例与候选置顶脚本中的说明。
 - 2026-12-15，猞猁拼音项目调整了安装配方、配置助手、发布流程和文档，补充了方案元数据和许可声明。CyIME 包还调整了资源名称及引用，带 `lince_` 前缀的文件沿用对应源文件的许可。
 - 2026-12-15，LIPiston 参考 CyIME 的雾凇 14 键和九键方案，加入猞猁拼音 14 键方案并调整九键容错规则，CyIME 包内包含相应的 14 键键盘绑定。
 
@@ -23,7 +23,7 @@
 
 ## 字表和中文词库
 
-当前中文词库引用见主词典 [rime-lince.dict.yaml](../../rime-lince.dict.yaml)。其中字表、基础词库、扩展词库和杂项词库来自 [rime-ice](https://github.com/iDvel/rime-ice)；下表列出各文件及其数据来源。
+当前中文词库引用见主词典 [lince.dict.yaml](../../lince.dict.yaml)。其中字表、基础词库、扩展词库和杂项词库来自 [rime-ice](https://github.com/iDvel/rime-ice)；下表列出各文件及其数据来源。
 
 | 本仓库词库 | 来源与贡献者 | 许可或来源说明 |
 | --- | --- | --- |
@@ -56,6 +56,19 @@
 - [深蓝词库转换（studyzy/imewlconverter）](https://github.com/studyzy/imewlconverter)：将搜狗细胞词库和 Minecraft 词库转换为 Rime 格式。
 - [libime](https://github.com/fcitx/libime)：通过 `libime_pinyindict` 解码 Minecraft 的 Fcitx5 拼音词库。
 - [mw2fcitx](https://github.com/outloudvi/mw2fcitx)：提供萌娘百科 Rime 词库的构建与发布，也被 Minecraft 词库原项目作为基础。
+
+## 皮肤与配色
+
+小狼毫配色参考了 [LufsX/rime](https://github.com/LufsX/rime) 的 [Weasel 配置](https://github.com/LufsX/rime/blob/master/weasel.yaml) 和 [鼠须管配置](https://github.com/LufsX/rime/blob/master/squirrel.yaml)：
+
+| 本仓库配色 | 来源与作者 |
+| --- | --- |
+| `win10_weasel`、`win11_weasel` | LufsX/rime 的 Weasel 配置；原配置标注作者为 `luminosa`。 |
+| `win11_weasel_dark` | LufsX/rime 的 Weasel 配置；原配置标注作者为 Lufs X。 |
+| `wechat`、`wechat_dark` | 参考 LufsX/rime 的微信输入法风格配色；本仓库配置项保留 `zsakvo` 的作者标注。 |
+| `macos12_light`、`macos12_dark` | LufsX/rime 的 Weasel 配置；原配置标注作者为 Lufs X。 |
+
+请随配置保留上述来源链接和各配色项中的作者信息。
 
 ## 方案和功能
 

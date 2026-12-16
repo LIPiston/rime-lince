@@ -13,7 +13,7 @@
 - [萌娘百科词库](https://github.com/outloudvi/mw2fcitx)
 - 自动更新的[搜狗热词](https://pinyin.sogou.com/dict/detail/index/4)
 - 自动更新的 [Minecraft 词库](https://github.com/LIPiston/fcitx5-pinyin-minecraft)
-- 添加了好几个配色（懒得做演示了）
+- 小狼毫配有 macOS、Windows 10/11 和微信键盘风格主题，来源与作者见[致谢与许可：皮肤与配色](others/docs/Credits.md#皮肤与配色)
 
 ## 许可
 
@@ -21,7 +21,7 @@
 
 ## HOW-TO-USE
 
-如果你需要完整使用猞猁拼音，请先备份 Rime 用户文件夹，再将整个 `full.zip` 解压到该目录并重新部署。项目和全拼方案 ID 统一使用 `rime-lince`，主方案与主词典文件分别为 `rime-lince.schema.yaml`、`rime-lince.dict.yaml`。从旧 `rime_ice` 配置升级时，需要迁移自定义补丁、方案列表和用户词库设置，详见[旧 ID 迁移说明](others/docs/Installation.md#从旧-rime_ice-id-迁移)。
+如果你需要完整使用猞猁拼音，请先备份 Rime 用户文件夹，再将整个 `full.zip` 解压到该目录并重新部署。全拼方案、主词典和 Plum 配方 ID 统一使用 `lince`，对应文件为 `lince.schema.yaml`、`lince.dict.yaml`。仓库和发行包仍使用 `rime-lince`。从旧配置升级时，需要迁移自定义补丁、方案列表和用户词库设置，详见[旧 ID 迁移说明](others/docs/Installation.md#从旧-id-迁移)。
 
 - [东风破 Plum](others/docs/Installation.md#东风破-plum) 用户可运行 `rime install LIPiston/rime-lince --deploy --frontend auto` 安装或更新。
 - [CyIME](others/docs/Installation.md#cyime) 用户请下载 [rime-lince-cyime.zip](https://github.com/LIPiston/rime-lince/releases/download/nightly/rime-lince-cyime.zip)，在「设置 → 语言与方案 → 导入方案」中直接选择压缩包。包内包含 14 键方案及键盘绑定，一次导入即可使用。

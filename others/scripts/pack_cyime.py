@@ -64,7 +64,7 @@ def adapt_keyboard(text):
 
 def adapt_schema(text, modules):
     # t9 会被客户端归并为内置 t9_pinyin，必须使用独立 ID 并显式绑定键盘。
-    # 保留 rime-lince 和 lince_14jian。仅重命名资源引用，
+    # 保留 lince 和 lince_14jian。仅重命名资源引用，
     # 不改 melt_eng 翻译器的配置节点或 algebra_double_pinyin 等拼写规则。
     text = re.sub(
         r"(?m)^( +(?:schema_id: |prism: |dictionary: |- ))(double_pinyin\w*|melt_eng|radical_pinyin|t9)\b",
@@ -90,7 +90,7 @@ def pack(archive):
         archive.writestr(ZipInfo(name), data, compress_type=ZIP_DEFLATED)
 
     # CyIME 只从 default.yaml 读取首选方案，客户端管理全局配置和自定义短语。
-    add("default.yaml", "schema_list:\n  - schema: rime-lince\n")
+    add("default.yaml", "schema_list:\n  - schema: lince\n")
     add(
         "xime.custom.yaml",
         "# 将猞猁九键和 14 键绑定到 CyIME 对应键盘；内置绑定由客户端保留。\n"
@@ -103,18 +103,18 @@ def pack(archive):
     for path in (ROOT / "LICENSE", ROOT / "others/docs/Credits.md", *sorted(ROOT.glob("others/docs/licenses/*.txt"))):
         add("lince/" + path.relative_to(ROOT).as_posix(), path.read_bytes())
     modules = {"convert_ar_num_to_zh"}
-    schemas = ["rime-lince", "t9", "lince_14jian", "melt_eng", "radical_pinyin"]
+    schemas = ["lince", "t9", "lince_14jian", "melt_eng", "radical_pinyin"]
     schemas += sorted(p.name.removesuffix(".schema.yaml") for p in ROOT.glob("double_pinyin*.schema.yaml"))
     required = set()
     for schema in schemas:
         name = f"{schema}.schema.yaml"
         text = (ROOT / name).read_text(encoding="utf-8")
-        if schema == "rime-lince" or schema.startswith("double_pinyin"):
+        if schema == "lince" or schema.startswith("double_pinyin"):
             text = adapt_keyboard(text)
         if schema == "t9":
             text = adapt_t9(text)
         text = adapt_schema(text, modules)
-        if schema not in ("rime-lince", "lince_14jian"):
+        if schema not in ("lince", "lince_14jian"):
             name = "lince_" + name
         if schema.startswith("double_pinyin") or schema in ("t9", "lince_14jian"):
             text = text.replace("  name: ", "  name: 猞猁拼音 · ", 1)
@@ -127,10 +127,10 @@ def pack(archive):
             required.add(f"{ref}.txt")
         add(name, text)
 
-    for schema in ("rime-lince", "melt_eng", "radical_pinyin"):
+    for schema in ("lince", "melt_eng", "radical_pinyin"):
         name = f"{schema}.dict.yaml"
         header, separator, entries = (ROOT / name).read_bytes().partition(b"\n...")
-        if schema != "rime-lince":
+        if schema != "lince":
             name = "lince_" + name
             header = header.replace(b"\nname: ", b"\nname: lince_", 1)
         header = header.replace(b"- cn_dicts/", b"- lince_cn_dicts/")

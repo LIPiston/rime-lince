@@ -1,9 +1,9 @@
 # Rime dictionary
 # encoding: utf-8
-# 2026-12-14 猞猁拼音基于 iDvel/rime-ice 修改，将主词典从 rime_ice 改名为 rime-lince。
+# 2026-12-14 猞猁拼音基于 iDvel/rime-ice 修改，将主词典改名为 lince。
 
 ---
-name: rime-lince
+name: lince
 version: "2026-01-26"
 import_tables:
   - cn_dicts/8105     # 字表

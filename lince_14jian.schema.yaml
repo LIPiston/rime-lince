@@ -157,7 +157,7 @@ speller:
 translator:
   # CyIME 使用的合并键纠错参数，桌面 Rime 会忽略这些扩展字段。
   prefer_sentence_prefix: true
-  dictionary: rime-lince
+  dictionary: lince
   prism: lince_14jian
   enable_correction: true
   cyime_neighbor_correction: true
@@ -175,14 +175,14 @@ translator:
     - xform/([jqxy])v/$1u/
 
 custom_phrase:
-  __include: rime-lince.schema.yaml:/custom_phrase
+  __include: lince.schema.yaml:/custom_phrase
   user_dict: custom_phrase_k14
 
 emoji:
-  __include: rime-lince.schema.yaml:/emoji
+  __include: lince.schema.yaml:/emoji
 
 traditionalize:
-  __include: rime-lince.schema.yaml:/traditionalize
+  __include: lince.schema.yaml:/traditionalize
 
 punctuator:
   import_preset: default

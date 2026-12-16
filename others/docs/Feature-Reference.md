@@ -297,7 +297,7 @@ CyIME 中先在已安装方案启用对应的猞猁方案，再在键盘布局�
 
 ## 配置来源
 
-- [全拼方案](../../rime-lince.schema.yaml)、[自然码双拼方案](../../double_pinyin.schema.yaml)及同目录其他双拼方案：触发词、翻译器、过滤器和模式。
+- [全拼方案](../../lince.schema.yaml)、[自然码双拼方案](../../double_pinyin.schema.yaml)及同目录其他双拼方案：触发词、翻译器、过滤器和模式。
 - [全局配置](../../default.yaml)：方案选单、按键、标点。
 - [Lua 扩展](../../lua/)：日期、农历、计算器、数字金额、Unicode 等具体行为。
 - [全拼符号表](../../symbols_v.yaml)、[双拼符号表](../../symbols_caps_v.yaml)：所有符号输入编码与候选。

@@ -5,7 +5,7 @@
 [文档中心](README.md) | [功能输入与快捷键速查](Feature-Reference.md) | [仓库文件说明](Repository-Guide.md) | [上游更新与适配](Upstream-Integration.md)
 
 - [要求](#要求)
-- [从旧 rime_ice ID 迁移](#从旧-rime_ice-id-迁移)
+- [从旧 ID 迁移](#从旧-id-迁移)
 - [安装](#安装)
   - [helper 在线安装与更新](#helper-在线安装与更新)
     - [指定操作](#指定操作)
@@ -30,24 +30,98 @@
 
 猞猁拼音的部分功能可能要求更高的 librime 或客户端版本，这些功能会在文档中注明。
 
-## 从旧 rime_ice ID 迁移
+## 从旧 ID 迁移
 
-项目和全拼方案 ID 已统一为 `rime-lince`。从旧版猞猁拼音或雾凇拼音升级时，先备份 Rime 用户目录，再安装完整新版配置。helper 会保留旧文件，但不会自动迁移自定义补丁和用户词库设置。
+全拼方案 ID、主词典名和 Plum 配方 ID 已统一为 `lince`。从旧版猞猁拼音或雾凇拼音升级时，先备份 Rime 用户目录，再安装完整新版配置。helper 会保留旧文件，但不会自动迁移自定义补丁和用户词库设置。
 
 | 旧标识或文件 | 新标识或文件 |
 | --- | --- |
-| `rime_ice.schema.yaml` | `rime-lince.schema.yaml` |
-| `rime_ice.dict.yaml` | `rime-lince.dict.yaml` |
-| `rime_ice.custom.yaml` | `rime-lince.custom.yaml` |
-| `schema: rime_ice` | `schema: rime-lince` |
-| `dictionary: rime_ice` | `dictionary: rime-lince` |
-| `algebra_rime_ice` | `algebra_rime-lince` |
+| `rime_ice.schema.yaml` | `lince.schema.yaml` |
+| `rime_ice.dict.yaml` | `lince.dict.yaml` |
+| `rime_ice.custom.yaml` | `lince.custom.yaml` |
+| `schema: rime_ice` | `schema: lince` |
+| `dictionary: rime_ice` | `dictionary: lince` |
+| `algebra_rime_ice` | `algebra_lince` |
+| `rime-lince.schema.yaml`、`rime_lince.schema.yaml` | `lince.schema.yaml` |
+| `rime-lince.dict.yaml`、`rime_lince.dict.yaml` | `lince.dict.yaml` |
+| `rime-lince.custom.yaml`、`rime_lince.custom.yaml` | `lince.custom.yaml` |
+| `schema: rime-lince`、`schema: rime_lince` | `schema: lince` |
+| `dictionary: rime-lince`、`dictionary: rime_lince` | `dictionary: lince` |
+| `algebra_rime-lince`、`algebra_rime_lince` | `algebra_lince` |
 
-将旧 `rime_ice.custom.yaml` 中的补丁迁入 `rime-lince.custom.yaml`，并将自定义 `schema_list`、词典引用和算法节点按表更新。若曾在旧主词典中添加 `import_tables`，请合并到新版 `rime-lince.dict.yaml`。需要继续使用旧用户词库时，可暂时保留 `rime_ice.userdb`，并在相应方案补丁中设置 `translator/user_dict: rime_ice`；这只是读取旧数据，方案和项目 ID 仍为 `rime-lince`。迁移完成并重新部署、验证后，再按需移除旧文件。
+将旧 `rime_ice.custom.yaml` 中的补丁迁入 `lince.custom.yaml`，并将自定义 `schema_list`、词典引用和算法节点按表更新。若曾在旧主词典中添加 `import_tables`，请合并到新版 `lince.dict.yaml`。旧用户词库应按下方同步数据迁移方法合并到 `lince.userdb`；不要同时保留多个旧名称，否则同步时会把它们当成不同词典。
 
-双拼和九宫格方案 ID 保持不变，但新版均使用 `rime-lince` 主词典；请检查自定义配置中的词典引用。
+双拼和九宫格方案 ID 保持不变，但新版均使用 `lince` 主词典；请检查自定义配置中的词典引用。
 
 补丁格式可参考 [Rime 定制指南](https://github.com/rime/home/wiki/CustomizationGuide)。
+
+### 迁移用户词库和同步数据
+
+Rime 按用户目录中的 `*.userdb` 文件夹名识别用户词库，并按同名的 `*.userdb.txt` 文件同步。`rime-lince`、`rime_lince` 和 `lince` 是三个不同的名称；如果旧文件夹或同步目录中同时存在前两个名称，部署后仍会导出多份数据。
+
+先退出 Weasel 和其他 Rime 前端，并在 Rime 用户目录中备份整个目录，再用对应客户端提供的 `rime_dict_manager`（Windows 通常为 `rime_dict_manager.exe`）完成合并。下面的 PowerShell 示例会收集旧数据库和所有同步目录中的快照，改写快照中的数据库名并通过 `--restore` 合入统一的 `lince` 数据库：
+
+```powershell
+$manager = "rime_dict_manager.exe"
+$legacyNames = @("rime-lince", "rime_lince", "rime_ice")
+$temp = Join-Path $env:TEMP ("rime-lince-migrate-" + [guid]::NewGuid().ToString("N"))
+New-Item -ItemType Directory -Path $temp | Out-Null
+
+foreach ($name in $legacyNames) {
+    if (Test-Path "$name.userdb") {
+        & $manager --export $name (Join-Path $temp "$name.userdb.txt")
+        if ($LASTEXITCODE -ne 0) { throw "导出失败：$name" }
+    }
+    if (Test-Path "sync") {
+        Get-ChildItem sync -Directory | ForEach-Object {
+            $snapshot = Join-Path $_.FullName "$name.userdb.txt"
+            if (Test-Path $snapshot) {
+                Copy-Item $snapshot (Join-Path $temp ("$name-" + $_.Name + ".userdb.txt"))
+            }
+        }
+    }
+}
+
+Get-ChildItem $temp -Filter "*.userdb.txt" | ForEach-Object {
+    $snapshot = $_.FullName
+    $text = [IO.File]::ReadAllText($snapshot, [Text.Encoding]::UTF8)
+    if ($text -notmatch '(?m)^#@/db_name\t') { throw "快照缺少数据库名称：$snapshot" }
+    $text = [regex]::Replace($text, '(?m)^#@/db_name\t[^\r\n]*', "#@/db_name`tlince")
+    [IO.File]::WriteAllText($snapshot, $text, [Text.UTF8Encoding]::new($false))
+    & $manager --restore $snapshot
+    if ($LASTEXITCODE -ne 0) { throw "合并失败：$snapshot" }
+}
+& $manager --export lince (Join-Path $temp "lince.userdb.txt")
+if ($LASTEXITCODE -ne 0) { throw "导出 lince.userdb 失败" }
+```
+
+确认最后导出的 `lince.userdb.txt` 包含需要保留的词条后，将旧数据库和旧同步快照移到临时目录中的备份，再执行一次同步：
+
+```powershell
+$legacyBackup = Join-Path $temp "legacy"
+$dbBackup = Join-Path $legacyBackup "userdb"
+$syncBackup = Join-Path $legacyBackup "sync"
+New-Item -ItemType Directory -Path $dbBackup, $syncBackup -Force | Out-Null
+
+foreach ($name in $legacyNames) {
+    if (Test-Path "$name.userdb") {
+        Move-Item "$name.userdb" (Join-Path $dbBackup "$name.userdb")
+    }
+    if (Test-Path "sync") {
+        Get-ChildItem sync -Directory | ForEach-Object {
+            $snapshot = Join-Path $_.FullName "$name.userdb.txt"
+            if (Test-Path $snapshot) {
+                Move-Item $snapshot (Join-Path $syncBackup ("$name-" + $_.Name + ".userdb.txt"))
+            }
+        }
+    }
+}
+& $manager --sync
+if ($LASTEXITCODE -ne 0) { throw "Rime 同步失败" }
+& $manager --list
+```
+
+`--list` 中应能看到 `lince`，且不再出现 `rime-lince`、`rime_lince` 或 `rime_ice`。每台会同步此 Rime 账户的设备都需安装新配置并完成相同迁移，否则旧设备仍会生成旧名称的快照。完成验证后可按需清理 `$temp`；如果使用的客户端没有 `rime_dict_manager`，请用其词库快照合并功能完成同样的迁移，并保留旧数据备份直到确认同步正常。
 
 ## 安装
 
@@ -114,7 +188,7 @@ Invoke-WebRequest https://raw.githubusercontent.com/LIPiston/rime-lince/main/oth
 .\helper.ps1 -Action version
 ```
 
-每条命令独立使用；`-Action grammar` 不附带 `-Schema` 时会提示输入方案 ID，默认 `rime-lince`。需要指定其他用户目录时，可附加 `-RimeDir "C:\path\to\rime"`。下载后的 shell 脚本也可以用 `sh helper.sh --install`、`sh helper.sh --grammar` 或 `sh helper.sh --version` 运行。
+每条命令独立使用；`-Action grammar` 不附带 `-Schema` 时会提示输入方案 ID，默认 `lince`。需要指定其他用户目录时，可附加 `-RimeDir "C:\path\to\rime"`。下载后的 shell 脚本也可以用 `sh helper.sh --install`、`sh helper.sh --grammar` 或 `sh helper.sh --version` 运行。
 
 #### 语言模型
 
@@ -133,7 +207,7 @@ Invoke-WebRequest https://raw.githubusercontent.com/LIPiston/rime-lince/main/oth
 
 注意：猞猁拼音中多个文件可能与其他方案同名冲突，如果是新手想一键安装，请**备份原先配置，清空配置目录**再导入。
 
-如果单独使用词库，注意：`rime-lince.dict.yaml` 下面包含了大写字母，这和配置有些许绑定，可以直接删除，详细说明：[#356](https://github.com/LIPiston/rime-lince/issues/356)
+如果单独使用词库，注意：`lince.dict.yaml` 下面包含了大写字母，这和配置有些许绑定，可以直接删除，详细说明：[#356](https://github.com/LIPiston/rime-lince/issues/356)
 
 ### 东风破 Plum
 
@@ -178,7 +252,7 @@ CyIME 1.16.11 导入后可能仍缓存旧的前端配置；已完成安装和部
 
 在中文 26 键键盘上输入 `uUshuishuishui` 可拆出「淼」，输入 `cC1+2` 可得到 `3`。请用数字行、角标或长按键输入数字和半角运算符。切到独立数字面板后，按键不会接入当前功能编码。专用包在全拼、双拼方案中保留半角 `/`，普通拼音后输入 `/` 会上屏首选词及斜杠，计算器中的除号也使用 `/`。
 
-专用包保留全拼 ID `rime-lince`，九键使用 `lince_t9`，14 键使用 `lince_14jian`，双拼和辅助方案 ID 加上 `lince_` 前缀以避开内置方案。旧包的九键 ID `t9` 会被 CyIME 归并为内置 `t9_pinyin`；更新后请重新启用猞猁九键。全局设置和自定义短语由 CyIME 管理。请使用专用包，直接导入 `full.zip` 可能覆盖内置雾凇拼音的同名资源。
+专用包使用全拼 ID `lince`，九键使用 `lince_t9`，14 键使用 `lince_14jian`，双拼和辅助方案 ID 加上 `lince_` 前缀以避开内置方案。旧包的九键 ID `t9` 会被 CyIME 归并为内置 `t9_pinyin`；更新后请重新启用猞猁九键。全局设置和自定义短语由 CyIME 管理。请使用专用包，直接导入 `full.zip` 可能覆盖内置雾凇拼音的同名资源。
 
 包内的 `xime.custom.yaml` 将 `lince_t9` 和 `lince_14jian` 绑定到对应键盘，CyIME 同时保留内置键盘绑定。它属于 CyIME 前端配置，使用顶层 `keyboard:` 等字段，不使用 Rime 的 `patch:` 格式。CyIME 1.16.11 从本地 ZIP 导入时会整体替换已有同名文件，且冲突列表不列出该文件。已有个人键帽、手势、主题或其他方案绑定时，先备份，导入后将这些设置合并回去。Rime 的 `<方案ID>.custom.yaml` 也可能被同名导入文件替换；`default.custom.yaml` 由客户端管理，ZIP 导入保留已有文件。
 

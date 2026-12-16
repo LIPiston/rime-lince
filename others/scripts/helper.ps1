@@ -165,7 +165,7 @@ function Install-Or-Update {
         $roots = @(Get-ChildItem -LiteralPath $extract -Force)
         if ($roots.Count -ne 1 -or -not $roots[0].PSIsContainer) { throw "更新包目录结构无效。" }
         $source = $roots[0].FullName
-        foreach ($required in @("rime-lince.schema.yaml", "rime-lince.dict.yaml", "others/version")) {
+        foreach ($required in @("lince.schema.yaml", "lince.dict.yaml", "others/version")) {
             if (-not (Test-Path -LiteralPath (Join-Path $source $required) -PathType Leaf)) { throw "更新包缺少 $required。" }
         }
         if (-not (Test-Path -LiteralPath (Join-Path $source "cn_dicts") -PathType Container)) { throw "更新包缺少词库目录。" }
@@ -244,8 +244,8 @@ function Get-ModelChoice {
 
 function Download-Model {
     param([string]$RequestedSchema = "")
-    $targetSchema = if ($RequestedSchema) { $RequestedSchema } else { Read-Host "方案名（默认 rime-lince）" }
-    if ([string]::IsNullOrWhiteSpace($targetSchema)) { $targetSchema = "rime-lince" }
+    $targetSchema = if ($RequestedSchema) { $RequestedSchema } else { Read-Host "方案名（默认 lince）" }
+    if ([string]::IsNullOrWhiteSpace($targetSchema)) { $targetSchema = "lince" }
     if ($targetSchema -notmatch '^[a-zA-Z0-9_-]+$') { throw "方案名只能包含字母、数字、下划线和短横线。" }
     $model = Get-ModelChoice
     $correction = Read-Host "是否启用拼音纠错（ign → ing，Fcitx5-Android 建议开启）？[y/N]"

@@ -1,7 +1,7 @@
 # encoding: utf-8
 ---
 recipe:
-  Rx: rime-lince
+  Rx: lince
   description: >-
     猞猁拼音（全拼、双拼、九键、14键）
 install_files: >-

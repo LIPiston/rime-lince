@@ -1,5 +1,5 @@
 [recipe]
-id = "rime-lince"
+id = "lince"
 name = "猞猁拼音（全拼、双拼、九键、14键）"
 
 [install]

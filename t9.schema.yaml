@@ -1,12 +1,12 @@
 # Rime schema
 # encoding: utf-8
-# 2026-12-14 猞猁拼音基于 iDvel/rime-ice 修改，调整九键方案说明，改用 rime-lince 作为基础方案。
+# 2026-12-14 猞猁拼音基于 iDvel/rime-ice 修改，调整九键方案说明，改用 lince 作为基础方案。
 # 2026-12-15 LIPiston 参考 Cyletix/CyIME 的 t9_pinyin 调整容错优先级和拼句选项。
 
 # 中文九键方案，使用数字键映射拼音。
 # 英文翻译器默认未启用；如需启用，需要另行配置适合九键的英文拼写规则。
 
-__include: rime-lince.schema.yaml:/
+__include: lince.schema.yaml:/
 
 t9:
   # 是否显示 rime 中原始的预编辑文本，默认为 true
@@ -69,7 +69,7 @@ recognizer:
     calculator: "^=.+"                 # 响应 lua_translator@*calc_translator，计算器。前缀设定项 calculator/prefix
 
 translator:
-  dictionary: rime-lince  # 供导入时未展开 __include 的客户端识别词库
+  dictionary: lince  # 供导入时未展开 __include 的客户端识别词库
   prism: t9
   max_homophones: 32
   max_sentences: 3
