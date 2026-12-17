@@ -232,9 +232,16 @@ test("peak requires continuous input and rejects excessive speed", function()
     end
     contains(panel(env), "峰速 --")
     finish(env)
+    env = environment("tolerated")
+    for i = 1, 4 do
+        input(env, "ni", "phrase"); clock = clock + 3000; commit(env, "你")
+        if i == 3 then contains(panel(env), "峰速 --") end
+    end
+    contains(panel(env), "峰速 20")
+    finish(env)
     env = environment("idle")
     for _ = 1, 12 do
-        input(env, "ni", "phrase"); clock = clock + 1100; commit(env, "你")
+        input(env, "ni", "phrase"); clock = clock + 3001; commit(env, "你")
     end
     contains(panel(env), "峰速 --")
     finish(env)

@@ -11,7 +11,7 @@ local text_types = {
 }
 local COMMIT_PROPERTY = "lince_stats_commit"
 local AVERAGE_GAP = 5000
-local PEAK_GAP = 1000
+local PEAK_GAP = 3000
 local PEAK_WINDOW = 10000
 local MINIMUM_AVERAGE = 15000
 
