@@ -1,4 +1,4 @@
--- uvv：今日、近三天及历史累计输入统计；首选多行，次选单行。
+-- uvv：今日、近三天及历史累计输入统计，仅持久化汇总数值。
 -- 统计口径参考 amzxyz/rime-wanxiang 的 input_statistics.lua（CC BY 4.0）：
 -- https://github.com/amzxyz/rime-wanxiang/blob/fd18632ccd29d2356731aa7070169f08666f1c20/lua/wanxiang/input_statistics.lua
 -- 2026-12-17 LIPiston 为猞猁拼音独立实现，采用按方案分日存储和 Shell 风格输出。
@@ -239,21 +239,11 @@ function M.func(input, seg, env)
     if input ~= env.trigger or seg.start ~= 0 or env.engine.context.input ~= input then return end
     local text = report(env)
     -- 参考万象：在换行前加 U+200B 零宽空格，缓解 Electron 将行尾字符移到末尾的问题。
-    -- 仅处理多行候选，单行候选继续使用不含零宽字符的原始报表。
     local multiline = text and text:gsub("\n", "\226\128\139\n")
     local candidate = Candidate("lince_stats", seg.start, seg._end,
         multiline or "统计存储不可用", text and "多行面板 · 字/分钟" or "输入统计")
     candidate.quality = 100
     yield(candidate)
-    if text then
-        -- 同一次按键内的多次 commit_text 会被 Rime 合并，不能用来逐行上屏。
-        -- 提供不含硬换行的完整统计，避开部分 Electron 输入框的多行提交错位。
-        local inline = text:gsub("\n  ", " · "):gsub("\n", " | ")
-        candidate = Candidate("lince_stats", seg.start, seg._end,
-            inline, "单行完整统计 · 字/分钟")
-        candidate.quality = 99
-        yield(candidate)
-    end
 end
 
 function M.fini(env)
