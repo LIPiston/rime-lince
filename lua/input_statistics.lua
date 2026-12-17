@@ -1,10 +1,10 @@
 -- uvv：今日、近三天及历史累计输入统计，仅持久化汇总数值。
 -- 统计口径参考 amzxyz/rime-wanxiang 的 input_statistics.lua（CC BY 4.0）：
 -- https://github.com/amzxyz/rime-wanxiang/blob/fd18632ccd29d2356731aa7070169f08666f1c20/lua/wanxiang/input_statistics.lua
--- 2026-12-17 LIPiston 为猞猁拼音独立实现，采用按方案分日存储和 Shell 风格输出。
+-- 2026-12-17 LIPiston 为猞猁拼音独立实现，采用按方案分日存储和短行树状输出。
 local M = {}
 local databases = {}
-local fields = { "characters", "commits", "speed_characters", "milliseconds", "peak" }
+local fields = { "characters", "commits", "speed_characters", "milliseconds", "peak", "input_milliseconds" }
 local text_types = {
     phrase = true, sentence = true, user_phrase = true,
     table = true, user_table = true, completion = true, reverse_lookup = true,
@@ -14,6 +14,7 @@ local AVERAGE_GAP = 5000
 local PEAK_GAP = 3000
 local PEAK_WINDOW = 10000
 local MINIMUM_AVERAGE = 15000
+local COUNT_UNITS = { "", "k", "m", "b", "t" }
 
 local function now_ms()
     return rime_api.get_time_ms and rime_api.get_time_ms() or os.time() * 1000
@@ -24,14 +25,20 @@ local function day_id()
 end
 
 local function empty_stats()
-    return { characters = 0, commits = 0, speed_characters = 0, milliseconds = 0, peak = 0 }
+    return { characters = 0, commits = 0, speed_characters = 0, milliseconds = 0,
+        peak = 0, input_milliseconds = 0 }
 end
 
 local function parse_stats(value)
     local data = empty_stats()
     if value then
-        local values = { value:match("^(%d+)\t(%d+)\t(%d+)\t(%d+)\t(%d+)$") }
-        if #values ~= #fields then return nil end
+        local values = { value:match("^(%d+)\t(%d+)\t(%d+)\t(%d+)\t(%d+)\t(%d+)$") }
+        if #values == 0 then
+            values = { value:match("^(%d+)\t(%d+)\t(%d+)\t(%d+)\t(%d+)$") }
+            if #values ~= 5 then return nil end
+            -- 历史测速样本无法还原完整输入时长；旧记录从零开始补记新时长。
+            values[6] = "0"
+        end
         for i, field in ipairs(fields) do
             local number = tonumber(values[i])
             if not number or number < 0 or number > 9007199254740991 then return nil end
@@ -89,7 +96,7 @@ local function candidate_type(context)
 end
 
 local function reset_samples(env)
-    env.average, env.peak = nil, nil
+    env.average, env.peak, env.duration = nil, nil, nil
 end
 
 local function sample(previous, day, timestamp, gap)
@@ -105,6 +112,16 @@ end
 local function activity(env, day, timestamp)
     env.average = sample(env.average, day, timestamp, AVERAGE_GAP)
     env.peak = sample(env.peak, day, timestamp, PEAK_GAP)
+    local duration = env.duration
+    if not duration or duration.day ~= day or timestamp < duration.last_activity then
+        duration = { day = day, milliseconds = 0, last_activity = timestamp }
+        env.duration = duration
+    end
+    local gap = timestamp - duration.last_activity
+    if gap <= AVERAGE_GAP then
+        duration.milliseconds = duration.milliseconds + gap
+    end
+    duration.last_activity = timestamp
 end
 
 local function observe(context, env)
@@ -145,9 +162,15 @@ local function record(context, env, text)
     data.characters = data.characters + characters
     data.commits = data.commits + 1
 
-    -- 自定义长短语仍计字数和上屏次数，不用它们推高打字速度。
-    if kind ~= "user_table" and characters <= 10 and context.input ~= "" then
+    -- 时长独立于测速门槛；每次上屏随原有汇总一起保存，不逐键写库。
+    if context.input ~= "" then
         activity(env, day, timestamp)
+        data.input_milliseconds = data.input_milliseconds + env.duration.milliseconds
+        env.duration.milliseconds = 0
+    end
+
+    -- 自定义长短语仍计字数、上屏次数和输入时长，不用它们推高打字速度。
+    if kind ~= "user_table" and characters <= 10 and context.input ~= "" then
         local average = env.average
         average.characters = average.characters + characters
         local elapsed = timestamp - average.started
@@ -166,17 +189,45 @@ local function record(context, env, text)
             env.peak = nil
         end
     else
-        reset_samples(env)
+        env.average, env.peak = nil, nil
+        if context.input == "" then env.duration = nil end
     end
     if not write_stats(env, day, data) then reset_samples(env) end
 end
 
+local function format_duration(milliseconds)
+    local seconds = math.floor(milliseconds / 1000)
+    local hours = math.floor(seconds / 3600)
+    if hours >= 24 then
+        return string.format("%.0f天%02d:%02d:%02d", math.floor(hours / 24),
+            hours % 24, math.floor(seconds / 60) % 60, seconds % 60)
+    end
+    return string.format("%02d:%02d:%02d", hours, math.floor(seconds / 60) % 60, seconds % 60)
+end
+
+local function format_count(value)
+    local unit = 1
+    while value >= 1000 and unit < #COUNT_UNITS do
+        value, unit = value / 1000, unit + 1
+    end
+    if unit == 1 then return string.format("%.0f", value) end
+    value = math.floor(value * 10 + 0.5) / 10
+    -- 舍入后满千时进位，避免出现 1000.0k 这样的结果。
+    if value >= 1000 and unit < #COUNT_UNITS then
+        value, unit = value / 1000, unit + 1
+    end
+    return string.format("%.1f%s", value, COUNT_UNITS[unit])
+end
+
 local function row(label, data)
     local average = data.milliseconds >= MINIMUM_AVERAGE
-        and tostring(math.floor(data.speed_characters * 60000 / data.milliseconds + 0.5)) or "--"
-    local peak = data.peak > 0 and tostring(data.peak) or "--"
-    return string.format("%s\n  字数 %.0f · 上屏 %.0f\n  均速 %s · 峰速 %s",
-        label, data.characters, data.commits, average, peak)
+        and format_count(math.floor(data.speed_characters * 60000 / data.milliseconds + 0.5)) or "--"
+    local peak = data.peak > 0 and format_count(data.peak) or "--"
+    return label .. "\n"
+        .. "├字数 " .. format_count(data.characters) .. "\n"
+        .. "├上屏 " .. format_count(data.commits) .. "\n"
+        .. "├时长 " .. format_duration(data.input_milliseconds) .. "\n"
+        .. "├均速 " .. average .. "\n└峰速 " .. peak
 end
 
 local function report(env)
@@ -203,8 +254,8 @@ local function report(env)
             merge_stats(total, data)
         end
     end
-    return "🐾 lince › stats\n" .. row("today", today) .. "\n"
-        .. row("3days", recent) .. "\n" .. row("total", total)
+    return "🐾 lince › stats\n" .. row("今日", today) .. "\n\n"
+        .. row("近三天", recent) .. "\n\n" .. row("累计", total)
 end
 
 function M.init(env)
@@ -241,7 +292,7 @@ function M.func(input, seg, env)
     -- 参考万象：在换行前加 U+200B 零宽空格，缓解 Electron 将行尾字符移到末尾的问题。
     local multiline = text and text:gsub("\n", "\226\128\139\n")
     local candidate = Candidate("lince_stats", seg.start, seg._end,
-        multiline or "统计存储不可用", text and "多行面板 · 字/分钟" or "输入统计")
+        multiline or "统计存储不可用", text and "树状统计 · 时:分:秒 · 字/分钟" or "输入统计")
     candidate.quality = 100
     yield(candidate)
 end
@@ -252,7 +303,12 @@ function M.fini(env)
     env.direct_connection:disconnect()
     env.store.users = env.store.users - 1
     if env.store.users == 0 then
-        if env.store.db then env.store.db:close() end
+        if env.store.db then
+            -- query 访问器由 Lua GC 释放；先回收已结束的查询，再关闭 LevelDB。
+            -- 只在最后一个使用者退出时执行，不进入逐键或上屏统计路径。
+            collectgarbage("collect")
+            env.store.db:close()
+        end
         databases.lince_stats = nil
     end
 end
