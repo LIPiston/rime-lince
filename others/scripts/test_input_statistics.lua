@@ -14,6 +14,21 @@ function LevelDb(name)
         loaded = function() return store.opened end,
         open = function() store.opened = not fail_open; return store.opened end,
         fetch = function(_, key) return store.rows[key] end,
+        query = function(_, prefix)
+            local keys = {}
+            for key in pairs(store.rows) do
+                if key >= prefix then keys[#keys + 1] = key end
+            end
+            table.sort(keys)
+            return { iter = function()
+                local index = 0
+                return function()
+                    index = index + 1
+                    local key = keys[index]
+                    if key then return key, store.rows[key] end
+                end
+            end }
+        end,
         update = function(_, key, value)
             if fail_write then return false end
             store.rows[key] = value
@@ -108,8 +123,9 @@ end
 
 test("empty panel, exact trigger and custom trigger", function()
     local env = environment()
-    contains(panel(env), "│ today › 字数 0 · 上屏 0\n│         均速 -- · 峰速 --")
-    contains(panel(env), "│ 3days › 字数 0 · 上屏 0")
+    contains(panel(env), "today\n  字数 0 · 上屏 0\n  均速 -- · 峰速 --")
+    contains(panel(env), "3days\n  字数 0 · 上屏 0")
+    contains(panel(env), "total\n  字数 0 · 上屏 0")
     input(env, "uv", "phrase")
     emitted = nil
     statistics.func("uv", { start = 0, _end = 2 }, env)
@@ -139,7 +155,7 @@ test("Han counting, function exclusion and repeated direct commits", function()
         input(env, "ni", "phrase"); commit(env, "你", true)
         equal(env.engine.context:get_property("lince_stats_commit"), "")
     end
-    contains(panel(env), "today › 字数 23 · 上屏 9")
+    contains(panel(env), "today\n  字数 23 · 上屏 9")
     finish(env)
 end)
 
@@ -152,7 +168,7 @@ test("continuous speed, 15 second minimum, peak and report exclusion", function(
         if i == 29 then contains(panel(env), "均速 -- · 峰速 120") end
     end
     local text = panel(env)
-    contains(text, "today › 字数 31 · 上屏 31")
+    contains(text, "today\n  字数 31 · 上屏 31")
     contains(text, "均速 120 · 峰速 120")
     input(env, "uvv", "lince_stats"); commit(env, text)
     equal(panel(env), text)
@@ -168,7 +184,7 @@ test("idle time, cancellation, long phrases and clock rollback reset speed", fun
     input(env, "long", "user_table"); clock = 27000; commit(env, "自定义短语")
     input(env, "long", "phrase"); clock = 28000; commit(env, string.rep("长", 11))
     input(env, "ni", "phrase"); clock = 1; commit(env, "你")
-    contains(panel(env), "today › 字数 20 · 上屏 6")
+    contains(panel(env), "today\n  字数 20 · 上屏 6")
     contains(panel(env), "均速 -- · 峰速 --")
     finish(env)
 end)
@@ -200,12 +216,12 @@ test("shared database, schema separation and reopen persistence", function()
     input(b, "hao", "phrase"); commit(b, "好")
     finish(a)
     equal(stores.lince_stats.closes, 0)
-    contains(panel(b), "today › 字数 2 · 上屏 2")
-    contains(panel(c), "today › 字数 0 · 上屏 0")
+    contains(panel(b), "today\n  字数 2 · 上屏 2")
+    contains(panel(c), "today\n  字数 0 · 上屏 0")
     finish(b); finish(c)
     equal(stores.lince_stats.closes, 1)
     a = environment()
-    contains(panel(a), "today › 字数 2 · 上屏 2")
+    contains(panel(a), "today\n  字数 2 · 上屏 2")
     finish(a)
 end)
 
@@ -216,14 +232,34 @@ test("three calendar days, weighted average, peak maximum and year boundary", fu
     seed(env, "20261231", { 60, 20, 60, 30000, 140 })
     seed(env, "20261230", { 10, 5, 10, 10000, 80 })
     seed(env, "20261229", { 999, 999, 999, 999, 999 })
-    contains(panel(env), "today › 字数 20 · 上屏 10\n│         均速 60 · 峰速 90")
-    contains(panel(env), "3days › 字数 90 · 上屏 35\n│         均速 90 · 峰速 140")
+    contains(panel(env), "today\n  字数 20 · 上屏 10\n  均速 60 · 峰速 90")
+    contains(panel(env), "3days\n  字数 90 · 上屏 35\n  均速 90 · 峰速 140")
     input(env, "ni", "phrase"); clock = 500; commit(env, "你")
     wall = os.time({ year = 2027, month = 1, day = 2, hour = 0 })
     input(env, "hao", "phrase"); clock = 1000; commit(env, "好")
-    contains(panel(env), "today › 字数 1 · 上屏 1\n│         均速 -- · 峰速 --")
-    contains(panel(env), "3days › 字数 82 · 上屏 32")
+    contains(panel(env), "today\n  字数 1 · 上屏 1\n  均速 -- · 峰速 --")
+    contains(panel(env), "3days\n  字数 82 · 上屏 32")
     finish(env)
+end)
+
+test("all-time totals include older records and remain isolated by schema", function()
+    local env, other = environment(), environment("lince_other")
+    seed(env, "20261217", { 20, 10, 20, 20000, 90 })
+    seed(env, "20261216", { 60, 20, 60, 30000, 140 })
+    seed(env, "20261214", { 30, 15, 30, 30000, 160 })
+    seed(other, "20261217", { 999, 999, 999, 999, 999 })
+    stores.lince_stats.rows[env.prefix .. "metadata"] = "not daily statistics"
+    local expected = "total\n  字数 110 · 上屏 45\n  均速 83 · 峰速 160"
+    contains(panel(env), "3days\n  字数 80 · 上屏 30\n  均速 96 · 峰速 140")
+    contains(panel(env), expected)
+    finish(env)
+    env = environment()
+    contains(panel(env), expected)
+    input(env, "ni", "phrase"); clock = 500; commit(env, "你")
+    contains(panel(env), "total\n  字数 111 · 上屏 46\n  均速 83 · 峰速 160")
+    seed(env, "20261214", { "corrupt" })
+    equal(panel(env), "统计存储不可用")
+    finish(env); finish(other)
 end)
 
 test("calendar subtraction over daylight saving changes", function()
@@ -234,7 +270,7 @@ test("calendar subtraction over daylight saving changes", function()
         wall = os.time({ year = tonumber(today:sub(1, 4)), month = tonumber(today:sub(5, 6)),
             day = tonumber(today:sub(7, 8)), hour = 0, min = 5 })
         for i, day in ipairs(dates) do seed(env, day, { i, 1, 0, 0, 0 }) end
-        contains(panel(env), "3days › 字数 6 · 上屏 3")
+        contains(panel(env), "3days\n  字数 6 · 上屏 3")
     end
     finish(env)
 end)

@@ -1,4 +1,4 @@
--- uvv：今日及近三天的输入统计，仅持久化汇总数值。
+-- uvv：今日、近三天及历史累计输入统计，仅持久化汇总数值。
 -- 统计口径参考 amzxyz/rime-wanxiang 的 input_statistics.lua（CC BY 4.0）：
 -- https://github.com/amzxyz/rime-wanxiang/blob/fd18632ccd29d2356731aa7070169f08666f1c20/lua/wanxiang/input_statistics.lua
 -- 2026-12-17 LIPiston 为猞猁拼音独立实现，采用按方案分日存储和 Shell 风格输出。
@@ -27,11 +27,7 @@ local function empty_stats()
     return { characters = 0, commits = 0, speed_characters = 0, milliseconds = 0, peak = 0 }
 end
 
-local function read_stats(env, day)
-    local db = env.store.db
-    if not db then return nil end
-    if not db:loaded() and not db:open() then return nil end
-    local value = db:fetch(env.prefix .. day)
+local function parse_stats(value)
     local data = empty_stats()
     if value then
         local values = { value:match("^(%d+)\t(%d+)\t(%d+)\t(%d+)\t(%d+)$") }
@@ -43,6 +39,23 @@ local function read_stats(env, day)
         end
     end
     return data
+end
+
+local function read_stats(env, day)
+    local db = env.store.db
+    if not db then return nil end
+    if not db:loaded() and not db:open() then return nil end
+    return parse_stats(db:fetch(env.prefix .. day))
+end
+
+local function merge_stats(total, data)
+    for _, field in ipairs(fields) do
+        if field == "peak" then
+            total.peak = math.max(total.peak, data.peak)
+        else
+            total[field] = total[field] + data[field]
+        end
+    end
 end
 
 local function write_stats(env, day, data)
@@ -162,14 +175,14 @@ local function row(label, data)
     local average = data.milliseconds >= MINIMUM_AVERAGE
         and tostring(math.floor(data.speed_characters * 60000 / data.milliseconds + 0.5)) or "--"
     local peak = data.peak > 0 and tostring(data.peak) or "--"
-    return string.format("│ %s › 字数 %.0f · 上屏 %.0f\n│         均速 %s · 峰速 %s",
+    return string.format("%s\n  字数 %.0f · 上屏 %.0f\n  均速 %s · 峰速 %s",
         label, data.characters, data.commits, average, peak)
 end
 
 local function report(env)
     local today = read_stats(env, day_id())
     if not today then return nil end
-    local total = empty_stats()
+    local recent, total = empty_stats(), empty_stats()
     -- 用本地正午和日历减日取日期，避免夏令时的 23/25 小时日影响范围。
     local date = os.date("*t")
     for offset = 0, 2 do
@@ -177,16 +190,21 @@ local function report(env)
             day = date.day - offset, hour = 12 })
         local data = offset == 0 and today or read_stats(env, os.date("%Y%m%d", timestamp))
         if not data then return nil end
-        for _, field in ipairs(fields) do
-            if field == "peak" then
-                total.peak = math.max(total.peak, data.peak)
-            else
-                total[field] = total[field] + data[field]
-            end
+        merge_stats(recent, data)
+    end
+    local records = env.store.db:query(env.prefix)
+    if not records then return nil end
+    for key, value in records:iter() do
+        -- query 定位到起始键；显式检查前缀，避免累计其他方案的数据。
+        if key:sub(1, #env.prefix) ~= env.prefix then break end
+        if key:sub(#env.prefix + 1):match("^%d%d%d%d%d%d%d%d$") then
+            local data = parse_stats(value)
+            if not data then return nil end
+            merge_stats(total, data)
         end
     end
-    return "╭─ 🐾 lince › stats\n" .. row("today", today) .. "\n"
-        .. row("3days", total) .. "\n╰─❯"
+    return "🐾 lince › stats\n" .. row("today", today) .. "\n"
+        .. row("3days", recent) .. "\n" .. row("total", total)
 end
 
 function M.init(env)
@@ -221,7 +239,7 @@ function M.func(input, seg, env)
     if input ~= env.trigger or seg.start ~= 0 or env.engine.context.input ~= input then return end
     local text = report(env)
     local candidate = Candidate("lince_stats", seg.start, seg._end,
-        text or "统计存储不可用", "今日 / 近三天 · 字/分钟")
+        text or "统计存储不可用", "今日 / 近三天 / 累计 · 字/分钟")
     candidate.quality = 100
     yield(candidate)
 end
