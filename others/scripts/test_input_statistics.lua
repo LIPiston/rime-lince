@@ -41,8 +41,11 @@ end
 function Candidate(kind, start, finish, text, comment)
     return { type = kind, start = start, _end = finish, text = text, comment = comment }
 end
-local emitted
-function yield(candidate) emitted = candidate end
+local emitted, candidates = nil, {}
+function yield(candidate)
+    emitted = candidate
+    candidates[#candidates + 1] = candidate
+end
 
 local statistics = dofile("lua/input_statistics.lua")
 local function equal(actual, expected)
@@ -99,13 +102,13 @@ local function commit(env, text, direct)
     input(env, "")
 end
 local function panel(env)
-    emitted = nil
+    emitted, candidates = nil, {}
     local context, saved = env.engine.context, env.engine.context.input
     context.input = env.trigger
     statistics.func(env.trigger, { start = 0, _end = #env.trigger }, env)
     context.input = saved
     assert(emitted, "missing report")
-    return emitted.text
+    return candidates[1].text
 end
 local function seed(env, day, values)
     stores.lince_stats.rows[env.prefix .. day] = table.concat(values, "\t")
@@ -136,6 +139,31 @@ test("empty panel, exact trigger and custom trigger", function()
     finish(env)
     env = environment("custom", "ustats")
     contains(panel(env), "lince › stats")
+    finish(env)
+end)
+
+test("multiline default and single-line alternative preserve the whole report", function()
+    local env = environment("double_pinyin", "ustats")
+    seed(env, "20261217", { 28, 1, 0, 0, 0 })
+    seed(env, "20261216", { 60, 20, 60, 30000, 140 })
+    seed(env, "20261214", { 30, 15, 30, 30000, 160 })
+    local multiline = panel(env)
+    equal(#candidates, 2)
+    local inline = candidates[2]
+    equal(inline.type, "lince_stats")
+    equal(inline.start, 0)
+    equal(inline._end, #env.trigger)
+    equal(inline.text:find("[\r\n]"), nil)
+    equal(inline.text, "🐾 lince › stats | today · 字数 28 · 上屏 1 · 均速 -- · 峰速 --"
+        .. " | 3days · 字数 88 · 上屏 21 · 均速 120 · 峰速 140"
+        .. " | total · 字数 118 · 上屏 36 · 均速 90 · 峰速 160")
+    equal(candidates[1].text, multiline)
+    assert(candidates[1].quality > inline.quality)
+    input(env, env.trigger, "lince_stats"); commit(env, inline.text)
+    equal(panel(env), multiline)
+    seed(env, "20261217", { "corrupt" })
+    equal(panel(env), "统计存储不可用")
+    equal(#candidates, 1)
     finish(env)
 end)
 
