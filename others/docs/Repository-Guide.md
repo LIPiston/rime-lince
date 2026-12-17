@@ -49,7 +49,9 @@ CPD 每次下载完整的 Fcitx 上游词库，使用 `libime_pinyindict` 解码
 
 保留不同读音、独有词和词频更高的 CPD 记录。同权重词条的原有顺序保留。去重仅作用于下载的 CPD 数据；`base/ext` 仅供只读比对，`8105/41448/base/ext/others`、英文词库、中英混输和 OpenCC 映射等本仓库保留的 rime-ice 原有数据均不清理、不改写。每次从完整来源重建，可补回核心词库后来删除的词条。处理代码为 [update_dicts.py](../scripts/update_dicts.py)，提交正文记录来源、保留条数和 CPD 去重条数。
 
-提交标题分别为 `chore(dict(cn)): 更新萌娘百科词库`、`chore(dict(cn)): 更新搜狗网络热词词库`、`chore(dict(cn)): 更新 Minecraft 中文 Wiki 词库` 和 `chore(dict(cn)): 更新 CPD 词库并去重`；CPD 未移除记录时省略“并去重”。字表、`base/ext/others` 等雾凇数据仍按[上游适配流程](Upstream-Integration.md)审查，不通过此工作流自动同步。
+提交标题分别为 `chore(dict(cn)): 更新萌娘百科词库`、`chore(dict(cn)): 更新搜狗网络热词词库`、`chore(dict(cn)): 更新 Minecraft 中文 Wiki 词库` 和 `chore(dict(cn)): 更新 CPD 词库并去重`；CPD 未移除记录时省略“并去重”。字表、`base/ext/others` 等雾凇数据不通过这个四来源更新工作流同步。
+
+[Sync rime-ice](../../.github/workflows/sync-upstream.yml) 每周三运行，也可手动触发，使用普通 merge 保留 rime-ice 原始提交历史。精确规则覆盖的成品数据更新自动推送 `main`；方案、Lua、未知文件或冲突需要人工适配时整轮失败，在最后一步日志和摘要链接到[人工／AI 合并指南](Upstream-Integration.md#action-失败后配合-ai-合并)。腾讯词库暂未启用，`others/script/rime/错别字.txt` 属于已移除的构建素材，两者维持删除。该流程不改写 CPD；CPD 在下一次四来源更新时按新的 `base/ext` 从完整来源重新去重。
 
 ### 英文及中英混合词库
 
@@ -90,6 +92,8 @@ CPD 每次下载完整的 Fcitx 上游词库，使用 `libime_pinyindict` 解码
 输入统计的数值、时间窗口和持久化回归测试可在仓库根目录运行 `TZ=America/New_York lua others/scripts/test_input_statistics.lua`。测试使用模拟时钟和内存存储，夏令时用例按纽约时区验证；客户端部署和候选行为仍需在 Rime 中验证。
 
 词库更新脚本的去重、无变化跳过和分项提交验证可运行 `python3 -B others/scripts/test_update_dicts.py`。测试在临时目录生成小词库和 Git 仓库，不下载数据或修改当前词库。
+
+上游同步脚本的历史保留、文件规则、失败取消和仅记录祖先关系的合并验证可运行 `python3 -B others/scripts/test_sync_upstream.py`。测试使用临时 Git 仓库，不访问或推送远端。
 
 ## 相关主题
 

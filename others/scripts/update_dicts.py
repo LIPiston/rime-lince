@@ -36,8 +36,8 @@ DICTIONARIES = {
 }
 
 
-def entries(path):
-    """读取 Rime 字典或转换器输出；拒绝空下载、错误页和不支持的列。"""
+def entries(path, *, allow_unencoded=False):
+    """读取词条；仅检查上游 others 时显式允许 Rime 自动注音的单列词条。"""
     in_header = False
     count = 0
     with path.open(encoding="utf-8-sig") as source:
@@ -57,6 +57,10 @@ def entries(path):
             if not line or line.startswith("#"):
                 continue
             parts = line.split("\t")
+            if allow_unencoded and len(parts) == 1:
+                count += 1
+                yield parts[0], "", ""
+                continue
             if len(parts) not in (2, 3) or not parts[0] or not parts[1].strip():
                 raise ValueError(f"{path}:{number}: 词条必须包含文字和拼音，可选第三列词频")
             text, code = parts[:2]

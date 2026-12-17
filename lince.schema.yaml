@@ -10,7 +10,7 @@ schema:
   version: "2026-12-14"
   language: zh
   input_scheme: pinyin
-  author: LIPiston
+  author: LIPiston, Dvel
   description: |
     猞猁拼音
     https://github.com/LIPiston/rime-lince

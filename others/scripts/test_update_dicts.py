@@ -93,7 +93,7 @@ class DictionaryUpdateTests(unittest.TestCase):
     def test_invalid_downloads_do_not_modify_repository_or_remain_publishable(self):
         before = (self.root / "cn_dicts/moegirl.dict.yaml").read_bytes()
         for body in (
-            "", "<html>download error</html>", "---\nname: broken\n",
+            "", "<html>download error</html>", "不应自动注音\n", "---\nname: broken\n",
             "词\tci\tNaN\n", "词\tci\t-1\n", "词\tci\t100\textra\n",
             "---\ncolumns: [code, text]\n...\nci\t词\n",
         ):

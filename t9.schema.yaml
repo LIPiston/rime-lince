@@ -22,7 +22,7 @@ schema:
   version: "3.1.0"
   language: zh
   input_scheme: pinyin
-  author: LIPiston
+  author: "LIPiston, Dvel, morse.hsiao (https://github.com/imfuxiao)"
   description: |
     猞猁拼音九键，使用 2 至 9 输入拼音，按 1 分词。
   dependencies:

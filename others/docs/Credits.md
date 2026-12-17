@@ -6,6 +6,8 @@
 
 [LIPiston](https://github.com/LIPiston) 是 [rime-lince（猞猁拼音）](https://github.com/LIPiston/rime-lince) 的作者及维护者。项目基于 [Dvel](https://github.com/iDvel) 的 [rime-ice（雾凇拼音）](https://github.com/iDvel/rime-ice) 配置和词库修改而来。
 
+感谢 [rime-ice 的全部贡献者](https://github.com/iDvel/rime-ice/graphs/contributors)。同步使用普通 merge 保留上游原始提交、作者及提交说明，可在[本仓库提交历史](https://github.com/LIPiston/rime-lince/commits/main/)中查看。方案署名按本仓库修改者、原方案作者的顺序保留，LIPiston 排在最前；文件中的第三方署名和许可继续保留。
+
 ## 许可范围与修改记录
 
 猞猁拼音主体及对雾凇拼音的修改采用 [GNU GPL 第 3 版（GPL-3.0-only）](../../LICENSE)。第三方方案、词库、映射和脚本保留各自的版权和许可。合并打包不改变这些条款。分包用户可按实际包含的文件查阅下文。
