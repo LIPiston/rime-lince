@@ -6,15 +6,19 @@ os.date = function(format, timestamp) return real_date(format, timestamp or wall
 rime_api = { get_time_ms = function() return clock end }
 
 local stores, fail_open, fail_write, missing_db = {}, false, false, false
+local fail_query, fail_erase = false, false
 function LevelDb(name)
     if missing_db then return nil end
-    stores[name] = stores[name] or { rows = {}, opened = false, closes = 0, writes = 0, reads = 0, readers = 0 }
+    stores[name] = stores[name] or { rows = {}, opened = false, closes = 0,
+        writes = 0, reads = 0, readers = 0, queries = 0, erases = 0 }
     local store = stores[name]
     return {
         loaded = function() return store.opened end,
         open = function() store.opened = not fail_open; return store.opened end,
         fetch = function(_, key) store.reads = store.reads + 1; return store.rows[key] end,
         query = function(_, prefix)
+            store.queries = store.queries + 1
+            if fail_query then return nil end
             local keys = {}
             for key in pairs(store.rows) do
                 if key >= prefix then keys[#keys + 1] = key end
@@ -34,6 +38,12 @@ function LevelDb(name)
             store.writes = store.writes + 1
             if fail_write then return false end
             store.rows[key] = value
+            return true
+        end,
+        erase = function(_, key)
+            store.erases = store.erases + 1
+            if fail_erase then return false end
+            store.rows[key] = nil
             return true
         end,
         close = function()
@@ -124,7 +134,7 @@ local function expect_stats(env, label, characters, commits, average, peak, dura
     for line in panel(env):gmatch("[^\n]+") do
         if line == label then
             active = true
-        elseif line == "今日" or line == "近三天" or line == "累计" then
+        elseif line == "今日" or line == "近三天" or line == "近30天" then
             active = false
         elseif active then
             local branch = line:sub(1, #"├")
@@ -152,6 +162,7 @@ local passed = 0
 local function test(name, body)
     stores, clock = {}, 0
     fail_open, fail_write, missing_db = false, false, false
+    fail_query, fail_erase = false, false
     wall = os.time({ year = 2026, month = 12, day = 17, hour = 12 })
     body()
     passed = passed + 1
@@ -162,7 +173,8 @@ test("empty panel, exact trigger and custom trigger", function()
     local env = environment()
     expect_stats(env, "今日", 0, 0, "--", "--", "00:00:00")
     expect_stats(env, "近三天", 0, 0)
-    expect_stats(env, "累计", 0, 0)
+    expect_stats(env, "近30天", 0, 0)
+    equal(panel(env):find("累计", 1, true), nil)
     input(env, "uv", "phrase")
     emitted = nil
     statistics.func("uv", { start = 0, _end = 2 }, env)
@@ -195,7 +207,7 @@ test("single multiline candidate preserves the whole report and guards line endi
         .. "\n├时长 00:00:00\n├均速 --\n└峰速 --"
         .. "\n\n近三天\n├字数 88\n├上屏 21"
         .. "\n├时长 00:00:00\n├均速 120\n└峰速 140"
-        .. "\n\n累计\n├字数 118\n├上屏 36"
+        .. "\n\n近30天\n├字数 118\n├上屏 36"
         .. "\n├时长 00:00:00\n├均速 90\n└峰速 160")
     input(env, env.trigger, "lince_stats"); commit(env, protected)
     equal(panel(env), multiline)
@@ -315,7 +327,7 @@ test("duration migrates old records and aggregates by day and schema", function(
     seed(other, "20261217", { 999, 999, 0, 0, 0, 99999999 })
     expect_stats(env, "今日", 20, 10, 60, 90, "00:00:00")
     expect_stats(env, "近三天", 80, 30, 96, 140, "01:00:00")
-    expect_stats(env, "累计", 110, 45, 83, 160, "1天01:00:00")
+    expect_stats(env, "近30天", 110, 45, 83, 160, "1天01:00:00")
     input(env, "ni", "phrase"); clock = 500; commit(env, "你")
     equal(saved_values(env)[6], 500)
     equal(saved_values(env)[1], 21)
@@ -413,34 +425,122 @@ test("three calendar days, weighted average, peak maximum and year boundary", fu
     finish(env)
 end)
 
-test("all-time totals include older records and remain isolated by schema", function()
+test("rolling 30 days reuse saved records and remain isolated by schema", function()
     local env, other = environment(), environment("lince_other")
     seed(env, "20261217", { 20, 10, 20, 20000, 90 })
     seed(env, "20261216", { 60, 20, 60, 30000, 140 })
     seed(env, "20261214", { 30, 15, 30, 30000, 160 })
+    seed(env, "20261118", { 10, 5, 10, 20000, 150, 3600000 })
+    seed(env, "20261117", { 999, 999, 999, 1000, 350, 99999999 })
+    seed(env, "20261218", { 999, 999, 999, 1000, 350, 99999999 })
     seed(other, "20261217", { 999, 999, 999, 999, 999 })
     stores.lince_stats.rows[env.prefix .. "metadata"] = "not daily statistics"
     expect_stats(env, "近三天", 80, 30, 96, 140)
-    expect_stats(env, "累计", 110, 45, 83, 160)
+    expect_stats(env, "近30天", 120, 50, 72, 160, "01:00:00")
+    equal(stores.lince_stats.rows[env.prefix .. "20261117"], nil)
     finish(env)
     env = environment()
-    expect_stats(env, "累计", 110, 45, 83, 160)
+    expect_stats(env, "近30天", 120, 50, 72, 160)
     input(env, "ni", "phrase"); clock = 500; commit(env, "你")
-    expect_stats(env, "累计", 111, 46, 83, 160)
+    expect_stats(env, "近30天", 121, 51, 72, 160)
     seed(env, "20261214", { "corrupt" })
     equal(panel(env), "统计存储不可用")
     finish(env); finish(other)
 end)
 
+test("expired and future corruption does not affect the rolling report", function()
+    local env = environment()
+    seed(env, "20261117", { "corrupt" })
+    seed(env, "20261218", { "corrupt" })
+    seed(env, "20261118", { 30, 10, 30, 30000, 100 })
+    expect_stats(env, "近30天", 30, 10, 60, 100)
+    equal(stores.lince_stats.rows[env.prefix .. "20261117"], nil)
+    seed(env, "20261118", { "corrupt" })
+    equal(panel(env), "统计存储不可用")
+    finish(env)
+end)
+
+test("retention clears inactive schemas and runs once daily outside key events", function()
+    local env, other = environment(), environment("other")
+    seed(env, "20261117", { 1, 1, 0, 0, 0 })
+    seed(other, "20261117", { 1, 1, 0, 0, 0 })
+    seed(other, "20261118", { 20, 10, 20, 20000, 90 })
+    stores.lince_stats.rows["v0/old/20200101"] = "unrelated version"
+    stores.lince_stats.rows["v1/other/metadata"] = "not daily statistics"
+    stores.lince_stats.rows["v2/other/20200101"] = "unrelated version"
+    input(env, "ni", "phrase")
+    clock = 500; input(env, "nin", "phrase")
+    equal(stores.lince_stats.queries, 0)
+    equal(stores.lince_stats.erases, 0)
+    clock = 1000; commit(env, "您")
+    equal(stores.lince_stats.queries, 1)
+    equal(stores.lince_stats.erases, 2)
+    equal(stores.lince_stats.rows[env.prefix .. "20261117"], nil)
+    equal(stores.lince_stats.rows[other.prefix .. "20261117"], nil)
+    expect_stats(other, "近30天", 20, 10, 60, 90)
+    input(env, "ni", "phrase"); clock = 1500; commit(env, "你")
+    expect_stats(env, "近30天", 2, 2)
+    equal(stores.lince_stats.queries, 1)
+    equal(stores.lince_stats.writes, 2)
+    wall = os.time({ year = 2026, month = 12, day = 18, hour = 0 })
+    expect_stats(other, "近30天", 0, 0, "--", "--")
+    equal(stores.lince_stats.rows[other.prefix .. "20261118"], nil)
+    equal(stores.lince_stats.queries, 2)
+    equal(stores.lince_stats.erases, 3)
+    equal(stores.lince_stats.rows["v0/old/20200101"], "unrelated version")
+    equal(stores.lince_stats.rows["v1/other/metadata"], "not daily statistics")
+    equal(stores.lince_stats.rows["v2/other/20200101"], "unrelated version")
+    finish(env); finish(other)
+end)
+
+test("30 day range crosses years, month lengths and leap days", function()
+    for _, dates in ipairs({ { "20270101", "20261203", "20261202" },
+        { "20260301", "20260131", "20260130" },
+        { "20240301", "20240201", "20240131" },
+        { "20260501", "20260402", "20260401" } }) do
+        local today, first, expired = table.unpack(dates)
+        wall = os.time({ year = tonumber(today:sub(1, 4)), month = tonumber(today:sub(5, 6)),
+            day = tonumber(today:sub(7, 8)), hour = 0, min = 5 })
+        local env = environment()
+        seed(env, today, { 20, 10, 20, 20000, 90, 1000 })
+        seed(env, first, { 60, 20, 60, 30000, 140, 2000 })
+        seed(env, expired, { 999, 999, 999, 1000, 350, 99999999 })
+        expect_stats(env, "近30天", 80, 30, 96, 140, "00:00:03")
+        equal(stores.lince_stats.rows[env.prefix .. expired], nil)
+        wall = wall + 86400
+        input(env, "ni", "phrase"); clock = clock + 1000; commit(env, "你")
+        expect_stats(env, "近30天", 21, 11, 60, 90, "00:00:02")
+        equal(stores.lince_stats.rows[env.prefix .. first], nil)
+        finish(env)
+    end
+end)
+
+test("cleanup failures leave expired records available for retry", function()
+    local env = environment()
+    seed(env, "20261117", { 999, 999, 0, 0, 0 })
+    fail_query = true
+    equal(panel(env), "统计存储不可用")
+    equal(stores.lince_stats.erases, 0)
+    fail_query, fail_erase = false, true
+    equal(panel(env), "统计存储不可用")
+    equal(stores.lince_stats.rows[env.prefix .. "20261117"], "999\t999\t0\t0\t0")
+    fail_erase = false
+    expect_stats(env, "近30天", 0, 0)
+    equal(stores.lince_stats.rows[env.prefix .. "20261117"], nil)
+    finish(env)
+end)
+
 test("calendar subtraction over daylight saving changes", function()
     local env = environment()
-    for _, dates in ipairs({ { "20260309", "20260308", "20260307" },
-        { "20261102", "20261101", "20261031" } }) do
+    for _, dates in ipairs({ { "20260309", "20260308", "20260307", "20260208", "20260207" },
+        { "20261102", "20261101", "20261031", "20261004", "20261003" } }) do
         local today = dates[1]
         wall = os.time({ year = tonumber(today:sub(1, 4)), month = tonumber(today:sub(5, 6)),
             day = tonumber(today:sub(7, 8)), hour = 0, min = 5 })
         for i, day in ipairs(dates) do seed(env, day, { i, 1, 0, 0, 0 }) end
         expect_stats(env, "近三天", 6, 3)
+        expect_stats(env, "近30天", 10, 4)
+        equal(stores.lince_stats.rows[env.prefix .. dates[5]], nil)
     end
     finish(env)
 end)

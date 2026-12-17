@@ -1,4 +1,4 @@
--- uvv：今日、近三天及历史累计输入统计，仅持久化汇总数值。
+-- uvv：今日、近三天及近30天输入统计，仅保留最近30个自然日的汇总数值。
 -- 统计口径参考 amzxyz/rime-wanxiang 的 input_statistics.lua（CC BY 4.0）：
 -- https://github.com/amzxyz/rime-wanxiang/blob/fd18632ccd29d2356731aa7070169f08666f1c20/lua/wanxiang/input_statistics.lua
 -- 2026-12-17 LIPiston 为猞猁拼音独立实现，采用按方案分日存储和短行树状输出。
@@ -15,6 +15,7 @@ local PEAK_GAP = 3000
 local PEAK_WINDOW = 10000
 local MINIMUM_AVERAGE = 15000
 local COUNT_UNITS = { "", "k", "m", "b", "t" }
+local RETENTION_DAYS = 30
 
 local function now_ms()
     return rime_api.get_time_ms and rime_api.get_time_ms() or os.time() * 1000
@@ -22,6 +23,32 @@ end
 
 local function day_id()
     return os.date("%Y%m%d")
+end
+
+local function calendar_day(date, offset)
+    -- 用本地正午和日历减日取日期，避免夏令时的 23/25 小时日影响范围。
+    return os.date("%Y%m%d", os.time({ year = date.year, month = date.month,
+        day = date.day - offset, hour = 12 }))
+end
+
+local function prune_records(store)
+    local today = day_id()
+    if store.retained_day == today then return true end
+    local cutoff = calendar_day(os.date("*t"), RETENTION_DAYS - 1)
+    local records = store.db:query("v1/")
+    if not records then return false end
+    local expired = {}
+    for key in records:iter() do
+        if key:sub(1, 3) ~= "v1/" then break end
+        local day = key:match("^v1/[^/]+/(%d%d%d%d%d%d%d%d)$")
+        if day and day < cutoff then expired[#expired + 1] = key end
+    end
+    -- 遍历完再删除，清理所有方案的旧记录；每个数据库每天只清理一次。
+    for _, key in ipairs(expired) do
+        if not store.db:erase(key) then return false end
+    end
+    store.retained_day = today
+    return true
 end
 
 local function empty_stats()
@@ -52,6 +79,7 @@ local function read_stats(env, day)
     local db = env.store.db
     if not db then return nil end
     if not db:loaded() and not db:open() then return nil end
+    if not prune_records(env.store) then return nil end
     return parse_stats(db:fetch(env.prefix .. day))
 end
 
@@ -231,31 +259,18 @@ local function row(label, data)
 end
 
 local function report(env)
-    local today = read_stats(env, day_id())
-    if not today then return nil end
-    local recent, total = empty_stats(), empty_stats()
-    -- 用本地正午和日历减日取日期，避免夏令时的 23/25 小时日影响范围。
     local date = os.date("*t")
-    for offset = 0, 2 do
-        local timestamp = os.time({ year = date.year, month = date.month,
-            day = date.day - offset, hour = 12 })
-        local data = offset == 0 and today or read_stats(env, os.date("%Y%m%d", timestamp))
+    local today = read_stats(env, calendar_day(date, 0))
+    if not today then return nil end
+    local recent, month = empty_stats(), empty_stats()
+    for offset = 0, RETENTION_DAYS - 1 do
+        local data = offset == 0 and today or read_stats(env, calendar_day(date, offset))
         if not data then return nil end
-        merge_stats(recent, data)
-    end
-    local records = env.store.db:query(env.prefix)
-    if not records then return nil end
-    for key, value in records:iter() do
-        -- query 定位到起始键；显式检查前缀，避免累计其他方案的数据。
-        if key:sub(1, #env.prefix) ~= env.prefix then break end
-        if key:sub(#env.prefix + 1):match("^%d%d%d%d%d%d%d%d$") then
-            local data = parse_stats(value)
-            if not data then return nil end
-            merge_stats(total, data)
-        end
+        if offset < 3 then merge_stats(recent, data) end
+        merge_stats(month, data)
     end
     return "🐾 lince › stats\n" .. row("今日", today) .. "\n\n"
-        .. row("近三天", recent) .. "\n\n" .. row("累计", total)
+        .. row("近三天", recent) .. "\n\n" .. row("近30天", month)
 end
 
 function M.init(env)
