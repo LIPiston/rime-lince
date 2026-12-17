@@ -30,13 +30,26 @@
 | `41448` | 大字表，主要收录生僻字；是否启用以主词典引用清单为准。 |
 | `base` | 核心词库，收录两字词和常用词。 |
 | `ext` | 扩展词库，包含需要注音的扩展词条。 |
-| `cpd` | 来自 CustomPinyinDictionary 的大词库。 |
+| `cpd` | 来自 CustomPinyinDictionary 的大词库；更新时移除被 `base/ext` 覆盖的同词同音记录。 |
 | `others` | 容错词、叠字等杂项。 |
 | `hotwords` | 从搜狗「网络流行新词」转换的热词库。 |
 | `moegirl` | mw2fcitx 发布的萌娘百科词库。 |
 | `minecraft-cn` | 从中文 Minecraft Wiki 页面标题生成的词库。 |
 
 `lince.dict.yaml` 是主词典引用清单，列出 Rime 加载的 `cn_dicts/` 词库，并包含少量字母、数字等条目。各词库的来源链接见[致谢与许可](Credits.md)，自动更新方式见 [Update-dicts 工作流](../../.github/workflows/Update-dicts.yml)；猞猁拼音的本地功能改动不应顺带改写这些数据。
+
+### 词库自动更新
+
+[Update-dicts](../../.github/workflows/Update-dicts.yml) 每周日运行，也可手动触发。工作流在一个任务中分别下载、转换萌娘百科、搜狗网络热词、Minecraft 中文 Wiki 和 CPD 四份词库；各来源全部准备成功后才替换仓库文件，并为有变化的词库各生成一个提交，最后统一推送。没有词条、拼音、词频或顺序变化时，不因日期变化产生提交。
+
+CPD 每次下载完整的 Fcitx 上游词库，使用 `libime_pinyindict` 解码、深蓝词库转换生成 Rime 词条，继续使用词频 `1`，保留其低频补充词库的定位。随后仅移除符合以下全部条件的记录：
+
+- 是多音节词，且在 `base` 或 `ext` 中存在文字和完整拼音均相同的词条。
+- 核心词库中该词条的有效词频不低于 CPD 的词频。
+
+保留不同读音、独有词和词频更高的 CPD 记录。同权重词条的原有顺序保留。去重仅作用于下载的 CPD 数据；`base/ext` 仅供只读比对，`8105/41448/base/ext/others`、英文词库、中英混输和 OpenCC 映射等本仓库保留的 rime-ice 原有数据均不清理、不改写。每次从完整来源重建，可补回核心词库后来删除的词条。处理代码为 [update_dicts.py](../scripts/update_dicts.py)，提交正文记录来源、保留条数和 CPD 去重条数。
+
+提交标题分别为 `chore(dict(cn)): 更新萌娘百科词库`、`chore(dict(cn)): 更新搜狗网络热词词库`、`chore(dict(cn)): 更新 Minecraft 中文 Wiki 词库` 和 `chore(dict(cn)): 更新 CPD 词库并去重`；CPD 未移除记录时省略“并去重”。字表、`base/ext/others` 等雾凇数据仍按[上游适配流程](Upstream-Integration.md)审查，不通过此工作流自动同步。
 
 ### 英文及中英混合词库
 
@@ -75,6 +88,8 @@
 修改配置、词库、映射或 Lua 功能后，在本地 Rime 客户端重新部署并验证相关输入行为，再提交变更。更多验证要求见[仓库协作指南](../../AGENTS.md#本地验证)。
 
 输入统计的数值、时间窗口和持久化回归测试可在仓库根目录运行 `TZ=America/New_York lua others/scripts/test_input_statistics.lua`。测试使用模拟时钟和内存存储，夏令时用例按纽约时区验证；客户端部署和候选行为仍需在 Rime 中验证。
+
+词库更新脚本的去重、无变化跳过和分项提交验证可运行 `python3 -B others/scripts/test_update_dicts.py`。测试在临时目录生成小词库和 Git 仓库，不下载数据或修改当前词库。
 
 ## 相关主题
 

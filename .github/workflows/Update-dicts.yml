@@ -3,53 +3,90 @@ name: Update-dicts
 on:
   schedule:
     - cron: '0 0 * * 0'  # 每周日 00:00 UTC 执行
-  workflow_dispatch:      # 允许手动触发
+  workflow_dispatch:
+
+concurrency:
+  group: update-dicts-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   update-words:
     runs-on: ubuntu-latest
+    if: github.repository == 'LIPiston/rime-lince' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    defaults:
+      run:
+        shell: bash
+
     steps:
-    - name: Checkout code
-      uses: actions/checkout@v4 # 检出代码
+      - name: Checkout
+        uses: actions/checkout@v4
 
-    - name: get-dicts
-      run: |
-        rm -f cn_dicts/moegirl.dict.yaml
-        wget https://github.com/outloudvi/mw2fcitx/releases/latest/download/moegirl.dict.yaml -O cn_dicts/moegirl.dict.yaml
-        wget "https://pinyin.sogou.com/d/dict/download_cell.php?id=4&name=%E7%BD%91%E7%BB%9C%E6%B5%81%E8%A1%8C%E6%96%B0%E8%AF%8D" -O downloaded_hotwords.scel
-        wget https://github.com/LIPiston/fcitx5-pinyin-minecraft/releases/download/nightly/minecraft-cn.dict -O cn_dicts/minecraft-cn.dict
+      - name: Set up .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
 
-    - name: install-deps
-      run: |
-        # ubuntu-latest 已指向 26.04（resolute），其软件源不再提供 dotnet-sdk-8.0，
-        # 直接 apt 安装会报 “Unable to locate package”。运行器镜像预装了 .NET 8 SDK，
-        # 优先使用；若镜像变动导致缺失，则用官方脚本安装（--channel 8.0 可装到 8.0.x）。
-        sudo apt-get update
-        sudo apt-get install -y libime-bin
-        if ! dotnet --list-sdks | grep -q '^8\.'; then
-          curl -fsSL https://dot.net/v1/dotnet-install.sh -o /tmp/dotnet-install.sh
-          bash /tmp/dotnet-install.sh --channel 8.0
-          echo "$HOME/.dotnet" >> "$GITHUB_PATH"
-        fi
-        dotnet --list-sdks
+      - name: Prepare conversion tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libime-bin
+          dict_work_dir=$(mktemp -d "$RUNNER_TEMP/rime-dicts.XXXXXX")
+          echo "DICT_WORK_DIR=$dict_work_dir" >> "$GITHUB_ENV"
+          curl --fail --location --retry 3 \
+            https://github.com/studyzy/imewlconverter/releases/download/v3.2.0/imewlconverter_Linux.tar.gz \
+            --output "$dict_work_dir/converter.tar.gz"
+          tar -xzf "$dict_work_dir/converter.tar.gz" -C "$dict_work_dir"
 
-    - name: convert-dicts
-      run: |
-        wget https://github.com/studyzy/imewlconverter/releases/download/v3.2.0/imewlconverter_Linux.tar.gz
-        tar -zxvf imewlconverter_Linux.tar.gz 
-        dotnet publish/ImeWlConverterCmd.dll -i:scel downloaded_hotwords.scel -os:linux -r:100 -o:rime cn_dicts/temphotwords.dict.yaml
-        (echo -e "#======================================\n# 搜狗 网络流行新词\n# 自动构建于 ...\n# 由深蓝词库转换\n#======================================\n\n---\nname: hotwords\nversion: \"$(TZ=Asia/Shanghai date +"%Y-%m-%d")\"\nsort: by_weight\n...\n" ; cat cn_dicts/temphotwords.dict.yaml) > cn_dicts/hotwords.dict.yaml
-        libime_pinyindict -d cn_dicts/minecraft-cn.dict cn_dicts/minecraft-cn.txt
-        dotnet publish/ImeWlConverterCmd.dll -i:libpy cn_dicts/minecraft-cn.txt -os:linux -r:100 -o:rime cn_dicts/tempminecraft-cn.dict.yaml
-        (echo -e "#======================================\n# Minecraft 简体中文词典 ...\n# 自动构建于 ...\n# 由深蓝词库转换\n#======================================\n\n---\nname: minecraft-cn\nversion: \"$(TZ=Asia/Shanghai date +"%Y-%m-%d")\"\nsort: by_weight\n...\n" ; cat cn_dicts/tempminecraft-cn.dict.yaml) > cn_dicts/minecraft-cn.dict.yaml
+      - name: Prepare Moegirl dictionary
+        run: |
+          curl --fail --location --retry 3 \
+            https://github.com/outloudvi/mw2fcitx/releases/latest/download/moegirl.dict.yaml \
+            --output "$DICT_WORK_DIR/moegirl.source.yaml"
+          python3 others/scripts/update_dicts.py prepare moegirl \
+            --source "$DICT_WORK_DIR/moegirl.source.yaml" --staging "$DICT_WORK_DIR/staged"
 
+      - name: Prepare Sogou hotwords dictionary
+        run: |
+          curl --fail --location --retry 3 \
+            'https://pinyin.sogou.com/d/dict/download_cell.php?id=4&name=%E7%BD%91%E7%BB%9C%E6%96%B0%E8%AF%8D' \
+            --output "$DICT_WORK_DIR/hotwords.scel"
+          dotnet "$DICT_WORK_DIR/publish/ImeWlConverterCmd.dll" \
+            -i:scel "$DICT_WORK_DIR/hotwords.scel" -os:linux -r:100 -o:rime "$DICT_WORK_DIR/hotwords.source.txt"
+          python3 others/scripts/update_dicts.py prepare hotwords \
+            --source "$DICT_WORK_DIR/hotwords.source.txt" --staging "$DICT_WORK_DIR/staged"
 
-    - name: Commit changes
-      run: |
-        git config --global user.name "GitHub Actions"
-        git config --global user.email "actions@github.com"
-        git add cn_dicts/hotwords.dict.yaml
-        git add cn_dicts/moegirl.dict.yaml
-        git add cn_dicts/minecraft-cn.dict.yaml
-        git commit -m "Auto: Update dicts $(date +'%Y-%m-%d')" || echo "No changes to commit"
-        git push
+      - name: Prepare Minecraft dictionary
+        run: |
+          curl --fail --location --retry 3 \
+            https://github.com/LIPiston/fcitx5-pinyin-minecraft/releases/download/nightly/minecraft-cn.dict \
+            --output "$DICT_WORK_DIR/minecraft-cn.dict"
+          libime_pinyindict -d "$DICT_WORK_DIR/minecraft-cn.dict" "$DICT_WORK_DIR/minecraft-cn.txt"
+          dotnet "$DICT_WORK_DIR/publish/ImeWlConverterCmd.dll" \
+            -i:libpy "$DICT_WORK_DIR/minecraft-cn.txt" -os:linux -r:100 -o:rime "$DICT_WORK_DIR/minecraft-cn.source.txt"
+          python3 others/scripts/update_dicts.py prepare minecraft-cn \
+            --source "$DICT_WORK_DIR/minecraft-cn.source.txt" --staging "$DICT_WORK_DIR/staged"
+
+      - name: Prepare and deduplicate CPD dictionary
+        run: |
+          # 必须从完整上游重建；直接反复处理裁剪后的 cpd 无法补回核心词库后来删除的词。
+          curl --fail --location --retry 3 \
+            https://github.com/wuhgit/CustomPinyinDictionary/releases/latest/download/CustomPinyinDictionary_Fcitx.dict \
+            --output "$DICT_WORK_DIR/cpd.dict"
+          libime_pinyindict -d "$DICT_WORK_DIR/cpd.dict" "$DICT_WORK_DIR/cpd.txt"
+          dotnet "$DICT_WORK_DIR/publish/ImeWlConverterCmd.dll" \
+            -i:libpy "$DICT_WORK_DIR/cpd.txt" -os:linux -r:1 -o:rime "$DICT_WORK_DIR/cpd.source.txt"
+          python3 others/scripts/update_dicts.py prepare cpd \
+            --source "$DICT_WORK_DIR/cpd.source.txt" --staging "$DICT_WORK_DIR/staged"
+
+      - name: Commit each changed dictionary and push
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          previous_head=$(git rev-parse HEAD)
+          # 所有来源都成功后才替换仓库文件，各词库独立提交，最后统一推送。
+          python3 others/scripts/update_dicts.py publish --staging "$DICT_WORK_DIR/staged"
+          if [[ "$(git rev-parse HEAD)" != "$previous_head" ]]; then
+            git push origin HEAD:main
+          fi
