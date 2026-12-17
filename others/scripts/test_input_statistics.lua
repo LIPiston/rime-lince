@@ -108,7 +108,8 @@ local function panel(env)
     statistics.func(env.trigger, { start = 0, _end = #env.trigger }, env)
     context.input = saved
     assert(emitted, "missing report")
-    return candidates[1].text
+    -- 数值用例按可见文本核对；候选原文中的零宽保护在兼容性用例中单独检查。
+    return (candidates[1].text:gsub("\226\128\139", ""))
 end
 local function seed(env, day, values)
     stores.lince_stats.rows[env.prefix .. day] = table.concat(values, "\t")
@@ -149,16 +150,23 @@ test("multiline default and single-line alternative preserve the whole report", 
     seed(env, "20261214", { 30, 15, 30, 30000, 160 })
     local multiline = panel(env)
     equal(#candidates, 2)
+    local protected = candidates[1].text
+    local visible, guards = protected:gsub("\226\128\139\n", "\n")
+    equal(guards, 9)
+    equal(visible, multiline)
+    equal(protected:gsub("\226\128\139\n", ""):find("\n", 1, true), nil)
     local inline = candidates[2]
     equal(inline.type, "lince_stats")
     equal(inline.start, 0)
     equal(inline._end, #env.trigger)
     equal(inline.text:find("[\r\n]"), nil)
+    equal(inline.text:find("\226\128\139", 1, true), nil)
     equal(inline.text, "🐾 lince › stats | today · 字数 28 · 上屏 1 · 均速 -- · 峰速 --"
         .. " | 3days · 字数 88 · 上屏 21 · 均速 120 · 峰速 140"
         .. " | total · 字数 118 · 上屏 36 · 均速 90 · 峰速 160")
-    equal(candidates[1].text, multiline)
     assert(candidates[1].quality > inline.quality)
+    input(env, env.trigger, "lince_stats"); commit(env, protected)
+    equal(panel(env), multiline)
     input(env, env.trigger, "lince_stats"); commit(env, inline.text)
     equal(panel(env), multiline)
     seed(env, "20261217", { "corrupt" })

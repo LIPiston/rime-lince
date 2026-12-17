@@ -238,8 +238,11 @@ end
 function M.func(input, seg, env)
     if input ~= env.trigger or seg.start ~= 0 or env.engine.context.input ~= input then return end
     local text = report(env)
+    -- 参考万象：在换行前加 U+200B 零宽空格，缓解 Electron 将行尾字符移到末尾的问题。
+    -- 仅处理多行候选，单行候选继续使用不含零宽字符的原始报表。
+    local multiline = text and text:gsub("\n", "\226\128\139\n")
     local candidate = Candidate("lince_stats", seg.start, seg._end,
-        text or "统计存储不可用", text and "多行面板 · 字/分钟" or "输入统计")
+        multiline or "统计存储不可用", text and "多行面板 · 字/分钟" or "输入统计")
     candidate.quality = 100
     yield(candidate)
     if text then
