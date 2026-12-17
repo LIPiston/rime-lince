@@ -74,6 +74,8 @@
 
 修改配置、词库、映射或 Lua 功能后，在本地 Rime 客户端重新部署并验证相关输入行为，再提交变更。更多验证要求见[仓库协作指南](../../AGENTS.md#本地验证)。
 
+输入统计的数值、时间窗口和持久化回归测试可在仓库根目录运行 `TZ=America/New_York lua others/scripts/test_input_statistics.lua`。测试使用模拟时钟和内存存储，夏令时用例按纽约时区验证；客户端部署和候选行为仍需在 Rime 中验证。
+
 ## 相关主题
 
 - 初次安装或更新：参阅[安装指南](Installation.md)。

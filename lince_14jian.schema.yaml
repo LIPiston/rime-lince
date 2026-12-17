@@ -45,6 +45,7 @@ engine:
   translators:
     - punct_translator
     - script_translator
+    - lua_translator@*input_statistics   # uvv 今日和近三天统计
     - table_translator@custom_phrase
   filters:
     - simplifier@emoji

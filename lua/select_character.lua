@@ -52,6 +52,7 @@ function select.func(key, env)
         local part2 = commit_text:sub(end_pos + 1)
 
         engine:commit_text(part1)
+        context:set_property("lince_stats_commit", part1)
         context:clear()
         if caret_pos ~= #input then
             part2 = part2 .. input:sub(caret_pos + 1)

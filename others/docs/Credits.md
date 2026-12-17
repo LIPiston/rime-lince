@@ -72,6 +72,7 @@
 
 ## 方案和功能
 
+- `lua/input_statistics.lua` 的统计口径参考 [万象拼音的输入统计脚本](https://github.com/amzxyz/rime-wanxiang/blob/fd18632ccd29d2356731aa7070169f08666f1c20/lua/wanxiang/input_statistics.lua)（amzxyz，CC BY 4.0）。2026-12-17，LIPiston 为猞猁拼音独立实现按方案分日存储、今日及近三天汇总和 Shell 风格面板，代码采用本项目的 GPL 第 3 版。
 - 拼音加加双拼原方案署名 Owen，九键原方案署名包括 [morse.hsiao](https://github.com/imfuxiao)。
 - 14 键逐位派生规则和九键适配参考 Cyletix/CyIME 的 [pinyin_14jian](https://github.com/Cyletix/CyIME/blob/6ed9d3bda951e6226933b1d933a03bc106e5c6d3/app/src/main/assets/rime_chinese/pinyin_14jian.schema.yaml) 和 [t9_pinyin](https://github.com/Cyletix/CyIME/blob/6ed9d3bda951e6226933b1d933a03bc106e5c6d3/app/src/main/assets/rime_chinese/t9_pinyin.schema.yaml)（GPL 第 3 版）。九键使用 Xime 的 librime-t9 组件。
 - [双拼键位映射](https://github.com/rime/rime-double-pinyin)（[GPL 第 3 版](https://github.com/rime/rime-double-pinyin/blob/master/LICENSE)），由雾凇拼音整合到各双拼方案。

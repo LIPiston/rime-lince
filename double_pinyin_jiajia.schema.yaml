@@ -73,6 +73,7 @@ engine:
   translators:
     - punct_translator
     - script_translator
+    - lua_translator@*input_statistics   # uvv 今日和近三天统计
     - lua_translator@*usage_help         # uhelp 使用帮助
     - lua_translator@*date_translator    # 时间、日期、星期
     - lua_translator@*lunar              # 农历
