@@ -1,15 +1,15 @@
-#======================================
-# 搜狗 网络流行新词
-# 自动构建于 ...
-# 由深蓝词库转换
-#======================================
-
+# Rime dictionary
+# encoding: utf-8
+# 搜狗网络热词
+# 来源：https://pinyin.sogou.com/dict/detail/index/4
+# 许可：使用条件以搜狗来源网站声明为准。
+# 猞猁拼音：转换为 Rime 格式并整理文件头。
 ---
 name: hotwords
-version: "2026-12-13"
+version: "2026-12-17"
 sort: by_weight
 ...
-
+阿贝	a bei	100
 阿斌	a bin	100
 阿波罗	a bo luo	100
 阿达希尔	a da xi er	100
@@ -17,28 +17,27 @@ sort: by_weight
 阿德莱德	a de lai de	100
 阿迪达斯	a di da si	100
 阿尔法	a er fa	100
+阿凡达	a fan da	100
 阿飞	a fei	100
 阿甘左	a gan zuo	100
 阿戈尔	a ge er	100
 阿基维利	a ji wei li	100
-阿贾克斯	a jia ke si	100
 阿卡丽	a ka li	100
 阿克苏	a ke su	100
 阿拉维斯	a la wei si	100
 阿勒泰	a le tai	100
-阿勒泰野狼	a le tai ye lang	100
 阿里	a li	100
-阿里大健康	a li da jian kang	100
-阿里千问app	a li qian wen A P P	100
-阿利松	a li song	100
 阿里云	a li yun	100
-阿隆索	a long suo	100
+阿联酋	a lian qiu	100
+阿隆戈登	a long ge deng	100
 阿罗夏	a luo xia	100
 阿玛尼	a ma ni	100
 阿嬷	a mo	100
+阿莫斯	a mo si	100
 阿莫西林	a mo xi lin	100
 阿努比斯	a nu bi si	100
 阿森纳	a sen na	100
+阿斯加德	a si jia de	100
 阿斯莫代	a si mo dai	100
 阿司匹林	a si pi lin	100
 阿特拉斯	a te la si	100
@@ -47,13 +46,10 @@ sort: by_weight
 阿信	a xin	100
 阿星	a xing	100
 阿渔	a yu	100
-埃尔切	ai er qie	100
-埃弗顿	ai fu dun	100
 爱国	ai guo	100
 爱国者	ai guo zhe	100
-爱家	ai jia	100
+哀酱	ai jiang	100
 艾克	ai ke	100
-艾莉	ai li	100
 艾利欧	ai li ou	100
 艾莲	ai lian	100
 艾琳	ai lin	100
@@ -68,18 +64,20 @@ sort: by_weight
 埃森科特	ai sen ke te	100
 艾莎	ai sha	100
 爱沙尼亚	ai sha ni ya	100
-艾什	ai shen	100
 爱师	ai shi	100
 爱死机	ai si ji	100
 爱笑	ai xiao	100
+爱心卡	ai xin ka	100
 爱音	ai yin	100
 艾因	ai yin	100
 安倍	an bei	100
 暗沉	an chen	100
+安德森	an de sen	100
 安东	an dong	100
 安东内利	an dong nei li	100
 安东尼	an dong ni	100
 安华	an hua	100
+安徽	an hui	100
 安吉	an ji	100
 安记	an ji	100
 安姐	an jie	100
@@ -92,10 +90,7 @@ sort: by_weight
 安乾镐	an qian gao	100
 安庆	an qing	100
 暗区突围	an qu tu wei	100
-安全完赛	an quan wan sai	100
-安塞	an sai	100
 安踏	an ta	100
-安泰生物	an tai sheng wu	100
 安溪	an xi	100
 安洗莹	an xi ying	100
 暗星	an xing	100
@@ -104,7 +99,6 @@ sort: by_weight
 安岳	an yue	100
 奥巴马	ao ba ma	100
 鳌拜	ao bai	100
-凹槽	ao cao	100
 澳超	ao chao	100
 奥创	ao chuang	100
 奥黛塔	ao dai ta	100
@@ -112,62 +106,56 @@ sort: by_weight
 奥迪	ao di	100
 奥丁	ao ding	100
 奥恩	ao en	100
-奥克兰	ao ke lan	100
+澳弘	ao hong	100
 奥拉夫	ao la fu	100
 奥利	ao li	100
-奥链供应链公司	ao lian gong ying lian gong si	100
-奥林匹克	ao lin pi ke	100
+奥利维拉	ao li wei la	100
 澳门	ao men	100
 奥妮克希亚	ao ni ke xi ya	100
+奥奇传说	ao qi chuan shuo	100
 敖瑞鹏	ao rui peng	100
-奥萨苏纳	ao sa su na	100
 奥术	ao shu	100
 奥斯卡	ao si ka	100
+奥斯卡国际影片	ao si ka guo ji ying pian	100
 奥特曼	ao te man	100
 奥体	ao ti	100
 凹凸世界	ao tu shi jie	100
 奥托	ao tuo	100
 翱翔	ao xiang	100
-傲雪	ao xue	100
+熬夜写作者的辩白	ao ye xie zuo zhe de bian bai	100
 奥义	ao yi	100
 敖隐	ao yin	100
-奥运冠军邓亚萍	ao yun guan jun deng ya ping	100
-奥运争光计划纲要	ao yun zheng guang ji hua gang yao	100
 鏖战	ao zhan	100
 袄子	ao zi	100
-敖子逸	ao zi yi	100
 把把	ba ba	100
-拔刺	ba ci	100
+巴巴塔	ba ba ta	100
+八村	ba cun	100
 巴旦木	ba dan mu	100
 巴德	ba de	100
 巴蒂	ba di	100
 八段锦	ba duan jin	100
 巴恩	ba en	100
 巴恩斯	ba en si	100
-巴尔克拉	ba er ke la	100
-巴尔科拉	ba er ke la	100
 八方支援	ba fang zhi yuan	100
-巴菲	ba fei	100
 巴菲特	ba fei te	100
 巴哥	ba ge	100
+巴基斯坦	ba ji si tan	100
 巴克什	ba ke shen	100
 巴克十	ba ke shi	100
 巴勒斯坦	ba le si tan	100
 巴黎世家	ba li shi jia	100
 巴马	ba ma	100
-拔毛	ba mao	100
 巴拿马	ba na ma	100
-巴拿拿	ba na na	100
 八强	ba qiang	100
 巴萨	ba sa	100
-巴塞尔iii规则	ba sai er I I I gui ze	100
 巴蜀	ba shu	100
-巴特尔	ba te er	100
+霸体位	ba ti wei	100
 芭提雅	ba ti ya	100
 霸王	ba wang	100
 霸王别姬	ba wang bie ji	100
 霸王茶姬	ba wang cha ji	100
-巴西cemig	ba xi C E M I G	100
+八喜	ba xi	100
+巴西龟	ba xi gui	100
 八仙	ba xian	100
 霸业	ba ye	100
 八音	ba yin	100
@@ -183,24 +171,20 @@ sort: by_weight
 白宫	bai gong	100
 白花	bai hua	100
 百花	bai hua	100
-百花杀	bai hua sha	100
 白敬亭	bai jing ting	100
-白酒旅游板块	bai jiu lv you ban kuai	100
 白兰	bai lan	100
 白磊	bai lei	100
 百里守约	bai li shou yue	100
 白脸	bai lian	100
 白鹿	bai lu	100
 白茫茫	bai mang mang	100
-白梦妍	bai meng yan	100
 白面具	bai mian ju	100
 白拿	bai na	100
-白南	bai nan	100
 拜仁	bai ren	100
 百日谎言	bai ri huang yan	100
 白鲨	bai sha	100
 白山	bai shan	100
-百盛	bai sheng	100
+白蛇	bai she	100
 百胜	bai sheng	100
 百事	bai shi	100
 百事可乐	bai shi ke le	100
@@ -208,39 +192,35 @@ sort: by_weight
 百万撤离	bai wan che li	100
 白小白	bai xiao bai	100
 白小纯	bai xiao chun	100
+白雪皑皑	bai xue ai ai	100
 白雪公主	bai xue gong zhu	100
-百曜科技	bai yao ke ji	100
-百妖谱	bai yao pu	100
-百妖谱百杰夜宴	bai yao pu bai jie ye yan	100
 百业战	bai ye zhan	100
 白银	bai yin	100
+白银城	bai yin cheng	100
+白银市	bai yin shi	100
 白银之城	bai yin zhi cheng	100
 白玉兰	bai yu lan	100
 柏源	bai yuan	100
+白月魁	bai yue kui	100
 白云区	bai yun qu	100
 白泽	bai ze	100
 百战	bai zhan	100
 白昼	bai zhou	100
 白字	bai zi	100
 办案	ban an	100
-版本前瞻	ban ben qian zhan	100
 半场	ban chang	100
 半导体	ban dao ti	100
-半导体及光子产业	ban dao ti ji guang zi chan ye	100
 半导体设备	ban dao ti she bei	100
 颁奖	ban jiang	100
 板蓝根	ban lan gen	100
 半马	ban ma	100
 半亩花田	ban mu hua tian	100
-半期	ban qi	100
-半区	ban qu	100
 版权	ban quan	100
 半设	ban she	100
 半生	ban sheng	100
 版图	ban tu	100
 伴舞	ban wu	100
 半血	ban xue	100
-板牙	ban ya	100
 板鸭	ban ya	100
 扮演者	ban yan zhe	100
 邦布	bang bu	100
@@ -248,32 +228,30 @@ sort: by_weight
 帮开	bang kai	100
 榜一百	bang yi bai	100
 报案	bao an	100
-宝安区	bao an qu	100
 爆爆爆	bao bao bao	100
 宝贝们	bao bei men	100
+鲍勃	bao bo	100
+爆冲	bao chong	100
 宝船	bao chuan	100
 保单	bao dan	100
 爆蛋	bao dan	100
 包的包的	bao de bao de	100
-包地	bao di	100
 宝儿姐	bao er jie	100
 爆发夜	bao fa ye	100
 爆缸	bao gang	100
 宝格丽	bao ge li	100
 宝鸡	bao ji	100
 爆金币	bao jin bi	100
+报警	bao jing	100
 爆剧	bao ju	100
 宝可梦	bao ke meng	100
 宝来	bao lai	100
 宝蓝	bao lan	100
 堡垒之夜	bao lei zhi ye	100
-暴力犯罪	bao li fan zui	100
 宝莲灯	bao lian deng	100
 爆料	bao liao	100
 保罗乔治	bao luo qiao zhi	100
 宝马	bao ma	100
-包面	bao mian	100
-保姆鹅	bao mu e	100
 宝能	bao neng	100
 保暖	bao nuan	100
 保暖裤	bao nuan ku	100
@@ -283,46 +261,42 @@ sort: by_weight
 保人	bao ren	100
 鲍师傅	bao shi fu	100
 保时捷	bao shi jie	100
-抱死	bao si	100
 包头	bao tou	100
-保卫图	bao wei tu	100
 保卫战	bao wei zhan	100
 宝匣	bao xia	100
 保险公司	bao xian gong si	100
 保险箱	bao xian xiang	100
+暴雪	bao xue	100
+暴雪了	bao xue le	100
+暴雪预警	bao xue yu jing	100
 暴雨	bao yu	100
-包圆	bao yuan	100
 宝珠	bao zhu	100
 宝子们	bao zi men	100
 卑鄙	bei bi	100
-北部调峰热源项目	bei bu tiao feng re yuan xiang mu	100
 北部湾	bei bu wan	100
 悲惨世界	bei can shi jie	100
 北川	bei chuan	100
 北大	bei da	100
-北戴河	bei dai he	100
 被盗	bei dao	100
 贝蒂斯	bei di si	100
-北定中原	bei ding zhong yuan	100
 北斗	bei dou	100
 倍儿	bei er	100
 贝儿	bei er	100
+贝尔	bei er	100
 北伐	bei fa	100
 北风	bei feng	100
 北海	bei hai	100
 北海道	bei hai dao	100
 北航	bei hang	100
-北化	bei hua	100
 北京	bei jing	100
-北京安泰生物	bei jing an tai sheng wu	100
-北京佰仁医疗	bei jing bai ren yi liao	100
-北京康安利丰集团	bei jing kang an li feng ji tuan	100
+北京警方	bei jing jing fang	100
 北京人	bei jing ren	100
 北京市	bei jing shi	100
 北京时间	bei jing shi jian	100
-北京首钢队	bei jing shou gang dui	100
+北京卫视	bei jing wei shi	100
 贝利	bei li	100
 贝林	bei lin	100
+贝岭	bei ling	100
 北面	bei mian	100
 背屏	bei ping	100
 北汽	bei qi	100
@@ -333,20 +307,18 @@ sort: by_weight
 北师大	bei shi da	100
 倍思	bei si	100
 北宋	bei song	100
-北特科技股份	bei te ke ji gu fen	100
+杯套	bei tao	100
+北特	bei te	100
 杯贴	bei tie	100
 背头	bei tou	100
 北纬	bei wei	100
+北斋	bei zhai	100
 奔驰	ben chi	100
-奔驰纯电e级	ben chi chun dian E ji	100
-奔驰汽车集团	ben chi qi che ji tuan	100
-本初	ben chu	100
 本菲卡	ben fei ka	100
 本科线	ben ke xian	100
 奔跑吧	ben pao ba	100
 奔腾	ben teng	100
-本土核心徐杰	ben tu he xin xu jie	100
-本土后卫徐杰	ben tu hou wei xu jie	100
+本田	ben tian	100
 本溪	ben xi	100
 本源	ben yuan	100
 本质	ben zhi	100
@@ -357,41 +329,39 @@ sort: by_weight
 崩了	beng le	100
 崩铁	beng tie	100
 泵铁	beng tie	100
-币安	bi an	100
 比比拉布	bi bi la bu	100
 庇护所	bi hu suo	100
 壁画	bi hua	100
 毕节	bi jie	100
 哔哩哔哩	bi li bi li	100
-碧莲	bi lian	100
 避难所	bi nan suo	100
-币圈	bi quan	100
 比萨	bi sa	100
 必胜	bi sheng	100
 碧水	bi shui	100
-比斯利	bi si li	100
 比特币	bi te bi	100
 避险	bi xian	100
-必选	bi xuan	100
 比亚迪	bi ya di	100
-碧游村	bi you cun	100
 边伯贤	bian bo xian	100
 蝙蝠	bian fu	100
 蝙蝠侠	bian fu xia	100
-变流量机油泵	bian liu liang ji you beng	100
+编个丈夫	bian ge zhang fu	100
+变盘	bian pan	100
 扁鹊	bian que	100
+变体	bian ti	100
 变天	bian tian	100
 变形计	bian xing ji	100
 编译	bian yi	100
+编译着色器	bian yi zhuo se qi	100
 边狱巴士	bian yu ba shi	100
 边缘行者	bian yuan xing zhe	100
 变种	bian zhong	100
+变种人	bian zhong ren	100
 标杆	biao gan	100
 彪哥	biao ge	100
 彪马	biao ma	100
-标普	biao pu	100
 表态	biao tai	100
 表演赛	biao yan sai	100
+标语	biao yu	100
 标准版	biao zhun ban	100
 别急	bie ji	100
 别克	bie ke	100
@@ -399,29 +369,35 @@ sort: by_weight
 彬哥	bin ge	100
 斌哥	bin ge	100
 宾利	bin li	100
-濒危球蟒	bin wei qiu mang	100
 滨州	bin zhou	100
+冰雹	bing bao	100
+冰碴子	bing cha zi	100
 冰岛	bing dao	100
 冰点	bing dian	100
 冰雕	bing diao	100
 冰墩墩	bing dun dun	100
 冰粉	bing fen	100
 冰柜	bing gui	100
+冰蝴蝶奇观	bing hu die qi guan	100
 病患	bing huan	100
 冰甲	bing jia	100
 病假	bing jia	100
 槟榔	bing lang	100
+冰粒	bing li	100
 病理	bing li	100
+冰粒子	bing li zi	100
 冰凌花	bing ling hua	100
 兵马俑	bing ma yong	100
 冰女	bing nv	100
-病区	bing qu	100
 冰神	bing shen	100
+兵书	bing shu	100
 冰霜	bing shuang	100
 冰糖葫芦	bing tang hu lu	100
 冰箱贴	bing xiang tie	100
 冰雪大世界	bing xue da shi jie	100
 冰雪奇缘	bing xue qi yuan	100
+冰渣	bing zha	100
+冰渣子	bing zha zi	100
 冰之女皇	bing zhi nv huang	100
 冰主	bing zhu	100
 病猪	bing zhu	100
@@ -430,53 +406,44 @@ sort: by_weight
 博德	bo de	100
 剥夺	bo duo	100
 伯恩	bo en	100
-伯恩利	bo en li	100
 伯恩茅斯	bo en mao si	100
 博尔特	bo er te	100
 波尔图	bo er tu	100
 播放	bo fang	100
 伯哥	bo ge	100
+波哈	bo ha	100
 渤海	bo hai	100
-渤海海峡东部水域	bo hai hai xia dong bu shui yu	100
+波及	bo ji	100
 薄肌	bo ji	100
 铂金	bo jin	100
 伯爵	bo jue	100
 博君一肖	bo jun yi xiao	100
 波兰	bo lan	100
-博洛尼亚	bo luo ni ya	100
+玻利瓦尔	bo li wa er	100
 播片	bo pian	100
 波奇	bo qi	100
-波切蒂诺	bo qie di nuo	100
 般若	bo re	100
 博人	bo ren	100
 波司登	bo si deng	100
 波特	bo te	100
-博特巴库	bo te ba ku	100
 博通	bo tong	100
-博通半导体	bo tong ban dao ti	100
-伯贤	bo xian	100
+博文路	bo wen lu	100
 伯牙	bo ya	100
 伯牙绝弦	bo ya jue xian	100
 波音	bo yin	100
 博越	bo yue	100
-伯仲之间	bo zhong zhi jian	100
 亳州	bo zhou	100
-博主托马斯	bo zhu tuo ma si	100
 步步为营	bu bu wei ying	100
 补测	bu ce	100
 布袋	bu dai	100
 补刀	bu dao	100
 不凡	bu fan	100
 捕获	bu huo	100
-不及预期	bu ji yu qi	100
+捕获明光	bu huo ming guang	100
 部件	bu jian	100
-不见英雄花不开	bu jian ying xiong hua bu kai	100
-布拉迪斯拉发队	bu la di si la fa dui	100
-布兰丁波杰姆斯基	bu lan ding bo jie mu si ji	100
 布朗	bu lang	100
 布朗尼	bu lang ni	100
-布蕾脆脆	bu lei cui cui	100
-布蕾脆脆奶芙	bu lei cui cui nai fu	100
+布劳恩	bu lao en	100
 布灵	bu ling	100
 布隆	bu long	100
 部落	bu luo	100
@@ -487,17 +454,20 @@ sort: by_weight
 步枪手	bu qiang shou	100
 不求闻达于诸侯	bu qiu wen da yu zhu hou	100
 不屈	bu qu	100
-不屈法国	bu qu fa guo	100
 不烧心	bu shao xin	100
 补水	bu shui	100
 不搜点	bu sou dian	100
+不素之霸	bu su zhi ba	100
+不停课	bu ting ke	100
 不同步	bu tong bu	100
 不为人知的故事	bu wei ren zhi de gu shi	100
 不限量	bu xian liang	100
 不想上学	bu xiang shang xue	100
 步行	bu xing	100
 不朽	bu xiu	100
+不雅视频	bu ya shi pin	100
 布艺	bu yi	100
+布衣	bu yi	100
 不义联盟	bu yi lian meng	100
 补邮	bu you	100
 补作业	bu zuo ye	100
@@ -506,9 +476,9 @@ sort: by_weight
 彩蛋	cai dan	100
 菜刀	cai dao	100
 彩灯	cai deng	100
+蔡甸	cai dian	100
 采访	cai fang	100
 财富自由	cai fu zi you	100
-蔡哥	cai ge	100
 财哥	cai ge	100
 彩虹	cai hong	100
 彩胶	cai jiao	100
@@ -516,20 +486,19 @@ sort: by_weight
 裁判	cai pan	100
 彩色的明天	cai se de ming tian	100
 财神	cai shen	100
-财神庙	cai shen miao	100
 财神爷	cai shen ye	100
 蔡司	cai si	100
 踩踏	cai ta	100
-蔡天凤	cai tian feng	100
 彩田路	cai tian lu	100
 踩头	cai tou	100
 蔡文姬	cai wen ji	100
-财务副总裁刘珺	cai wu fu zong cai liu jun	100
 蔡徐坤	cai xu kun	100
+踩雪	cai xue	100
 蔡依林	cai yi lin	100
 彩玉	cai yu	100
 财源滚滚	cai yuan gun gun	100
 彩云	cai yun	100
+财政部	cai zheng bu	100
 参保	can bao	100
 残虹	can hong	100
 参会	can hui	100
@@ -537,17 +506,15 @@ sort: by_weight
 蚕蛹	can yong	100
 沧海琴声	cang hai qin sheng	100
 沧澜	cang lan	100
-苍龙	cang long	100
 苍穹	cang qiong	100
 苍翼	cang yi	100
 沧元图	cang yuan tu	100
 曹操	cao cao	100
+草垫	cao dian	100
 草稿箱	cao gao xiang	100
 草根	cao gen	100
 曹磊	cao lei	100
-草莓奶冻	cao mei nai dong	100
-草莓桶	cao mei tong	100
-操盘	cao pan	100
+草蜢	cao meng	100
 草坪	cao ping	100
 曹仁	cao ren	100
 草神	cao shen	100
@@ -562,16 +529,18 @@ sort: by_weight
 茶馆	cha guan	100
 茶姬	cha ji	100
 差距	cha ju	100
-刹那	cha na	100
 茶瀑布	cha pu bu	100
 查无此人	cha wu ci ren	100
 茶颜悦色	cha yan yue se	100
+茶艺	cha yi	100
 茶园	cha yuan	100
 柴油	chai you	100
-柴油机节流阀控制	chai you ji jie liu fa kong zhi	100
-铲冰	chan bing	100
-常冰玉	chang bing yu	100
+铲完雪	chan wan xue	100
+铲雪	chan xue	100
+铲雪车	chan xue che	100
+铲雪了	chan xue le	100
 长城	chang cheng	100
+长城汽车	chang cheng qi che	100
 常德	chang de	100
 嫦娥	chang e	100
 长虹	chang hong	100
@@ -579,61 +548,55 @@ sort: by_weight
 昌吉	chang ji	100
 昌江	chang jiang	100
 长江	chang jiang	100
-长江大桥	chang jiang da qiao	100
-长江水域	chang jiang shui yu	100
 肠镜	chang jing	100
-长剧	chang ju	100
-长剧朝玉阶	chang ju chao yu jie	100
-长郡	chang jun	100
-长肯试验设备公司	chang ken shi yan she bei gong si	100
+昌乐	chang le	100
 长乐	chang le	100
-昌黎	chang li	100
-长鸣玉	chang ming yu	100
 昌平	chang ping	100
-长清	chang qing	100
-长沙南站	chang sha nan zhan	100
+长沙	chang sha	100
 长沙市	chang sha shi	100
 常山	chang shan	100
 长生	chang sheng	100
 常识	chang shi	100
 唱跳	chang tiao	100
-长汀	chang ting	100
 畅通	chang tong	100
 常相见	chang xiang jian	100
 长相思	chang xiang si	100
 嫦小娥	chang xiao e	100
 长兴	chang xing	100
 长征	chang zheng	100
-长征四号乙火箭	chang zheng si hao yi huo jian	100
 长治	chang zhi	100
-超大直径盾构机	chao da zhi jing dun gou ji	100
+常州	chang zhou	100
 超导	chao dao	100
+超点	chao dian	100
+超抖	chao dou	100
 潮光	chao guang	100
 超级兵	chao ji bing	100
+超级英雄	chao ji ying xiong	100
+超节点	chao jie dian	100
+超节点产品	chao jie dian chan pin	100
 超模	chao mo	100
 潮牌	chao pai	100
-超人强	chao ren qiang	100
 潮汕	chao shan	100
+超声电子	chao sheng dian zi	100
 超威	chao wei	100
 潮汐	chao xi	100
 朝鲜	chao xian	100
 潮阳	chao yang	100
+超英	chao ying	100
 朝玉阶	chao yu jie	100
 潮州	chao zhou	100
-撤单	che dan	100
 车队	che dui	100
 车轱辘	che gu lu	100
-车辆出厂合格证	che liang chu chang he ge zheng	100
-车评人托马斯	che ping ren tuo ma si	100
 车企	che qi	100
 车手	che shou	100
 车展	che zhan	100
 尘白	chen bai	100
-陈柏阳	chen bai yang	100
+尘白禁区	chen bai jin qu	100
 臣本布衣	chen ben bu yi	100
 陈伯	chen bo	100
 陈波	chen bo	100
 晨晨	chen chen	100
+陈诚	chen cheng	100
 陈楚生	chen chu sheng	100
 陈都灵	chen du ling	100
 陈冠希	chen guan xi	100
@@ -642,6 +605,7 @@ sort: by_weight
 陈坤	chen kun	100
 陈粒	chen li	100
 陈立农	chen li nong	100
+陈梦	chen meng	100
 陈绮贞	chen qi zhen	100
 陈情令	chen qing ling	100
 陈睿	chen rui	100
@@ -649,12 +613,8 @@ sort: by_weight
 陈伟霆	chen wei ting	100
 陈晓	chen xiao	100
 陈小春	chen xiao chun	100
-陈潇俊	chen xiao jun	100
-陈信宏	chen xin hong	100
 陈幸同	chen xing tong	100
-陈妍希	chen yan xi	100
 陈瑶	chen yao	100
-陈耀	chen yao	100
 陈熠	chen yi	100
 陈奕恒	chen yi heng	100
 陈奕迅	chen yi xun	100
@@ -662,20 +622,21 @@ sort: by_weight
 陈雨菲	chen yu fei	100
 陈泽	chen ze	100
 陈哲远	chen zhe yuan	100
-陈志	chen zhi	100
 陈子奚	chen zi xi	100
 乘车	cheng che	100
 丞丞	cheng cheng	100
+诚诚	cheng cheng	100
 承德	cheng de	100
 成都	cheng du	100
-成都混团世界杯	cheng du hun tuan shi jie bei	100
 成都市	cheng du shi	100
+成都石室联合中学	cheng du shi shi lian he zhong xue	100
+成都石室中学	cheng du shi shi zhong xue	100
+成飞	cheng fei	100
 乘风	cheng feng	100
 乘风破浪	cheng feng po lang	100
 呈贡	cheng gong	100
 城轨	cheng gui	100
 成何体统	cheng he ti tong	100
-澄江	cheng jiang	100
 惩戒	cheng jie	100
 丞磊	cheng lei	100
 成龙	cheng long	100
@@ -696,87 +657,68 @@ sort: by_weight
 赤芒	chi mang	100
 炽天使	chi tian shi	100
 赤兔	chi tu	100
-池尾	chi wei	100
-叱咤	chi zha	100
 池州	chi zhou	100
 尺子	chi zi	100
 冲出来	chong chu lai	100
+充电宝新规	chong dian bao xin gui	100
 重返未来	chong fan wei lai	100
 冲高回落	chong gao hui luo	100
 冲击波	chong ji bo	100
-崇明	chong ming	100
+重庆	chong qing	100
 重庆市	chong qing shi	100
 重燃	chong ran	100
 重生	chong sheng	100
 重塑	chong su	100
-崇太长江隧道	chong tai chang jiang sui dao	100
-重新排队	chong xin pai dui	100
-重映	chong ying	100
 重制	chong zhi	100
 重置卡	chong zhi ka	100
 重铸	chong zhu	100
 虫子	chong zi	100
 重组	chong zu	100
-丑狐	chou hu	100
 丑角	chou jue	100
-抽齐	chou qi	100
+抽卡记录	chou ka ji lu	100
 抽签	chou qian	100
 出版编辑	chu ban bian ji	100
-储备管理购债计划	chu bei guan li gou zhai ji hua	100
 除冰	chu bing	100
-楚慈	chu ci	100
-初代生化奇兵	chu dai sheng hua qi bing	100
 处分	chu fen	100
 储君	chu jun	100
-楚岚	chu lan	100
 出列	chu lie	100
 出溜	chu liu	100
 楚钦	chu qin	100
 楚然	chu ran	100
-初赛	chu sai	100
 初生	chu sheng	100
 出师表	chu shi biao	100
 除湿机	chu shi ji	100
 出题人	chu ti ren	100
-楚天龙	chu tian long	100
 除夕	chu xi	100
 初遇	chu yu	100
 出招	chu zhao	100
 川超	chuan chao	100
-川考	chuan kao	100
 川木	chuan mu	100
 川普	chuan pu	100
-传奇门神雨果洛里	chuan qi men shen yu guo luo li	100
-川润	chuan run	100
 穿山甲	chuan shan jia	100
 传世	chuan shi	100
 传说	chuan shuo	100
+传说精灵	chuan shuo jing ling	100
 传统美德	chuan tong mei de	100
 传统文化	chuan tong wen hua	100
-川渝两省	chuan yu liang sheng	100
 穿越者	chuan yue zhe	100
 船长	chuan zhang	100
-喘振阀控制系统	chuan zhen fa kong zhi xi tong	100
-创办人罗杜莉君	chuang ban ren luo du li jun	100
+窗花	chuang hua	100
 创业板	chuang ye ban	100
 创造	chuang zao	100
-闯中	chuang zhong	100
 吹风扇	chui feng shan	100
 锤石	chui shi	100
-纯电挂尊界	chun dian gua zun jie	100
-纯电挂尊界标车型	chun dian gua zun jie biao che xing	100
-纯电挂尊界标新车	chun dian gua zun jie biao xin che	100
-纯电e级车	chun dian E ji che	100
-纯电e级轿车	chun dian E ji jiao che	100
+锤头	chui tou	100
 春哥	chun ge	100
 春华	chun hua	100
-春假	chun jia	100
+春联	chun lian	100
 纯妹妹	chun mei mei	100
 纯蒙	chun meng	100
 春神	chun shen	100
 春晚	chun wan	100
 纯血	chun xue	100
 纯阳	chun yang	100
+纯爷	chun ye	100
 春野樱	chun ye ying	100
 纯稚	chun zhi	100
 纯种	chun zhong	100
@@ -789,10 +731,10 @@ sort: by_weight
 次卡	ci ka	100
 刺客	ci ke	100
 此刻的生活	ci ke de sheng huo	100
-茨木	ci mu	100
 此时	ci shi	100
 磁石	ci shi	100
 慈溪	ci xi	100
+辞章	ci zhang	100
 从头再来	cong tou zai lai	100
 凑单	cou dan	100
 崔崔	cui cui	100
@@ -806,13 +748,12 @@ sort: by_weight
 崔然竣	cui ran jun	100
 脆升升	cui sheng sheng	100
 崔秀彬	cui xiu bin	100
-崔宇	cui yu	100
 村霸	cun ba	100
-存储芯片	cun chu xin pian	100
 存心	cun xin	100
 大安	da an	100
 打暗区	da an qu	100
 大巴黎	da ba li	100
+大败而归	da bai er gui	100
 大白鲨	da bai sha	100
 大白兔	da bai tu	100
 大班	da ban	100
@@ -820,11 +761,10 @@ sort: by_weight
 大保底	da bao di	100
 大堡底	da bao di	100
 大报恩寺	da bao en si	100
+大暴雪	da bao xue	100
 大背头	da bei tou	100
 大奔	da ben	100
 大比分	da bi fen	100
-大表猪	da biao zhu	100
-大斌	da bin	100
 大冰	da bing	100
 大菠萝	da bo luo	100
 大布	da bu	100
@@ -836,19 +776,16 @@ sort: by_weight
 大川	da chuan	100
 大船	da chuan	100
 达达利亚	da da li ya	100
-大当家	da dang jia	100
 大迪	da di	100
+大地震	da di zhen	100
 搭电	da dian	100
 大跌	da die	100
 大都会	da du hui	100
-大耳朵图图	da er duo tu tu	100
 大耳狗	da er gou	100
 大发明	da fa ming	100
 大飞	da fei	100
 大肥鱼	da fei yu	100
 大更新	da geng xin	100
-大股东杨龚轶凡	da gu dong yang gong yi fan	100
-大观	da guan	100
 大鬼	da gui	100
 大国	da guo	100
 大汉	da han	100
@@ -866,29 +803,25 @@ sort: by_weight
 大加强	da jia qiang	100
 搭肩	da jian	100
 大疆	da jiang	100
-大疆农业	da jiang nong ye	100
+大交易	da jiao yi	100
 大结局	da jie ju	100
 大金镯子	da jin zhuo zi	100
 打卡点	da ka dian	100
 大开门	da kai men	100
 达科	da ke	100
-达拉斯	da la si	100
+大蜡	da la	100
 大乐透	da le tou	100
-达里奥阿莫代伊	da li ao a mo dai yi	100
 大丽花	da li hua	100
 大理寺	da li si	100
-大连百傲化学	da lian bai ao hua xue	100
-大莲花	da lian hua	100
 大联盟	da lian meng	100
-大量出没	da liang chu mo	100
 大龙	da long	100
 打龙	da long	100
 达洛特	da luo te	100
 大马丁	da ma ding	100
 大美	da mei	100
 大莫	da mo	100
+大魔术	da mo shu	100
 大模型	da mo xing	100
-大脑感知解码技术	da nao gan zhi jie ma ji shu	100
 达妮卡	da ni ka	100
 达妮娅	da ni ya	100
 大逆转	da ni zhuan	100
@@ -901,7 +834,6 @@ sort: by_weight
 大气	da qi	100
 大气层	da qi ceng	100
 打人	da ren	100
-大伞	da san	100
 大蛇丸	da she wan	100
 大胜	da sheng	100
 大师	da shi	100
@@ -913,32 +845,24 @@ sort: by_weight
 打太极	da tai ji	100
 大唐	da tang	100
 大套	da tao	100
-大藤沙月	da teng sha yue	100
 大田	da tian	100
-大跳水	da tiao shui	100
 大通	da tong	100
 大头儿子	da tou er zi	100
 大头贴	da tou tie	100
+大屠杀	da tu sha	100
 打团	da tuan	100
-大团长	da tuan zhang	100
 大腕	da wan	100
 大卫	da wei	100
 大小周	da xiao zhou	100
 大心脏	da xin zang	100
 大熊猫	da xiong mao	100
-大熊猫辉宝	da xiong mao hui bao	100
-大熊猫睿宝	da xiong mao rui bao	100
-大熊猫睿宝辉宝	da xiong mao rui bao hui bao	100
 大熊雨林	da xiong yu lin	100
+大雪	da xue	100
 大学城	da xue cheng	100
 大雪花	da xue hua	100
-大雪节气	da xue jie qi	100
-大学英语六级	da xue ying yu liu ji	100
-大学英语四六级	da xue ying yu si liu ji	100
+大雪了	da xue le	100
 大炎	da yan	100
-大雁塔	da yan ta	100
 大药房	da yao fang	100
-大邑	da yi	100
 大营	da ying	100
 大闸蟹	da zha xie	100
 大招	da zhao	100
@@ -946,7 +870,6 @@ sort: by_weight
 大侦探	da zhen tan	100
 大正	da zheng	100
 大众	da zhong	100
-大众汽车集团	da zhong qi che ji tuan	100
 大周	da zhou	100
 打洲	da zhou	100
 达州	da zhou	100
@@ -955,10 +878,8 @@ sort: by_weight
 大作文	da zuo wen	100
 代币	dai bi	100
 呆呆	dai dai	100
-代工厂	dai gong chang	100
 戴冠	dai guan	100
 代号鸢	dai hao yuan	100
-代慧忠	dai hui zhong	100
 代扣	dai kou	100
 呆毛	dai mao	100
 戴帽子的猫	dai mao zi de mao	100
@@ -967,26 +888,26 @@ sort: by_weight
 怠速	dai su	100
 带土	dai tu	100
 戴因	dai yin	100
-单臂战斧劈扣	dan bi zhan fu pi kou	100
+单杯	dan bei	100
 单打	dan da	100
 单带	dan dai	100
 蛋蛋黑	dan dan hei	100
 单刀	dan dao	100
 丹东	dan dong	100
-单方	dan fang	100
 单挂	dan gua	100
 丹恒	dan heng	100
-蛋烘糕	dan hong gao	100
+单件	dan jian	100
 单节	dan jie	100
 弹壳	dan ke	100
 弹幕	dan mu	100
 丹妮	dan ni	100
 丹尼	dan ni	100
 丹尼尔	dan ni er	100
+淡人	dan ren	100
 单三	dan san	100
 单杀	dan sha	100
+单商	dan shang	100
 弹头	dan tou	100
-丹阳子	dan yang zi	100
 单依纯	dan yi chun	100
 单元楼	dan yuan lou	100
 蛋仔派对	dan zai pai dui	100
@@ -996,7 +917,6 @@ sort: by_weight
 铛铛	dang dang	100
 党的二十届五中全会	dang de er shi jie wu zhong quan hui	100
 挡风	dang feng	100
-当那一天来临	dang na yi tian lai lin	100
 导播	dao bo	100
 导弹	dao dan	100
 捣蛋	dao dan	100
@@ -1005,34 +925,31 @@ sort: by_weight
 刀锋宝贝	dao feng bao bei	100
 倒钩	dao gou	100
 道诡异仙	dao gui yi xian	100
+倒计时	dao ji shi	100
 刀郎	dao lang	100
-导流	dao liu	100
+悼念	dao nian	100
 刀皮	dao pi	100
 稻妻	dao qi	100
 倒三角	dao san jiao	100
 刀塔	dao ta	100
 导图	dao tu	100
-岛外	dao wai	100
-导游证	dao you zheng	100
+导演吴彤	dao yan wu tong	100
 刀鱼	dao yu	100
 刀宗	dao zong	100
 德比	de bi	100
 德芙	de fu	100
 德国	de guo	100
-德国警方	de guo jing fang	100
 德甲	de jia	100
-德甲汉堡	de jia han bao	100
 德莱文	de lai wen	100
-德里赫特	de li he te	100
 德玛西亚	de ma xi ya	100
 德文	de wen	100
 德训鞋	de xun xie	100
 德阳	de yang	100
 德业	de ye	100
-德业变频公司	de ye bian pin gong si	100
+德爷	de ye	100
+德乙	de yi	100
 德云社	de yun she	100
 德州	de zhou	100
-得主邓亚萍	de zhu deng ya ping	100
 德子	de zi	100
 邓艾	deng ai	100
 登场	deng chang	100
@@ -1040,10 +957,9 @@ sort: by_weight
 灯灯	deng deng	100
 等掉	deng diao	100
 登顶	deng ding	100
+邓恩	deng en	100
 等风	deng feng	100
-登高	deng gao	100
 登哥	deng ge	100
-灯光节	deng guang jie	100
 灯火	deng huo	100
 邓佳鑫	deng jia xin	100
 邓肯	deng ken	100
@@ -1052,11 +968,9 @@ sort: by_weight
 邓帅	deng shuai	100
 灯塔	deng ta	100
 等位	deng wei	100
-邓为	deng wei	100
-邓炫疯	deng xuan feng	100
 灯影	deng ying	100
-登月	deng yue	100
 邓紫棋	deng zi qi	100
+迪奥娜	di ao na	100
 迪拜	di bai	100
 地板砖	di ban zhuan	100
 低饱和	di bao he	100
@@ -1066,6 +980,7 @@ sort: by_weight
 蒂蒂	di di	100
 敌敌畏	di di wei	100
 敌对	di dui	100
+第二弹	di er dan	100
 第二个信号	di er ge xin hao	100
 第二局	di er ju	100
 低精力	di jing li	100
@@ -1073,57 +988,48 @@ sort: by_weight
 低开	di kai	100
 底裤	di ku	100
 迪丽热巴	di li re ba	100
-第六届珠海航展	di liu jie zhu hai hang zhan	100
-地笼	di long	100
 滴露	di lu	100
 地偶	di ou	100
 地平线	di ping xian	100
-地平线机器人	di ping xian ji qi ren	100
 地球	di qiu	100
-地球仪	di qiu yi	100
 地热	di re	100
 狄仁杰	di ren jie	100
-第三代脑机接口	di san dai nao ji jie kou	100
+第三降临者	di san jiang lin zhe	100
 第三局	di san ju	100
 迪桑特	di sang te	100
 地生	di sheng	100
-第十二届文代会	di shi er jie wen dai hui	100
-第十六届中国航展	di shi liu jie zhong guo hang zhan	100
 迪士尼	di shi ni	100
 低收入	di shou ru	100
 地鼠	di shu	100
-低温雨雪灾害	di wen yu xue zai hai	100
 第五人格	di wu ren ge	100
-地狱归来	di yu gui lai	100
+迪希雅	di xi ya	100
 地震	di zhen	100
+地震波	di zhen bo	100
+地震带	di zhen dai	100
 地震预警	di zhen yu jing	100
+地震云	di zhen yun	100
+地政	di zheng	100
 地质	di zhi	100
 低智商	di zhi shang	100
 滇池	dian chi	100
 电刀	dian dao	100
-电动车锂电池组	dian dong che li dian chi zu	100
 点卷	dian juan	100
 电科	dian ke	100
 电科网安	dian ke wang an	100
 典礼	dian li	100
-点亮幸福	dian liang xing fu	100
 店门	dian men	100
-点球大战	dian qiu da zhan	100
 点券	dian quan	100
 电扇	dian shan	100
-电影小镇	dian ying xiao zhen	100
+电学	dian xue	100
 电诈	dian zha	100
-电子鼻板块	dian zi bi ban kuai	100
-电子光子纠缠	dian zi guang zi jiu chan	100
 貂蝉	diao chan	100
+吊灯	diao deng	100
 雕哥	diao ge	100
 吊卡	diao ka	100
 雕刻家	diao ke jia	100
 掉面	diao mian	100
 吊图	diao tu	100
-钓鱼岛	diao yu dao	100
 钓鱼佬	diao yu lao	100
-迭部	die bu	100
 叠层	die ceng	100
 喋血复仇	die xue fu chou	100
 叠纸	die zhi	100
@@ -1131,141 +1037,130 @@ sort: by_weight
 丁程鑫	ding cheng xin	100
 叮当猫	ding dang mao	100
 定格	ding ge	100
+定规	ding gui	100
 定轨	ding gui	100
 丁俊晖	ding jun hui	100
 定理	ding li	100
 丁神	ding shen	100
 町田	ding tian	100
 定投	ding tou	100
+定西	ding xi	100
 丁禹兮	ding yu xi	100
 丁真	ding zhen	100
 钉子	ding zi	100
 丢子	diu zi	100
-东安湖	dong an hu	100
 东百	dong bai	100
-东北师范大学	dong bei shi fan da xue	100
+东白山	dong bai shan	100
+动保	dong bao	100
 动笔	dong bi	100
+冬兵	dong bing	100
 懂车帝	dong che di	100
 东城	dong cheng	100
 冬促	dong cu	100
 东东	dong dong	100
 东方红	dong fang hong	100
-东方墨兰	dong fang mo lan	100
 东风	dong feng	100
-东风本田	dong feng ben tian	100
 东风恶	dong feng e	100
-冬宫	dong gong	100
 东航	dong hang	100
-冬航季	dong hang ji	100
 冻梨	dong li	100
 董路	dong lu	100
-董明珠	dong ming zhu	100
+冬幕节	dong mu jie	100
 东南	dong nan	100
-东南亚熊猫债	dong nan ya xiong mao zhai	100
 东鹏特饮	dong peng te yin	100
 东契奇	dong qi qi	100
-东山精密集团	dong shan jing mi ji tuan	100
-董事何瀚	dong shi he han	100
-董事会成员陈潇俊	dong shi hui cheng yuan chen xiao jun	100
-董事李伟杰	dong shi li wei jie	100
-董事长卢放	dong shi zhang lu fang	100
-董事长孙成思	dong shi zhang sun cheng si	100
-董事长杨龚轶凡	dong shi zhang yang gong yi fan	100
-董事总经理何瀚	dong shi zong jing li he han	100
 冻手冻脚	dong shou dong jiao	100
 董思成	dong si cheng	100
-洞庭湖	dong ting hu	100
-洞庭湖国际观鸟节	dong ting hu guo ji guan niao jie	100
 动物城	dong wu cheng	100
-东玄	dong xuan	100
 冻雪	dong xue	100
 冻雨	dong yu	100
 动员	dong yuan	100
-东岳	dong yue	100
 冬月	dong yue	100
 冬至	dong zhi	100
 冻住	dong zhu	100
 动作游戏	dong zuo you xi	100
 豆瓣	dou ban	100
 豆包	dou bao	100
+豆包工作	dou bao gong zuo	100
+豆包应用	dou bao ying yong	100
+豆包app	dou bao A P P	100
+豆包ios端	dou bao I O S duan	100
 斗帝	dou di	100
+斗界	dou jie	100
+都没歪	dou mei wai	100
 斗门	dou men	100
 斗牛士	dou niu shi	100
 斗破苍穹	dou po cang qiong	100
-抖五	dou wu	100
+都停课	dou ting ke	100
+抖王杯	dou wang bei	100
 抖音	dou yin	100
 抖音商城	dou yin shang cheng	100
 都有雪	dou you xue	100
-镀层	du ceng	100
 堵车	du che	100
 杜杜	du du	100
 度假岛	du jia dao	100
+独家首发	du jia shou fa	100
 都江堰	du jiang yan	100
+镀金螺丝	du jin luo si	100
 督军	du jun	100
 杜康	du kang	100
 杜兰特	du lan te	100
 独狼	du lang	100
 赌马	du ma	100
 杜姆	du mu	100
+杜牧	du mu	100
 毒奶	du nai	100
 赌球	du qiu	100
 独山	du shan	100
 毒蛇	du she	100
 杜特尔特	du te er te	100
 毒王	du wang	100
-赌王千金何超琼	du wang qian jin he chao qiong	100
 独行侠	du xing xia	100
 渡鸦	du ya	100
 独牙	du ya	100
 独一	du yi	100
 独游	du you	100
-短边	duan bian	100
+杜预	du yu	100
+端侧	duan ce	100
 短剧	duan ju	100
-短剧演员刘萧旭	duan ju yan yuan liu xiao xu	100
+短剧女星赵早儿	duan ju nv xing zhao zao er	100
+短剧女演员赵早儿	duan ju nv yan yuan zhao zao er	100
+短剧新星赵早儿	duan ju xin xing zhao zao er	100
+短剧演员赵早儿	duan ju yan yuan zhao zao er	100
 段落	duan luo	100
 段落匹配	duan luo pi pei	100
-端木	duan mu	100
 断石	duan shi	100
 断手	duan shou	100
 端午	duan wu	100
 端午节	duan wu jie	100
-对赌协议	dui du xie yi	100
+堆不起来	dui bu qi lai	100
 队服	dui fu	100
 对光	dui guang	100
 兑换码	dui huan ma	100
-兑换券	dui huan quan	100
 对决	dui jue	100
 对口型	dui kou xing	100
-队史助攻王徐杰	dui shi zhu gong wang xu jie	100
+堆起来了	dui qi lai le	100
 对位	dui wei	100
 队伍	dui wu	100
 队形	dui xing	100
 对弈	dui yi	100
-队友徐杰	dui you xu jie	100
-队员赵继伟	dui yuan zhao ji wei	100
-队长徐杰	dui zhang xu jie	100
-队长赵继伟	dui zhang zhao ji wei	100
-对阵	dui zhen	100
-盾构机刀盘	dun gou ji dao pan	100
-盾构隧道	dun gou sui dao	100
+盾丹	dun dan	100
 敦煌	dun huang	100
 炖奶	dun nai	100
 盾山	dun shan	100
-多靶点抗体分子	duo ba dian kang ti fen zi	100
-多杯	duo bei	100
 朵朵	duo duo	100
-多氟多	duo fu duo	100
 夺冠	duo guan	100
+多晶硅	duo jing gui	100
 多克	duo ke	100
+多库	duo ku	100
+多拉尔宣言	duo la er xuan yan	100
 多兰	duo lan	100
 朵莉亚	duo li ya	100
 堕落之主	duo luo zhi zhu	100
-多品牌鱼油产品	duo pin pai yu you chan pin	100
 多特	duo te	100
+多特蒙德	duo te meng de	100
 多喜一家人	duo xi yi jia ren	100
-多用户量子网络	duo yong hu liang zi wang luo	100
+多元宇宙	duo yuan yu zhou	100
 多云	duo yun	100
-多只电力股	duo zhi dian li gu	100
 厄德高	e de gao	100
 鄂尔多斯	e er duo si	100
 厄尔尼诺	e er ni nuo	100
@@ -1274,70 +1169,56 @@ sort: by_weight
 俄军	e jun	100
 饿狼	e lang	100
 饿了么	e le me	100
-厄立特里亚	e li te li ya	100
-俄联邦	e lian bang	100
 恶灵	e ling	100
 俄罗斯	e luo si	100
-俄罗斯空天军	e luo si kong tian jun	100
 鹅毛	e mao	100
+鹅毛大雪	e mao da xue	100
 峨眉	e mei	100
 峨眉山	e mei shan	100
-峨眉山a股份	e mei shan A gu fen	100
 恶魔叮	e mo ding	100
 恶魔狼	e mo lang	100
 俄乌	e wu	100
 鳄鱼	e yu	100
 鄂州	e zhou	100
-鄂州长江大桥	e zhou chang jiang da qiao	100
 恩比德	en bi de	100
 蒽对	en dui	100
+恩惠	en hui	100
 恩师	en shi	100
 恩施	en shi	100
 恩佐	en zuo	100
 二创	er chuang	100
 二搭	er da	100
-二代偏航率传感器	er dai pian hang lv chuan gan qi	100
-二道贩子	er dao fan zi	100
 二等奖	er deng jiang	100
 二号线	er hao xian	100
-二进	er jin	100
 二连	er lian	100
 二六三	er liu san	100
 二路	er lu	100
 二面	er mian	100
 二命	er ming	100
 二胖	er pang	100
-二十国集团	er shi guo ji tuan	100
 二十届	er shi jie	100
-二十四味	er shi si wei	100
 二手烟	er shou yan	100
 二限	er xian	100
-二线队	er xian dui	100
 二相乐园	er xiang le yuan	100
 二巡	er xun	100
-二药	er yao	100
 二游	er you	100
-法巴天星保险	fa ba tian xing bao xian	100
+二战	er zhan	100
 发布会	fa bu hui	100
 法大王	fa da wang	100
 法定	fa ding	100
-法尔	fa er	100
+发动率	fa dong lv	100
 法尔伽	fa er jia	100
-法尔加	fa er jia	100
-法尔孔	fa er kong	100
+法尔胜	fa er sheng	100
 法规	fa gui	100
-法国国门雨果洛里	fa guo guo men yu guo luo li	100
-法国门将洛里	fa guo men jiang luo li	100
-法国门手雨果洛里	fa guo men shou yu guo luo li	100
 法环	fa huan	100
 发挥	fa hui	100
-法鸡	fa ji	100
 法甲	fa jia	100
 发掘	fa jue	100
 法考	fa kao	100
 发狂	fa kuang	100
 发狂了	fa kuang le	100
 法拉利	fa la li	100
+法兰克福	fa lan ke fu	100
 法老	fa lao	100
 乏力	fa li	100
 法罗	fa luo	100
@@ -1352,18 +1233,13 @@ sort: by_weight
 发文	fa wen	100
 发现石油	fa xian shi you	100
 法院	fa yuan	100
-发展改革工作会议	fa zhan gai ge gong zuo hui yi	100
-发展改革会议	fa zhan gai ge hui yi	100
-发展联盟球队	fa zhan lian meng qiu dui	100
 法治	fa zhi	100
 范冰冰	fan bing bing	100
 反差感	fan cha gan	100
 返场	fan chang	100
 反超	fan chao	100
-凡尘	fan chen	100
 范丞丞	fan cheng cheng	100
 反打	fan da	100
-反腐	fan fu	100
 反观	fan guan	100
 繁花	fan hua	100
 饭卡	fan ka	100
@@ -1386,54 +1262,52 @@ sort: by_weight
 方程	fang cheng	100
 方程豹	fang cheng bao	100
 防城港	fang cheng gang	100
-房地产发展新模式	fang di chan fa zhan xin mo shi	100
-房地产相关地产债	fang di chan xiang guan di chan zhai	100
+防弹少年团	fang dan shao nian tuan	100
 防反	fang fan	100
-访华	fang hua	100
 防控	fang kong	100
 防空	fang kong	100
+防空警报	fang kong jing bao	100
 放宽	fang kuan	100
 放款	fang kuan	100
 放量	fang liang	100
-放气	fang qi	100
-房企发债新规	fang qi fa zhai xin gui	100
 仿生	fang sheng	100
 防守	fang shou	100
 访谈	fang tan	100
-房屋维修资金	fang wu wei xiu zi jin	100
 放线	fang xian	100
 放学	fang xue	100
+放学等我	fang xue deng wo	100
 方源	fang yuan	100
 方舟	fang zhou	100
 防住	fang zhu	100
 肥波	fei bo	100
-菲参议员勒加达	fei can yi yuan le jia da	100
 非诚勿扰	fei cheng wu rao	100
 飞船	fei chuan	100
 飞刀	fei dao	100
-非独立董事李伟杰	fei du li dong shi li wei jie	100
+非典	fei dian	100
 菲菲	fei fei	100
 霏霏	fei fei	100
-非喝不可	fei he bu ke	100
+绯红女巫	fei hong nv wu	100
 肺活量	fei huo liang	100
 飞机	fei ji	100
 飞科	fei ke	100
 菲林斯	fei lin si	100
+菲律宾	fei lv bin	100
 飞牛	fei niu	100
-菲欧妮	fei ou ni	100
+非亲生	fei qin sheng	100
 飞容	fei rong	100
 绯色	fei se	100
+非上不可	fei shang bu ke	100
+飞书	fei shu	100
 飞天	fei tian	100
 飞霄	fei xiao	100
 飞行	fei xing	100
-飞行家	fei xing jia	100
 绯雪	fei xue	100
 飞雪	fei xue	100
+费耶诺德	fei ye nuo de	100
 绯英	fei ying	100
 肥鱼	fei yu	100
 飞智	fei zhi	100
 非洲之心	fei zhou zhi xin	100
-非洲之星	fei zhou zhi xing	100
 飞猪	fei zhu	100
 粉笔	fen bi	100
 分差	fen cha	100
@@ -1442,70 +1316,73 @@ sort: by_weight
 芬芬	fen fen	100
 分管	fen guan	100
 分局	fen ju	100
-分娩镇痛服务	fen mian zhen tong fu wu	100
 分歧	fen qi	100
 分歧点	fen qi dian	100
-氛围店	fen wei dian	100
+分水器	fen shui qi	100
+纷玩岛	fen wan dao	100
 氛围感	fen wei gan	100
 焚香	fen xiang	100
 纷争	fen zheng	100
 风暴	feng bao	100
 冯宝宝	feng bao bao	100
 封存	feng cun	100
-封单	feng dan	100
 风电	feng dian	100
-峰飞科技	feng fei ke ji	100
 凤冠	feng guan	100
 风华	feng hua	100
 凤凰传奇	feng huang chuan qi	100
-峰会	feng hui	100
+凤凰女	feng huang nv	100
 烽火杯	feng huo bei	100
-风火聚志科技	feng huo ju zhi ke ji	100
 风火轮	feng huo lun	100
+冯骥	feng ji	100
 风堇	feng jin	100
-封口费	feng kou fei	100
 疯狂动物城	feng kuang dong wu cheng	100
 疯狂星期四	feng kuang xing qi si	100
-风雷	feng lei	100
+锋龙	feng long	100
+封茗囧菌	feng ming jiong jun	100
 疯人院	feng ren yuan	100
 封杀	feng sha	100
 风沙	feng sha	100
 封神	feng shen	100
 封神榜	feng shen bang	100
-风神战甲系统	feng shen zhan jia xi tong	100
 风生水起	feng sheng shui qi	100
 丰顺	feng shun	100
 丰硕	feng shuo	100
 疯四	feng si	100
 丰台	feng tai	100
 枫糖	feng tang	100
+风套	feng tao	100
 丰田	feng tian	100
 风息	feng xi	100
 奉先	feng xian	100
 奉贤	feng xian	100
-锋御	feng yu	100
+佛手	fo shou	100
 福安	fu an	100
 伏笔	fu bi	100
 复仇者	fu chou zhe	100
 复仇者联盟	fu chou zhe lian meng	100
 复出	fu chu	100
+复旦	fu dan	100
 福鼎	fu ding	100
+敷尔佳	fu er jia	100
 赋分	fu fen	100
-负负	fu fu	100
-伏鹤	fu he	100
-副花	fu hua	100
+赋分制	fu fen zhi	100
+覆盖全球	fu gai quan qiu	100
 复活甲	fu huo jia	100
 复活赛	fu huo sai	100
+福建	fu jian	100
 福克斯	fu ke si	100
-弗拉格	fu la ge	100
 弗莱堡	fu lai bao	100
+弗兰克	fu lan ke	100
 富勒姆	fu le mu	100
-福乐星	fu le xing	100
 芙莉莲	fu li lian	100
 复联	fu lian	100
+妇联	fu lian	100
+复联六	fu lian liu	100
+复联三	fu lian san	100
+复联四	fu lian si	100
 复联五	fu lian wu	100
 涪陵	fu ling	100
-辅路	fu lu	100
+福龙马	fu long ma	100
 弗洛洛	fu luo luo	100
 覆面	fu mian	100
 覆面系	fu mian xi	100
@@ -1516,8 +1393,8 @@ sort: by_weight
 负其他	fu qi ta	100
 富强	fu qiang	100
 福清	fu qing	100
+傅融	fu rong	100
 釜山行	fu shan xing	100
-釜山最佳演员奖	fu shan zui jia yan yuan jiang	100
 负胜	fu sheng	100
 浮士德	fu shi de	100
 富士康	fu shi kang	100
@@ -1536,55 +1413,50 @@ sort: by_weight
 付账	fu zhang	100
 抚州	fu zhou	100
 辅助	fu zhu	100
-辅助驾驶	fu zhu jia shi	100
-辅助生殖医保政策	fu zhu sheng zhi yi bao zheng ce	100
-附着	fu zhuo	100
-副总裁刘珺	fu zong cai liu jun	100
-副总魏琼	fu zong wei qiong	100
+辅助机	fu zhu ji	100
 复奏	fu zou	100
 嘎哒	ga da	100
 嘎达嘎达	ga da ga da	100
 尬聊	ga liao	100
 嘎吱	ga zhi	100
-改革座谈会	gai ge zuo tan hui	100
+盖恩	gai en	100
 盖帽	gai mao	100
 改写	gai xie	100
 干部	gan bu	100
 赶脚	gan jiao	100
+甘南	gan nan	100
 赣南	gan nan	100
-甘肃临夏	gan su lin xia	100
-杆位	gan wei	100
+甘肃	gan su	100
+甘肃地震	gan su di zhen	100
+甘肃会宁	gan su hui ning	100
+甘肃省	gan su sheng	100
 感言	gan yan	100
 干噎	gan ye	100
-赣榆	gan yu	100
 赣州	gan zhou	100
 港澳	gang ao	100
+钢巴	gang ba	100
 港版	gang ban	100
 钢带	gang dai	100
 港服	gang fu	100
 杠杆	gang gan	100
-港股	gang gu	100
-港股创业板gem	gang gu chuang ye ban G E M	100
 杠铃	gang ling	100
-港深创科园公司	gang shen chuang ke yuan gong si	100
 纲手	gang shou	100
 钢铁侠	gang tie xia	100
+钢铁之心	gang tie zhi xin	100
 钢牙	gang ya	100
 冈易	gang yi	100
+高层	gao ceng	100
 高达	gao da	100
 高德地图	gao de di tu	100
 高迪	gao di	100
 高定	gao ding	100
 高尔夫	gao er fu	100
-高分七号系列卫星	gao fen qi hao xi lie wei xing	100
 高峰期	gao feng qi	100
-高管何瀚	gao guan he han	100
 高海宝	gao hai bao	100
 告黑	gao hei	100
 高会	gao hui	100
 高级中学	gao ji zhong xue	100
-高街	gao jie	100
-高阶智驾功能	gao jie zhi jia gong neng	100
+高架	gao jia	100
 高龄	gao ling	100
 高露洁	gao lu jie	100
 高马尾	gao ma wei	100
@@ -1592,18 +1464,17 @@ sort: by_weight
 高明	gao ming	100
 高启强	gao qi qiang	100
 高迁	gao qian	100
+高山流水	gao shan liu shui	100
 高奢	gao she	100
 高深	gao shen	100
-锆石	gao shi	100
 高市	gao shi	100
 高市早苗	gao shi zao miao	100
 高速	gao su	100
-高铁盾构机	gao tie dun gou ji	100
-高铁盾构隧道	gao tie dun gou sui dao	100
-高雄	gao xiong	100
 高阳	gao yang	100
 高邮	gao you	100
+高宇	gao yu	100
 高原	gao yuan	100
+高原红	gao yuan hong	100
 高圆圆	gao yuan yuan	100
 高招	gao zhao	100
 高职	gao zhi	100
@@ -1612,13 +1483,11 @@ sort: by_weight
 高庄	gao zhuang	100
 胳膊肘	ge bo zhou	100
 歌唱	ge chang	100
-歌唱祖国	ge chang zu guo	100
 哥大	ge da	100
 格挡	ge dang	100
 戈登	ge deng	100
 格斗游戏	ge dou you xi	100
-歌尔	ge er	100
-格尔软件	ge er ruan jian	100
+各国领导人	ge guo ling dao ren	100
 歌姬	ge ji	100
 哥姐们	ge jie men	100
 歌剧	ge ju	100
@@ -1626,59 +1495,55 @@ sort: by_weight
 格雷	ge lei	100
 格力	ge li	100
 格林	ge lin	100
+哥伦比亚	ge lun bi ya	100
 哥伦比娅	ge lun bi ya	100
-格洛克	ge luo ke	100
 歌女	ge nv	100
 个人信息	ge ren xin xi	100
 个人养老金	ge ren yang lao jin	100
+格瑞	ge rui	100
 歌手	ge shou	100
-歌手胡海泉	ge shou hu hai quan	100
-歌手花少北	ge shou hua shao bei	100
-歌手叶舒华	ge shou ye shu hua	100
+歌手王菲	ge shou wang fei	100
 个体	ge ti	100
 个位数	ge wei shu	100
 格温	ge wen	100
 格纹	ge wen	100
 歌舞	ge wu	100
 戈娅	ge ya	100
-歌谣	ge yao	100
 葛叶	ge ye	100
+格伊	ge yi	100
 给子	gei zi	100
 根基	gen ji	100
 哽咽	geng ye	100
+宫百万	gong bai wan	100
 共产主义	gong chan zhu yi	100
 共创	gong chuang	100
 共斗	gong dou	100
 共度	gong du	100
 躬耕于南阳	gong geng yu nan yang	100
-公共充换电网络	gong gong chong huan dian wang luo	100
 公关	gong guan	100
 工行	gong hang	100
 公积金	gong ji jin	100
+攻坚战	gong jian zhan	100
 龚俊	gong jun	100
 公考	gong kao	100
 拱门	gong men	100
 共鸣	gong ming	100
 共鸣者	gong ming zhe	100
+共鸣之战	gong ming zhi zhan	100
 功能性	gong neng xing	100
 公牛	gong niu	100
 宫崎英高	gong qi ying gao	100
 供热	gong re	100
-工商大学	gong shang da xue	100
 工商银行	gong shang yin hang	100
-公司董事李伟杰	gong si dong shi li wei jie	100
 公孙离	gong sun li	100
 工体	gong ti	100
 工位	gong wei	100
-工务	gong wu	100
 恭喜	gong xi	100
-公演	gong yan	100
+工业大学	gong ye da xue	100
 巩义	gong yi	100
 共赢	gong ying	100
 公职	gong zhi	100
-公众人物徐杰	gong zhong ren wu xu jie	100
 公主抱	gong zhu bao	100
-公专	gong zhuan	100
 狗洞	gou dong	100
 勾兑	gou dui	100
 狗狗	gou gou	100
@@ -1692,11 +1557,8 @@ sort: by_weight
 鼓点	gu dian	100
 估分	gu fen	100
 谷歌	gu ge	100
-谷歌量子系统	gu ge liang zi xi tong	100
-谷歌眼镜	gu ge yan jing	100
-谷歌ai眼镜	gu ge A I yan jing	100
-故宫博物院	gu gong bo wu yuan	100
 咕咕嘎嘎	gu gu ga ga	100
+古婚	gu hun	100
 古惑仔	gu huo zai	100
 谷江山	gu jiang shan	100
 古力娜扎	gu li na zha	100
@@ -1704,14 +1566,12 @@ sort: by_weight
 骨妹	gu mei	100
 古茗	gu ming	100
 古墓丽影	gu mu li ying	100
-股神	gu shen	100
 顾时夜	gu shi ye	100
-固态电池大会	gu tai dian chi da hui	100
+古特雷斯	gu te lei si	100
 固体杨枝甘露	gu ti yang zhi gan lu	100
 故土	gu tu	100
 鼓舞士气	gu wu shi qi	100
 故乡	gu xiang	100
-孤影	gu ying	100
 雇佣兵	gu yong bing	100
 孤勇者	gu yong zhe	100
 谷雨	gu yu	100
@@ -1721,46 +1581,43 @@ sort: by_weight
 古着	gu zhuo	100
 刮风下雨	gua feng xia yu	100
 刮刮乐	gua gua le	100
+挂雷	gua lei	100
 拐力	guai li	100
 怪美	guai mei	100
 怪兽来袭	guai shou lai xi	100
 观察室	guan cha shi	100
 官方	guan fang	100
-官方通报	guan fang tong bao	100
 关服	guan fu	100
 观光车	guan guang che	100
+贯虹	guan hong	100
 关怀	guan huai	100
 惯例	guan li	100
 管理局	guan li ju	100
 管理群	guan li qun	100
 官人	guan ren	100
 观赛	guan sai	100
-灌伤	guan shang	100
 观赏性	guan shang xing	100
 关晓彤	guan xiao tong	100
 官宣	guan xuan	100
 观音	guan yin	100
 观音桥	guan yin qiao	100
-官员朱昌杰	guan yuan zhu chang jie	100
 关中	guan zhong	100
 观众	guan zhong	100
 观众席	guan zhong xi	100
 广安	guang an	100
-光标	guang biao	100
 广播站	guang bo zhan	100
-光电半导体项目	guang dian ban dao ti xiang mu	100
-广东省考	guang dong sheng kao	100
-广东徐杰	guang dong xu jie	100
 光伏	guang fu	100
 广告牌	guang gao pai	100
-广哥	guang ge	100
 光谷	guang gu	100
 光棍	guang gun	100
+广和通	guang he tong	100
 光芒	guang mang	100
 广汽	guang qi	100
 光圈	guang quan	100
+光栅卡	guang shan ka	100
 光头强	guang tou qiang	100
-光芯互联科技公司	guang xin hu lian ke ji gong si	100
+广西	guang xi	100
+光迅	guang xun	100
 光夜	guang ye	100
 光阴之外	guang yin zhi wai	100
 光影	guang ying	100
@@ -1768,20 +1625,15 @@ sort: by_weight
 光遇	guang yu	100
 广元	guang yuan	100
 广州	guang zhou	100
+广州风云	guang zhou feng yun	100
 广州塔	guang zhou ta	100
-广州至澳门航线	guang zhou zhi ao men hang xian	100
-广州至中国澳门	guang zhou zhi zhong guo ao men	100
 光追	guang zhui	100
 光锥	guang zhui	100
-光子纠缠态	guang zi jiu chan tai	100
-光子量子纠缠态	guang zi liang zi jiu chan tai	100
-光子量子纠缠现象	guang zi liang zi jiu chan xian xiang	100
 贵港	gui gang	100
 桂哥	gui ge	100
 鬼谷子	gui gu zi	100
 桂花	gui hua	100
 归环	gui huan	100
-贵金属	gui jin shu	100
 桂林	gui lin	100
 归零	gui ling	100
 鬼魅	gui mei	100
@@ -1789,30 +1641,21 @@ sort: by_weight
 归期	gui qi	100
 龟壳	gui qiao	100
 桂瑞	gui rui	100
-鬼叔	gui shu	100
 鬼王	gui wang	100
 鬼武者	gui wu zhe	100
 归墟	gui xu	100
 贵重	gui zhong	100
-贵州黎平侗年	gui zhou li ping dong nian	100
-贵州黎平侗寨	gui zhou li ping dong zhai	100
-贵州珍酒公司	gui zhou zhen jiu gong si	100
+贵州	gui zhou	100
 棍哥	gun ge	100
 滚球	gun qiu	100
 滚雪球	gun xue qiu	100
 国安	guo an	100
 果宝特攻	guo bao te gong	100
 国补	guo bu	100
-国补商品	guo bu shang pin	100
-国补政策	guo bu zheng ce	100
 国产	guo chan	100
-国产变压器	guo chan bian ya qi	100
-国产重载无人机	guo chan chong zai wu ren ji	100
-国产后卫徐杰	guo chan hou wei xu jie	100
-国产空调	guo chan kong tiao	100
-国产射频消融系统	guo chan she pin xiao rong xi tong	100
-国产无人机	guo chan wu ren ji	100
+国潮	guo chao	100
 国潮来袭	guo chao lai xi	100
+国耻	guo chi	100
 国道	guo dao	100
 郭德纲	guo de gang	100
 国度	guo du	100
@@ -1822,51 +1665,50 @@ sort: by_weight
 蝈蝈	guo guo	100
 国航	guo hang	100
 国行	guo hang	100
+国行苹果智能	guo hang ping guo zhi neng	100
+国行apple	guo hang A P P L E	100
+国行iphone	guo hang I P H O N E	100
 国会	guo hui	100
-国际花滑大奖赛	guo ji hua hua da jiang sai	100
-国际黄金交割标准	guo ji huang jin jiao ge biao zhun	100
-国际乒联混团世界杯	guo ji ping lian hun tuan shi jie bei	100
-国际汽联fia	guo ji qi lian F I A	100
 国家电网	guo jia dian wang	100
-国家稳就业部署	guo jia wen jiu ye bu shu	100
+国家线	guo jia xian	100
+郭晶晶	guo jing jing	100
+国剧	guo ju	100
 国剧盛典	guo ju sheng dian	100
+国剧盛典红毯	guo ju sheng dian hong tan	100
 国考	guo kao	100
+国米	guo mi	100
 国民党	guo min dang	100
 国乒	guo ping	100
-国乒男队	guo ping nan dui	100
-国乒选手王艺迪	guo ping xuan shou wang yi di	100
 过气	guo qi	100
-郭麒麟	guo qi lin	100
-国清	guo qing	100
-国青亚青赛	guo qing ya qing sai	100
 国赛	guo sai	100
 国色	guo se	100
-国晟	guo sheng	100
-国手后卫徐杰	guo shou hou wei xu jie	100
 国泰	guo tai	100
+国台办回应	guo tai ban hui ying	100
 国土	guo tu	100
+过完剧情	guo wan ju qing	100
 国网	guo wang	100
 国王球	guo wang qiu	100
-国务院常务会议	guo wu yuan chang wu hui yi	100
 过线	guo xian	100
-郭晓婷	guo xiao ting	100
-国学	guo xue	100
 国誉	guo yu	100
+郭宇欣	guo yu xin	100
 国战	guo zhan	100
 郭子	guo zi	100
+果子哥	guo zi ge	100
 哈宝	ha bao	100
 哈登	ha deng	100
+哈兜兜	ha dou dou	100
 哈尔	ha er	100
+哈尔滨	ha er bin	100
+哈尔滨冰雪大世界	ha er bin bing xue da shi jie	100
+哈尔滨冰雪季	ha er bin bing xue ji	100
+哈尔滨大雪人	ha er bin da xue ren	100
 哈佛	ha fo	100
-哈弗茨	ha fu ci	100
 哈夫克	ha fu ke	100
 哈根达斯	ha gen da si	100
 哈工大	ha gong da	100
 哈吉米	ha ji mi	100
-哈贾尔	ha jia er	100
 哈兰德	ha lan de	100
 哈利	ha li	100
-哈里伯顿	ha li bo dun	100
 哈利波特	ha li bo te	100
 哈啰	ha luo	100
 哈珀	ha po	100
@@ -1879,7 +1721,6 @@ sort: by_weight
 海豹	hai bao	100
 海悲丝	hai bei si	100
 海城	hai cheng	100
-海川	hai chuan	100
 海灯节	hai deng jie	100
 海底捞	hai di lao	100
 海斗	hai dou	100
@@ -1887,7 +1728,7 @@ sort: by_weight
 海港	hai gang	100
 海狗	hai gou	100
 海关	hai guan	100
-海航	hai hang	100
+海湖庄园	hai hu zhuang yuan	100
 海军	hai jun	100
 海拉	hai la	100
 海来阿木	hai lai a mu	100
@@ -1898,56 +1739,49 @@ sort: by_weight
 海马	hai ma	100
 海门	hai men	100
 海绵宝宝	hai mian bao bao	100
-海沫	hai mo	100
+海南自贸港	hai nan zi mao gang	100
+海能达	hai neng da	100
 海宁	hai ning	100
 海牛	hai niu	100
+海牛号钻机系统	hai niu hao zuan ji xi tong	100
 海鸥	hai ou	100
-海上注碳增气技术	hai shang zhu tan zeng qi ji shu	100
-孩神	hai shen	100
 海事	hai shi	100
 海豚	hai tun	100
+还歪了	hai wai le	100
 海文	hai wen	100
 海峡	hai xia	100
 海霞	hai xia	100
 海信	hai xin	100
-海牙	hai ya	100
 海洋王	hai yang wang	100
-海域分层立体利用	hai yu fen ceng li ti li yong	100
+海原	hai yuan	100
 海员	hai yuan	100
 骇灾	hai zai	100
 海之歌	hai zhi ge	100
 汉堡	han bao	100
-汉堡节	han bao jie	100
 汉堡王	han bao wang	100
 寒冰	han bing	100
 邯郸	han dan	100
-寒风刺骨	han feng ci gu	100
 涵哥	han ge	100
 韩国	han guo	100
-韩国爱宝乐园	han guo ai bao le yuan	100
-韩国国会	han guo guo hui	100
 韩国人	han guo ren	100
-韩国艺人薛仁雅	han guo yi ren xue ren ya	100
 寒寒	han han	100
 韩红	han hong	100
-汉嘉数智科技集团	han jia shu zhi ke ji ji tuan	100
+韩红基金会	han hong ji jin hui	100
 罕见	han jian	100
 含金量	han jin liang	100
 汉爵	han jue	100
+汉口	han kou	100
 悍狼	han lang	100
 韩立	han li	100
-韩林	han lin	100
 汉密尔顿	han mi er dun	100
 韩泰山	han tai shan	100
 寒王	han wang	100
 韩维辰	han wei chen	100
 韩文	han wen	100
-寒武纪	han wu ji	100
-寒武纪股票	han wu ji gu piao	100
 韩信	han xin	100
 韩雪	han xue	100
-汉阳造	han yang zao	100
-含英	han ying	100
+汉阳	han yang	100
+寒意	han yi	100
 酣战	han zhan	100
 韩振	han zhen	100
 汉中	han zhong	100
@@ -1958,14 +1792,15 @@ sort: by_weight
 航神	hang shen	100
 航展	hang zhan	100
 杭州	hang zhou	100
-杭州径山村	hang zhou jing shan cun	100
-杭州宇树科技	hang zhou yu shu ke ji	100
 豪车	hao che	100
+好大学	hao da xue	100
+好大雪	hao da xue	100
 好单	hao dan	100
 好当家	hao dang jia	100
-好当家股份	hao dang jia gu fen	100
+好多雪	hao duo xue	100
 好汉歌	hao han ge	100
 好好生活	hao hao sheng huo	100
+好厚的雪	hao hou de xue	100
 豪华版	hao hua ban	100
 好急	hao ji	100
 好艰难	hao jian nan	100
@@ -1977,8 +1812,8 @@ sort: by_weight
 豪猫	hao mao	100
 好米	hao mi	100
 好年轻	hao nian qing	100
+好女无双	hao nv wu shuang	100
 好奇	hao qi	100
-好签	hao qian	100
 好声音	hao sheng yin	100
 好糖	hao tang	100
 好通透	hao tong tou	100
@@ -1988,63 +1823,46 @@ sort: by_weight
 好兄弟	hao xiong di	100
 郝熠然	hao yi ran	100
 好友	hao you	100
-昊宇	hao yu	100
 皓月	hao yue	100
 豪宅	hao zhai	100
-合百	he bai	100
-盒币	he bi	100
 鹤壁	he bi	100
-喝不上了	he bu shang le	100
 合唱团	he chang tuan	100
+何超琼	he chao qiong	100
 河池	he chi	100
 核电站	he dian zhan	100
 赫尔城	he er cheng	100
-合富中国	he fu zhong guo	100
+合肥	he fei	100
 鹤岗	he gang	100
-何瀚	he han	100
 贺贺	he he	100
 喝喝喝	he he he	100
 荷甲	he jia	100
 何洁	he jie	100
 何炅	he jiong	100
-核聚变公司tae	he ju bian gong si T A E	100
 贺峻霖	he jun lin	100
 贺卡	he ka	100
-贺兰	he lan	100
+荷兰弟	he lan di	100
 河洛	he luo	100
 盒马	he ma	100
 和鸣	he ming	100
 禾木	he mu	100
 河南	he nan	100
 河南话	he nan hua	100
+河南濮阳地震	he nan pu yang di zhen	100
 和平精英	he ping jing ying	100
+和璞鸢	he pu yuan	100
 何秋亊	he qiu shi	100
 鹤山	he shan	100
-贺岁纪念币	he sui ji nian bi	100
-贺岁纪念钞装帧册	he sui ji nian chao zhuang zhen ce	100
-贺岁普通纪念币	he sui pu tong ji nian bi	100
 和田	he tian	100
 河童	he tong	100
-何同学	he tong xue	100
 河头老街	he tou lao jie	100
 贺图	he tu	100
 禾夏	he xia	100
 河蟹	he xie	100
-核心光学零部件	he xin guang xue ling bu jian	100
-核心后卫徐杰	he xin hou wei xu jie	100
-核心球员陶汉林	he xin qiu yuan tao han lin	100
-核心球员温瑞博	he xin qiu yuan wen rui bo	100
-核心球员徐杰	he xin qiu yuan xu jie	100
-核心球员赵继伟	he xin qiu yuan zhao ji wei	100
-核心陶汉林	he xin tao han lin	100
-核心徐杰	he xin xu jie	100
 合影	he ying	100
 何与	he yu	100
 河源	he yuan	100
 菏泽	he ze	100
-鹤洲至横琴段工程	he zhou zhi heng qin duan gong cheng	100
 合奏	he zou	100
-黑斑	hei ban	100
 黑豹	hei bao	100
 黑潮	hei chao	100
 黑哥们	hei ge men	100
@@ -2058,6 +1876,7 @@ sort: by_weight
 黑马	hei ma	100
 黑幕	hei mu	100
 黑牛	hei niu	100
+黑枪	hei qiang	100
 黑鲨	hei sha	100
 黑山	hei shan	100
 黑闪	hei shan	100
@@ -2070,17 +1889,15 @@ sort: by_weight
 黑影	hei ying	100
 黑鹰	hei ying	100
 黑羽	hei yu	100
+黑珍珠	hei zhen zhu	100
 黑钻	hei zuan	100
 很关键	hen guan jian	100
 恨海情天	hen hai qing tian	100
 很稳	hen wen	100
 恒宝	heng bao	100
 恒大	heng da	100
-恒大城	heng da cheng	100
+横刀	heng dao	100
 横店	heng dian	100
-横店公司	heng dian gong si	100
-恒力	heng li	100
-横梁	heng liang	100
 恒铭	heng ming	100
 横琴	heng qin	100
 衡山	heng shan	100
@@ -2094,66 +1911,54 @@ sort: by_weight
 红光	hong guang	100
 红果	hong guo	100
 红果短剧	hong guo duan ju	100
+红果短剧app	hong guo duan ju A P P	100
 红果历史短剧	hong guo li shi duan ju	100
-红果平台	hong guo ping tai	100
 红果ai短剧	hong guo A I duan ju	100
 红海	hong hai	100
+红浩克	hong hao ke	100
 红河	hong he	100
 红花	hong hua	100
-宏辉果蔬证券	hong hui guo shu zheng quan	100
 红军	hong jun	100
 红领巾	hong ling jin	100
-轰隆隆	hong long long	100
 红楼梦	hong lou meng	100
 鸿蒙	hong meng	100
-鸿蒙星光盛典	hong meng xing guang sheng dian	100
 鸿蒙智行	hong meng zhi xing	100
 红米	hong mi	100
 红魔	hong mo	100
 红牌	hong pai	100
 红皮	hong pi	100
-红票	hong piao	100
 红旗	hong qi	100
-虹桥咖啡有限公司	hong qiao ka fei you xian gong si	100
 红蜻蜓	hong qing ting	100
 洪山	hong shan	100
-红山动物园	hong shan dong wu yuan	100
-红烧天堂	hong shao tian tang	100
 洪水	hong shui	100
-鸿泰	hong tai	100
 红毯	hong tan	100
 红头	hong tou	100
-洪武	hong wu	100
 红线	hong xian	100
-红秀	hong xiu	100
 红衣新娘	hong yi xin niang	100
 红砖	hong zhuan	100
 后辈	hou bei	100
-后场球员赵继伟	hou chang qiu yuan zhao ji wei	100
+候补了	hou bu le	100
+候补上	hou bu shang	100
+后防	hou fang	100
 后会	hou hui	100
 后会无期	hou hui wu qi	100
 后会友期	hou hui you qi	100
 后会有期	hou hui you qi	100
-候考室	hou kao shi	100
-后量子网络	hou liang zi wang luo	100
 侯明昊	hou ming hao	100
 后排	hou pai	100
 后期	hou qi	100
 后驱	hou qu	100
-后驱车	hou qu che	100
 后室	hou shi	100
-后卫穆迪	hou wei mu di	100
-后卫徐杰	hou wei xu jie	100
 侯爷	hou ye	100
-厚羽绒服	hou yu rong fu	100
+后值倾覆	hou zhi qing fu	100
 互帮	hu bang	100
-互绑	hu bang	100
 湖北	hu bei	100
-湖北津药药业	hu bei jin yao yao ye	100
 湖滨	hu bin	100
+胡博	hu bo	100
 胡迪	hu di	100
 蝴蝶	hu die	100
 胡歌	hu ge	100
+护工彭某	hu gong peng mou	100
 弧光猎人	hu guang lie ren	100
 狐狐	hu hu	100
 虎鲸	hu jing	100
@@ -2162,41 +1967,33 @@ sort: by_weight
 葫芦娃	hu lu wa	100
 呼伦贝尔	hu lun bei er	100
 虎门	hu men	100
-湖南跨年晚会	hu nan kua nian wan hui	100
+湖南	hu nan	100
 湖南省	hu nan sheng	100
 湖南卫视	hu nan wei shi	100
+弧盘	hu pan	100
 虎扑	hu pu	100
 湖人	hu ren	100
-湖人队	hu ren dui	100
-沪深北交易所	hu shen bei jiao yi suo	100
-沪深北三大交易所	hu shen bei san da jiao yi suo	100
-沪深北三所	hu shen bei san suo	100
+胡塞	hu sai	100
+户上隼辅	hu shang sun fu	100
 护身符	hu shen fu	100
 护师	hu shi	100
 互推	hu tui	100
-胡夏	hu xia	100
 胡先煦	hu xian xu	100
-沪鑫电子科技	hu xin dian zi ke ji	100
-护学岗	hu xue gang	100
 虎牙	hu ya	100
-沪渝蓉高铁	hu yu rong gao tie	100
-沪渝蓉沿江高铁	hu yu rong yan jiang gao tie	100
 护主犬	hu zhu quan	100
 滑板车	hua ban che	100
 滑板鞋	hua ban xie	100
 花呗	hua bei	100
-滑冰场	hua bing chang	100
 花车	hua che	100
 华晨宇	hua chen yu	100
-华大九天股份	hua da jiu tian gu fen	100
-划地为牢	hua di wei lao	100
+华春莹	hua chun ying	100
 画地为牢	hua di wei lao	100
 华东重机	hua dong zhong ji	100
 花都	hua du	100
 华尔街	hua er jie	100
 华发	hua fa	100
 华法林	hua fa lin	100
-花房	hua fang	100
+花坊	hua fang	100
 花坊币	hua fang bi	100
 华妃	hua fei	100
 华丰	hua feng	100
@@ -2204,58 +2001,40 @@ sort: by_weight
 花海	hua hai	100
 花滑	hua hua	100
 花花	hua hua	100
-花滑大奖赛总决赛	hua hua da jiang sai zong jue sai	100
-花滑大奖总决赛	hua hua da jiang zong jue sai	100
-花滑世锦赛	hua hua shi jin sai	100
-花滑选手马里宁	hua hua xuan shou ma li ning	100
 化解	hua jie	100
-花开天下	hua kai tian xia	100
 华莱士	hua lai shi	100
 华立	hua li	100
-华龙	hua long	100
-华鲁恒升控股	hua lu heng sheng kong gu	100
 花落	hua luo	100
 华强北	hua qiang bei	100
 华人	hua ren	100
 华润	hua run	100
-华沙上海直航	hua sha shang hai zhi hang	100
 华山	hua shan	100
 花少	hua shao	100
 花少北	hua shao bei	100
-花少北回归	hua shao bei hui gui	100
 花神	hua shen	100
 华胜	hua sheng	100
-华泰研报	hua tai yan bao	100
-华腾清创控股	hua teng qing chuang kong gu	100
 华为	hua wei	100
-华为小艺输入法	hua wei xiao yi shu ru fa	100
 华西	hua xi	100
 花溪	hua xi	100
 划线	hua xian	100
 滑县	hua xian	100
 花香	hua xiang	100
 画心	hua xin	100
-华新精科机器人	hua xin jing ke ji qi ren	100
 滑雪场	hua xue chang	100
-滑雪世界杯女子组	hua xue shi jie bei nv zi zu	100
-滑雪运动员周苡竹	hua xue yun dong yuan zhou yi zhu	100
-花样滑冰总决赛	hua yang hua bing zong jue sai	100
 华裔	hua yi	100
-花亦山	hua yi shan	100
-华映科技	hua ying ke ji	100
-化债工作推进会	hua zhai gong zuo tui jin hui	100
-华正新材	hua zheng xin cai	100
+华谊兄弟股份	hua yi xiong di gu fen	100
+华蓥山	hua ying shan	100
+华语电影龙餐馆	hua yu dian ying long can guan	100
+花稚	hua zhi	100
 花种	hua zhong	100
 华子	hua zi	100
 淮安	huai an	100
 淮北	huai bei	100
-淮海	huai hai	100
 怀化	huai hua	100
 怀集	huai ji	100
 怀旧服	huai jiu fu	100
 淮南	huai nan	100
 怀柔	huai rou	100
-怀真	huai zhen	100
 换刀	huan dao	100
 换购	huan gou	100
 欢呼	huan hu	100
@@ -2263,32 +2042,29 @@ sort: by_weight
 环环	huan huan	100
 换届	huan jie	100
 欢乐	huan le	100
+幻灭	huan mie	100
 欢你	huan ni	100
 幻神	huan shen	100
+环石	huan shi	100
 幻兽帕鲁	huan shou pa lu	100
 幻术	huan shu	100
-幻塔	huan ta	100
-幻象	huan xiang	100
 焕新	huan xin	100
 唤醒	huan xing	100
 欢迎来龙餐馆	huan ying lai long can guan	100
 欢愉	huan yu	100
+欢愉队	huan yu dui	100
 换钻	huan zuan	100
 黄渤	huang bo	100
 潢川	huang chuan	100
+晃动	huang dong	100
 皇儿	huang er	100
 黄蜂	huang feng	100
-黄蜂队	huang feng dui	100
 黄盖	huang gai	100
-皇岗	huang gang	100
 黄冈	huang gang	100
-皇姑	huang gu	100
-黄国发	huang guo fa	100
+黄海	huang hai	100
 黄河	huang he	100
 黄鹤楼	huang he lou	100
-黄昏血族	huang hun xue zu	100
 黄鸡	huang ji	100
-皇家马德里队	huang jia ma de li dui	100
 黄金	huang jin	100
 黄景瑜	huang jing yu	100
 黄磊	huang lei	100
@@ -2298,29 +2074,21 @@ sort: by_weight
 黄牛	huang niu	100
 黄牌	huang pai	100
 皇牌空战	huang pai kong zhan	100
-黄陂	huang pi	100
-黄潜	huang qian	100
 黄泉	huang quan	100
 黄仁勋	huang ren xun	100
 慌啥子嘛	huang sha zi ma	100
 黄山	huang shan	100
-黄山舰	huang shan jian	100
 黄石	huang shi	100
 黄鼠狼	huang shu lang	100
 黄滕酒	huang teng jiu	100
-黄婷	huang ting	100
 黄婷婷	huang ting ting	100
 黄晓明	huang xiao ming	100
 黄霄云	huang xiao yun	100
 黄霄雲	huang xiao yun	100
+晃醒	huang xing	100
 黄星	huang xing	100
-黄旭熙	huang xu xi	100
 黄轩	huang xuan	100
-黄循财	huang xun cai	100
-黄岩	huang yan	100
-黄誉博	huang yu bo	100
 黄猿	huang yuan	100
-黄乐	huang yue	100
 黄忠	huang zhong	100
 黄种人	huang zhong ren	100
 皇子	huang zi	100
@@ -2329,22 +2097,25 @@ sort: by_weight
 惠安	hui an	100
 灰产	hui chan	100
 会场	hui chang	100
-汇川农商行	hui chuan nong shang hang	100
 回春	hui chun	100
 灰耳朵也是勇士	hui er duo ye shi yong shi	100
+灰姑娘	hui gu niang	100
 回火	hui huo	100
-汇金	hui jin	100
 绘卷	hui juan	100
 回力	hui li	100
 绘莉	hui li	100
 绘旅人	hui lv ren	100
+毁灭博士	hui mie bo shi	100
+毁灭之日	hui mie zhi ri	100
 惠民	hui min	100
 回南天	hui nan tian	100
 会宁	hui ning	100
+会宁地震	hui ning di zhen	100
+会宁县	hui ning xian	100
+回迁	hui qian	100
 回溯	hui su	100
 会晤	hui wu	100
 灰熊	hui xiong	100
-会意	hui yi	100
 回转	hui zhuan	100
 混池	hun chi	100
 混的入	hun de ru	100
@@ -2354,46 +2125,40 @@ sort: by_weight
 婚卡	hun ka	100
 浑南	hun nan	100
 混双	hun shuang	100
-混双决赛	hun shuang jue sai	100
-混双赛王楚钦	hun shuang sai wang chu qin	100
-混双王楚钦	hun shuang wang chu qin	100
-混双选手王楚钦	hun shuang xuan shou wang chu qin	100
-魂天帝	hun tian di	100
 昏头	hun tou	100
 混团	hun tuan	100
-混团世界杯	hun tuan shi jie bei	100
 婚宴	hun yan	100
 魂游	hun you	100
 混元	hun yuan	100
 货币	huo bi	100
 货币战争	huo bi zhan zheng	100
-货车司机	huo che si ji	100
 火车头	huo che tou	100
 火陈	huo chen	100
 火二	huo er	100
-霍尔果斯	huo er guo si	100
 火候	huo hou	100
+藿藿	huo huo	100
+霍家	huo jia	100
 活检	huo jian	100
 火箭	huo jian	100
 霍建华	huo jian hua	100
-火晶	huo jing	100
 活久久	huo jiu jiu	100
+火炉子	huo lu zi	100
+霍纳	huo na	100
 火炮	huo pao	100
+霍启刚	huo qi gang	100
 火麒麟	huo qi lin	100
 霍启山	huo qi shan	100
 活塞	huo sai	100
-活塞队	huo sai dui	100
-火山引擎	huo shan yin qing	100
-火烧云	huo shao yun	100
 火神	huo shen	100
 火旺	huo wang	100
-货物一线放开	huo wu yi xian fang kai	100
 火星	huo xing	100
 火影	huo ying	100
+霍英东	huo ying dong	100
 火影忍者	huo ying ren zhe	100
 火雨	huo yu	100
 火仔	huo zai	100
 火灾	huo zai	100
+霍震霆	huo zhen ting	100
 火种	huo zhong	100
 活珠子	huo zhu zi	100
 吉安	ji an	100
@@ -2401,7 +2166,7 @@ sort: by_weight
 挤爆	ji bao	100
 畸变	ji bian	100
 鸡脖	ji bo	100
-集成电路创业基金	ji cheng dian lu chuang ye ji jin	100
+几抽	ji chou	100
 基础班	ji chu ban	100
 鸡蛋仔	ji dan zai	100
 基德	ji de	100
@@ -2409,16 +2174,12 @@ sort: by_weight
 挤地铁	ji di tie	100
 基点	ji dian	100
 饥饿游戏	ji e you xi	100
-基恩特乔治	ji en te qiao zhi	100
 纪梵希	ji fan xi	100
 计费	ji fei	100
+积分榜	ji fen bang	100
 疾风	ji feng	100
 疾风劲草	ji feng jing cao	100
 基辅	ji fu	100
-基辅爆炸案	ji fu bao zha an	100
-基辅汽车爆炸案	ji fu qi che bao zha an	100
-基辅汽车炸弹	ji fu qi che zha dan	100
-济公	ji gong	100
 机关	ji guan	100
 极狐	ji hu	100
 饥荒	ji huang	100
@@ -2428,82 +2189,74 @@ sort: by_weight
 集结季	ji jie ji	100
 集锦	ji jin	100
 寂静岭	ji jing ling	100
+季军赛	ji jun sai	100
 季卡	ji ka	100
 即刻	ji ke	100
 极氪	ji ke	100
-吉坑隧道	ji keng sui dao	100
+机库	ji ku	100
 饥困	ji kun	100
 饥困荒野	ji kun huang ye	100
 吉利	ji li	100
+吉林省委	ji lin sheng wei	100
 纪录	ji lu	100
 纪律	ji lv	100
-寄卖	ji mai	100
 叽米	ji mi	100
 基米	ji mi	100
+几命	ji ming	100
 积木	ji mu	100
 济南市	ji nan shi	100
-济南rw侠俱乐部	ji nan R W xia ju le bu	100
-济南rw侠战队	ji nan R W xia zhan dui	100
 技能书	ji neng shu	100
 基尼奇	ji ni qi	100
 纪念币	ji nian bi	100
 纪念册	ji nian ce	100
 纪念钞	ji nian chao	100
+几年离索	ji nian li suo	100
 纪念日	ji nian ri	100
 济宁	ji ning	100
 奇偶	ji ou	100
 鸡排饭	ji pai fan	100
 疾跑	ji pao	100
 机器人	ji qi ren	100
-机器人宇树科技	ji qi ren yu shu ke ji	100
-机枪手	ji qiang shou	100
 击球	ji qiu	100
 计入	ji ru	100
 吉赛尔	ji sai er	100
 基石	ji shi	100
+积石山	ji shi shan	100
 及时行乐	ji shi xing le	100
 基数	ji shu	100
 计数器	ji shu qi	100
 疾速追杀	ji su zhui sha	100
 计算机	ji suan ji	100
-击退	ji tui	100
 机尾	ji wei	100
 机洗	ji xi	100
 鸡西	ji xi	100
 姬小满	ji xiao man	100
 吉星	ji xing	100
+积雪	ji xue	100
 积雪了	ji xue le	100
 鸡鸭	ji ya	100
-基扬特乔治	ji yang te qiao zhi	100
 吉伊	ji yi	100
 技艺	ji yi	100
+记忆队	ji yi dui	100
+记忆主	ji yi zhu	100
 集邮	ji you	100
 极禹	ji yu	100
 鲫鱼	ji yu	100
 济源	ji yuan	100
+即战力	ji zhan li	100
 记者	ji zhe	100
-极智赤兔	ji zhi chi tu	100
-极智赤兔推理引擎	ji zhi chi tu tui li yin qing	100
-极智赤兔引擎	ji zhi chi tu yin qing	100
 季中赛	ji zhong sai	100
 济州岛	ji zhou dao	100
-嘉宾张真源	jia bin zhang zhen yuan	100
+姬子	ji zi	100
 贾冰	jia bing	100
-加布	jia bu	100
 加补	jia bu	100
 假唱	jia chang	100
-甲醇动力滚装船	jia chun dong li gun zhuang chuan	100
-家电国补政策	jia dian guo bu zheng ce	100
-嘉鼎国际集团	jia ding guo ji ji tuan	100
 加多宝	jia duo bao	100
 加尔	jia er	100
 加福德	jia fu de	100
-贾哥	jia ge	100
-加更	jia geng	100
 架构	jia gou	100
 甲骨文	jia gu wen	100
 嘉豪	jia hao	100
-佳和	jia he	100
 佳佳	jia jia	100
 嫁金钗	jia jin chai	100
 甲亢哥	jia kang ge	100
@@ -2513,28 +2266,27 @@ sort: by_weight
 伽罗	jia luo	100
 加码	jia ma	100
 嘉米	jia mi	100
-加密货币	jia mi huo bi	100
 加冕	jia mian	100
 佳木斯	jia mu si	100
 加拿大	jia na da	100
-加拿大众议院	jia na da zhong yi yuan	100
-加纳智能电表项目	jia na zhi neng dian biao xiang mu	100
 贾乃亮	jia nai liang	100
 佳琪	jia qi	100
 嘉祺	jia qi	100
+架枪位	jia qiang wei	100
 嘉庆	jia qing	100
 嘉然	jia ran	100
+嘉人	jia ren	100
 家人们	jia ren men	100
 假赛	jia sai	100
+加沙	jia sha	100
+袈裟	jia sha	100
 假条	jia tiao	100
 家庭主妇	jia ting zhu fu	100
 嘉伟	jia wei	100
 嘉文	jia wen	100
 加戏	jia xi	100
 嘉祥	jia xiang	100
-嘉兴高新区	jia xing gao xin qu	100
 甲修	jia xiu	100
-夹雪	jia xue	100
 家宴	jia yan	100
 加页	jia ye	100
 加页手记	jia ye shou ji	100
@@ -2547,30 +2299,25 @@ sort: by_weight
 贾跃亭	jia yue ting	100
 甲子	jia zi	100
 检察院	jian cha yuan	100
-检查站	jian cha zhan	100
 见春天	jian chun tian	100
 健次	jian ci	100
 间谍	jian die	100
 鉴定	jian ding	100
-尖端半导体设备	jian duan ban dao ti she bei	100
 减肥针	jian fei zhen	100
 剑姬	jian ji	100
 剪辑师	jian ji shi	100
 蒹葭	jian jia	100
 健将	jian jiang	100
-尖叫男演员	jian jiao nan yan yuan	100
-尖叫之夜	jian jiao zhi ye	100
 健康系统	jian kang xi tong	100
 监考	jian kao	100
 剑来	jian lai	100
-监利	jian li	100
 健力宝	jian li bao	100
 剑灵	jian ling	100
 剪毛	jian mao	100
 见面会	jian mian hui	100
 剑魔	jian mo	100
 艰难	jian nan	100
-柬埔寨警方	jian pu zhai jing fang	100
+剑南春	jian nan chun	100
 健全	jian quan	100
 坚守	jian shou	100
 简隋林	jian sui lin	100
@@ -2583,33 +2330,30 @@ sort: by_weight
 简中	jian zhong	100
 奖杯	jiang bei	100
 姜饼人	jiang bing ren	100
-蒋敦豪	jiang dun hao	100
 江汉路	jiang han lu	100
-江河	jiang he	100
-江淮	jiang huai	100
 降级	jiang ji	100
 姜姜	jiang jiang	100
 蒋介石	jiang jie shi	100
 讲解石	jiang jie shi	100
+降临者	jiang lin zhe	100
 江宁	jiang ning	100
 奖牌	jiang pai	100
-江秋	jiang qiu	100
 僵尸	jiang shi	100
-江团	jiang tuan	100
-姜文	jiang wen	100
-江西省委常委	jiang xi sheng wei chang wei	100
+江苏	jiang su	100
+江苏卫视	jiang su wei shi	100
+江滩	jiang tan	100
+姜添	jiang tian	100
+蒋文旭	jiang wen xu	100
+江西	jiang xi	100
 奖项	jiang xiang	100
-蒋欣	jiang xin	100
 将星	jiang xing	100
-江晏	jiang yan	100
 江阴	jiang yin	100
 降雨	jiang yu	100
-蒋芸	jiang yun	100
 江浙沪	jiang zhe hu	100
-江中	jiang zhong	100
 教导	jiao dao	100
 焦点访谈	jiao dian fang tan	100
 教父	jiao fu	100
+交割日	jiao ge ri	100
 叫花子	jiao hua zi	100
 交货	jiao huo	100
 椒江	jiao jiang	100
@@ -2619,61 +2363,52 @@ sort: by_weight
 教母	jiao mu	100
 胶黏	jiao nian	100
 胶枪	jiao qiang	100
+椒丘	jiao qiu	100
 椒人	jiao ren	100
-教师节	jiao shi jie	100
 教师资格证	jiao shi zi ge zheng	100
 教书	jiao shu	100
-交通卡	jiao tong ka	100
 交通事故	jiao tong shi gu	100
 教务处	jiao wu chu	100
 骄阳	jiao yang	100
-教育部	jiao yu bu	100
 焦灼	jiao zhuo	100
 教资	jiao zi	100
-教资面试	jiao zi mian shi	100
 焦作	jiao zuo	100
 街霸	jie ba	100
 洁白	jie bai	100
 结伴	jie ban	100
 接班人	jie ban ren	100
+结冰	jie bing	100
 结城理	jie cheng li	100
 捷达	jie da	100
 皆大欢喜	jie da huan xi	100
 捷德	jie de	100
 借读	jie du	100
 解放军	jie fang jun	100
-杰弗里冈拉克	jie fu li gang la ke	100
-结构性财政赤字	jie gou xing cai zheng chi zi	100
 接轨	jie gui	100
 结婚照	jie hun zhao	100
 接机	jie ji	100
 解解	jie jie	100
+桀桀桀桀	jie jie jie jie	100
 解禁	jie jin	100
-接近终点	jie jin zhong dian	100
+洁净	jie jing	100
 杰克逊	jie ke xun	100
 杰伦	jie lun	100
 杰洛特	jie luo te	100
-解码器	jie ma qi	100
 结盟	jie meng	100
-结膜炎	jie mo yan	100
 节目组	jie mu zu	100
 杰尼	jie ni	100
-捷尼赛思	jie ni sai si	100
 节日	jie ri	100
-捷荣	jie rong	100
+节日快乐	jie ri kuai le	100
 洁柔	jie rou	100
 杰森	jie sen	100
 碣石	jie shi	100
-街市	jie shi	100
 杰士邦	jie shi bang	100
 解说	jie shuo	100
 杰斯	jie si	100
-嗟叹	jie tan	100
 皆叹	jie tan	100
 解体	jie ti	100
 借条	jie tiao	100
 捷途	jie tu	100
-揭西	jie xi	100
 介休	jie xiu	100
 戒严	jie yan	100
 揭阳	jie yang	100
@@ -2684,7 +2419,6 @@ sort: by_weight
 进场	jin chang	100
 金晨	jin chen	100
 晋城	jin cheng	100
-金诚信开拓者公司	jin cheng xin kai tuo zhe gong si	100
 金弹	jin dan	100
 金道勋	jin dao xun	100
 金店	jin dian	100
@@ -2693,64 +2427,56 @@ sort: by_weight
 金哥	jin ge	100
 金箍	jin gu	100
 金箍棒	jin gu bang	100
-金海湖	jin hai hu	100
+金桂	jin gui	100
 今何在	jin he zai	100
 金湖	jin hu	100
 金华	jin hua	100
 金花	jin hua	100
 金黄	jin huang	100
-锦皇	jin huang	100
-金徽酒	jin hui jiu	100
 晋级	jin ji	100
-晋级四强	jin ji si qiang	100
 金箭	jin jian	100
 进决赛	jin jue sai	100
 禁考	jin kao	100
 进考场了	jin kao chang le	100
+金科股份	jin ke gu fen	100
 金克丝	jin ke si	100
 金克斯	jin ke si	100
 近况	jin kuang	100
+金灵	jin ling	100
 金马	jin ma	100
 今麦郎	jin mai lang	100
 金门	jin men	100
 进面	jin mian	100
+禁灭	jin mie	100
 筋膜	jin mo	100
-金磨坊	jin mo fang	100
 金南俊	jin nan jun	100
+劲牌	jin pai	100
 金苹果	jin ping guo	100
 锦旗	jin qi	100
-金麒麟奖	jin qi lin jiang	100
-金枪客	jin qiang ke	100
 进球	jin qiu	100
 金球	jin qiu	100
-金秋	jin qiu	100
 今日份	jin ri fen	100
-金洒	jin sa	100
 金色	jin se	100
 锦瑟	jin se	100
 金身	jin shen	100
-今世缘	jin shi yuan	100
-金手镯	jin shou zhuo	100
 金水	jin shui	100
-金丝绒细闪黑西装	jin si rong xi shan hei xi zhuang	100
+金孙	jin sun	100
 金泰亨	jin tai heng	100
 金太阳	jin tai yang	100
 今天是太阳雨	jin tian shi tai yang yu	100
 今天周五	jin tian zhou wu	100
+今天周一	jin tian zhou yi	100
 金条	jin tiao	100
 津贴	jin tie	100
 仅退款	jin tui kuan	100
 近卫	jin wei	100
-金伟	jin wei	100
 金弦	jin xian	100
 金项链	jin xiang lian	100
 尽孝	jin xiao	100
 金星	jin xing	100
-金摇杆	jin yao gan	100
 金鹰	jin ying	100
+禁娱	jin yu	100
 进站	jin zhan	100
-金智秀	jin zhi xiu	100
-金枝欲孽	jin zhi yu nie	100
 锦州	jin zhou	100
 金珠	jin zhu	100
 金主训	jin zhu xun	100
@@ -2758,11 +2484,9 @@ sort: by_weight
 劲装	jin zhuang	100
 金镯子	jin zhuo zi	100
 敬爱	jing ai	100
-靖安	jing an	100
 警报	jing bao	100
 井柏然	jing bo ran	100
 精彩	jing cai	100
-精测	jing ce	100
 警车	jing che	100
 精粹	jing cui	100
 景德镇	jing de zhen	100
@@ -2770,27 +2494,24 @@ sort: by_weight
 京东	jing dong	100
 精度	jing du	100
 警方	jing fang	100
-警方回应	jing fang hui ying	100
 静海	jing hai	100
 精华二	jing hua er	100
-经济基础	jing ji ji chu	100
-经济师	jing ji shi	100
-警家	jing jia	100
 镜匠	jing jiang	100
 京介	jing jie	100
 荆芥	jing jie	100
+警戒线	jing jie xian	100
 京津冀	jing jin ji	100
 京剧	jing ju	100
-京考	jing kao	100
 镜牢	jing lao	100
 惊雷	jing lei	100
 敬礼	jing li	100
 精灵球	jing ling qiu	100
 精灵王	jing ling wang	100
+镜流	jing liu	100
 荆门	jing men	100
 精密	jing mi	100
-静谧	jing mi	100
 竞男	jing nan	100
+静宁	jing ning	100
 晶石	jing shi	100
 景甜	jing tian	100
 靖西	jing xi	100
@@ -2802,15 +2523,14 @@ sort: by_weight
 鲸鱼	jing yu	100
 鲸鱼娘	jing yu niang	100
 景元	jing yuan	100
-晶圆级封测	jing yuan ji feng ce	100
+靖远	jing yuan	100
+警钟	jing zhong	100
+警钟长鸣	jing zhong chang ming	100
 荆州	jing zhou	100
-竞逐	jing zhu	100
-囧蛋	jiong dan	100
+囧次元	jiong ci yuan	100
 久安	jiu an	100
 九安	jiu an	100
-九安医疗	jiu an yi liao	100
 九成美	jiu cheng mei	100
-九重紫	jiu chong zi	100
 酒鬼酒	jiu gui jiu	100
 酒鬼女神	jiu gui nv shen	100
 酒红色	jiu hong se	100
@@ -2818,6 +2538,7 @@ sort: by_weight
 九九	jiu jiu	100
 久酷	jiu ku	100
 久留美	jiu liu mei	100
+玖隆茂	jiu long mao	100
 九龙坡	jiu long po	100
 九门	jiu men	100
 九年级	jiu nian ji	100
@@ -2831,85 +2552,66 @@ sort: by_weight
 就绪	jiu xu	100
 九阳	jiu yang	100
 九月底	jiu yue di	100
+救灾	jiu zai	100
 九寨沟	jiu zhai gou	100
 剧版	ju ban	100
-剧版十日终焉	ju ban shi ri zhong yan	100
 聚宝盆	ju bao pen	100
 举杯	ju bei	100
-聚财	ju cai	100
 剧查查	ju cha cha	100
-剧查查之夜	ju cha cha zhi ye	100
-剧查查之夜盛典	ju cha cha zhi ye sheng dian	100
 剧场版	ju chang ban	100
-橘福福	ju fu fu	100
+剧好看	ju hao kan	100
 聚合	ju he	100
-聚合聚变公司	ju he ju bian gong si	100
-聚合聚变计划	ju he ju bian ji hua	100
-聚合物固态电解质	ju he wu gu tai dian jie zhi	100
-聚合物基固态电池	ju he wu ji gu tai dian chi	100
-巨宏嘉网络	ju hong jia wang luo	100
-菊花梨	ju hua li	100
-剧集十日终焉	ju ji shi ri zhong yan	100
+居家	ju jia	100
 鞠婧祎	ju jing yi	100
 巨浪	ju lang	100
 局里	ju li	100
-聚利宝控股	ju li bao kong gu	100
 剧烈	ju lie	100
 剧烈运动	ju lie yun dong	100
 橘猫	ju mao	100
 局面	ju mian	100
 巨魔	ju mo	100
 巨幕	ju mu	100
-具身智能产业大会	ju shen zhi neng chan ye da hui	100
-具身智能产业集群	ju shen zhi neng chan ye ji qun	100
 剧诗	ju shi	100
 局势	ju shi	100
-巨石	ju shi	100
-巨石生物制药	ju shi sheng wu zhi yao	100
-巨腾国际控股	ju teng guo ji kong gu	100
-剧王	ju wang	100
 莒县	ju xian	100
 剧宣	ju xuan	100
 剧院	ju yuan	100
-枸橼酸泽普拉生片	ju yuan suan ze pu la sheng pian	100
 锯子	ju zi	100
 剧组	ju zu	100
 决策	jue ce	100
 决定	jue ding	100
 决斗场	jue dou chang	100
+决斗者	jue dou zhe	100
 绝活	jue huo	100
 绝技	jue ji	100
+绝迹	jue ji	100
 掘金	jue jin	100
 绝境	jue jing	100
-绝命毒师	jue ming du shi	100
-绝平	jue ping	100
 绝区	jue qu	100
 绝区零	jue qu ling	100
 决赛	jue sai	100
 绝色	jue se	100
+角色池	jue se chi	100
 绝杀	jue sha	100
 决胜局	jue sheng ju	100
 爵士	jue shi	100
-爵士乔治	jue shi qiao zhi	100
-绝世唐门	jue shi tang men	100
 爵士乐	jue shi yue	100
 觉醒	jue xing	100
+绝缘体	jue yuan ti	100
 军八	jun ba	100
 军队	jun dui	100
+军队文职	jun dui wen zhi	100
 军费	jun fei	100
 均分	jun fen	100
-君乐宝	jun le bao	100
-骏良	jun liang	100
 军事	jun shi	100
-军事申根机制	jun shi shen gen ji zhi	100
 军需	jun xu	100
 军训	jun xun	100
 卡包	ka bao	100
 卡背	ka bei	100
+卡蓓诺洗发水	ka bei nuo xi fa shui	100
 卡比	ka bi	100
 卡表	ka biao	100
 卡册	ka ce	100
-卡达	ka da	100
 卡戴珊	ka dai shan	100
 卡俄斯	ka e si	100
 卡尔	ka er	100
@@ -2920,12 +2622,13 @@ sort: by_weight
 卡姐	ka jie	100
 卡卡	ka ka	100
 卡卡罗	ka ka luo	100
+咔咔鸟	ka ka niao	100
 卡卡西	ka ka xi	100
 卡拉赞	ka la zan	100
-卡鲁索	ka lu suo	100
+卡莱特	ka lai te	100
+卡利亚里	ka li ya li	100
 卡洛斯	ka luo si	100
 卡妈	ka ma	100
-卡马尔达ac米兰	ka ma er da A C mi lan	100
 卡门	ka men	100
 卡缪	ka miu	100
 卡尼	ka ni	100
@@ -2940,8 +2643,8 @@ sort: by_weight
 卡西米尔	ka xi mi er	100
 卡宴	ka yan	100
 卡姿兰	ka zi lan	100
-楷贝电子科技	kai bei dian zi ke ji	100
 开场	kai chang	100
+开抽	kai chou	100
 凯迪拉克	kai di la ke	100
 开端	kai duan	100
 凯恩	kai en	100
@@ -2955,15 +2658,14 @@ sort: by_weight
 凯乐石	kai le shi	100
 凯莉	kai li	100
 凯里	kai li	100
-凯美	kai mei	100
 开门红	kai men hong	100
 开门战	kai men zhan	100
 凯南	kai nan	100
 开球	kai qiu	100
-凯塞多	kai sai duo	100
+凯瑞亚	kai rui ya	100
+开赛点	kai sai dian	100
 开塞露	kai sai lu	100
 凯瑟琳	kai se lin	100
-开兔	kai tu	100
 开团	kai tuan	100
 开拓	kai tuo	100
 开拓者	kai tuo zhe	100
@@ -2972,7 +2674,6 @@ sort: by_weight
 开心果	kai xin guo	100
 开业时	kai ye shi	100
 开夜市	kai ye shi	100
-凯伊	kai yi	100
 看红果	kan hong guo	100
 看前瞻	kan qian zhan	100
 坎瑞亚	kan rui ya	100
@@ -2980,7 +2681,6 @@ sort: by_weight
 看数据	kan shu ju	100
 勘探	kan tan	100
 勘探员	kan tan yuan	100
-康安利丰集团	kang an li feng ji tuan	100
 抗打	kang da	100
 康定	kang ding	100
 亢奋	kang fen	100
@@ -2995,6 +2695,7 @@ sort: by_weight
 康熙	kang xi	100
 抗压	kang ya	100
 抗战	kang zhan	100
+抗震	kang zhen	100
 烤肠	kao chang	100
 考场	kao chang	100
 考点	kao dian	100
@@ -3003,33 +2704,28 @@ sort: by_weight
 考量	kao liang	100
 烤全羊	kao quan yang	100
 考文垂	kao wen chui	100
-考研成绩	kao yan cheng ji	100
+考沃德	kao wo de	100
 科比	ke bi	100
 客场	ke chang	100
 科创	ke chuang	100
 科创半导体	ke chuang ban dao ti	100
 课次	ke ci	100
-柯达	ke da	100
-客单价	ke dan jia	100
 蝌蚪	ke dou	100
 科二	ke er	100
 克尔白	ke er bai	100
-柯尔特	ke er te	100
 客观	ke guan	100
 客观题	ke guan ti	100
 客户端	ke hu duan	100
 可滑	ke hua	100
-科技馆	ke ji guan	100
 科举	ke ju	100
 可口可乐	ke kou ke le	100
 可酷伯	ke ku bo	100
-克拉蕾	ke la lei	100
 克莱	ke lai	100
 克莱尔	ke lai er	100
 克莱门莎	ke lai men sha	100
-科莱特克雷斯	ke lai te ke lei si	100
 克里斯	ke li si	100
 克烈	ke lie	100
+可灵	ke ling	100
 可灵ai	ke ling A I	100
 可隆	ke long	100
 科隆	ke long	100
@@ -3042,15 +2738,10 @@ sort: by_weight
 科三	ke san	100
 刻世命	ke shi ming	100
 可颂猫	ke song mao	100
-科推	ke tui	100
 科维奇	ke wei qi	100
-科兴生物制药	ke xing sheng wu zhi yao	100
-科学技术协会	ke xue ji shu xie hui	100
 科研	ke yan	100
 科一	ke yi	100
 肯德基	ken de ji	100
-肯恰那	ken qia na	100
-空仓	kong cang	100
 空大	kong da	100
 空洞骑士	kong dong qi shi	100
 控分	kong fen	100
@@ -3061,23 +2752,16 @@ sort: by_weight
 空间站	kong jian zhan	100
 空军	kong jun	100
 空刻	kong ke	100
-空壳类icp	kong ke lei I C P	100
-空壳icp主体	kong ke I C P zhu ti	100
 空空儿	kong kong er	100
+恐狼	kong lang	100
 孔明	kong ming	100
 空气能	kong qi neng	100
 空枪	kong qiang	100
 孔萨	kong sa	100
 空投	kong tou	100
-控卫瓦格勒	kong wei wa ge le	100
-空袭萨那大学	kong xi sa na da xue	100
 空弦	kong xian	100
-孔雪儿	kong xue er	100
-孔艳	kong yan	100
 孔子	kong zi	100
 空子	kong zi	100
-口袋云台相机	kou dai yun tai xiang ji	100
-口令码	kou ling ma	100
 库车	ku che	100
 库迪	ku di	100
 酷儿	ku er	100
@@ -3087,16 +2771,12 @@ sort: by_weight
 库里	ku li	100
 库洛	ku luo	100
 库洛米	ku luo mi	100
-库洛姆	ku luo mu	100
 库尼亚	ku ni ya	100
-酷芯港股	ku xin gang gu	100
-酷芯孖展	ku xin ma zhan	100
 苦主	ku zhu	100
-夸戳	kua chuo	100
 跨代	kua dai	100
 跨境	kua jing	100
 跨年场	kua nian chang	100
-跨月	kua yue	100
+跨年夜车票	kua nian ye che piao	100
 快船	kuai chuan	100
 会计	kuai ji	100
 会稽山	kuai ji shan	100
@@ -3110,28 +2790,23 @@ sort: by_weight
 狂徒末路	kuang tu mo lu	100
 狂妄	kuang wang	100
 匡威	kuang wei	100
-狂想之城	kuang xiang zhi cheng	100
 亏麻	kui ma	100
 亏麻了	kui ma le	100
 奎桑提	kui sang ti	100
-奎爷	kui ye	100
 亏贼	kui zei	100
 昆山	kun shan	100
-昆图斯	kun tu si	100
 扩大	kuo da	100
 扩容	kuo rong	100
 扩招	kuo zhao	100
 阔直板	kuo zhi ban	100
 辣堡	la bao	100
 拉扯	la che	100
-拉丁舞赛	la ding wu sai	100
 拉菲	la fei	100
 拉夫	la fu	100
 拉夫罗夫	la fu luo fu	100
+拉哥	la ge	100
 拉狗	la gou	100
-拉科	la ke	100
 拉克丝	la ke si	100
-拉明卡马拉	la ming ka ma la	100
 拉莫斯	la mo si	100
 拉姆	la mu	100
 拉普兰德	la pu lan de	100
@@ -3139,41 +2814,39 @@ sort: by_weight
 拉瑞安	la rui an	100
 拉萨	la sa	100
 拉塞尔	la sai er	100
-拉特	la te	100
-拉瓦萨	la wa sa	100
 拉椅子	la yi zi	100
-莱比锡	lai bi xi	100
+来财来财	lai cai lai cai	100
 来打瓦	lai da wa	100
 徕卡	lai ka	100
 莱莱	lai lai	100
 来临	lai lin	100
-来那帕韦片剂	lai na pa wei pian ji	100
+莱欧	lai ou	100
 来时路	lai shi lu	100
 赖斯	lai si	100
 莱塔尼亚	lai ta ni ya	100
-赖伟明	lai wei ming	100
+莱万特	lai wan te	100
 莱西	lai xi	100
 莱西奥	lai xi ao	100
+莱伊拉	lai yi la	100
+莱依拉	lai yi la	100
+莱茵多特	lai yin duo te	100
 来战	lai zhan	100
 莱州	lai zhou	100
-来自胶卷的旅客	lai zi jiao juan de lv ke	100
 蓝桉	lan an	100
 篮板	lan ban	100
 兰博	lan bo	100
 兰博基尼	lan bo ji ni	100
+蓝底白字	lan di bai zi	100
 蓝毒兽	lan du shou	100
 蓝盾	lan dun	100
-兰多	lan duo	100
+烂番茄	lan fan qie	100
 蓝光	lan guang	100
 兰考	lan kao	100
-蓝莲花	lan lian hua	100
 兰陵	lan ling	100
 兰陵王	lan ling wang	100
 蓝皮	lan pi	100
-烂奇迹	lan qi ji	100
+烂片	lan pian	100
 篮球	lan qiu	100
-篮球队	lan qiu dui	100
-篮球运动员陶汉林	lan qiu yun dong yuan tao han lin	100
 蓝仁	lan ren	100
 烂肉	lan rou	100
 蓝色星原	lan se xing yuan	100
@@ -3181,13 +2854,13 @@ sort: by_weight
 岚图	lan tu	100
 篮网	lan wang	100
 兰溪	lan xi	100
-蓝溪镇	lan xi zhen	100
 兰香	lan xiang	100
 兰香如故	lan xiang ru gu	100
 兰香子	lan xiang zi	100
 蓝原	lan yuan	100
 揽月	lan yue	100
 蓝月亮	lan yue liang	100
+兰州	lan zhou	100
 篮子	lan zi	100
 蓝钻	lan zuan	100
 狼堡	lang bao	100
@@ -3195,17 +2868,18 @@ sort: by_weight
 狼队	lang dui	100
 狼狗	lang gou	100
 朗朗	lang lang	100
+狼末	lang mo	100
+朗姆	lang mu	100
 狼母	lang mu	100
 浪琴	lang qin	100
 狼人杀	lang ren sha	100
-浪莎	lang sha	100
 朗斯	lang si	100
 狼影	lang ying	100
-阆中	lang zhong	100
 狼尊	lang zun	100
 老爹站	lao die zhan	100
-劳菲	lao fei	100
+劳动所得	lao dong suo de	100
 老凤祥	lao feng xiang	100
+牢记	lao ji	100
 老己	lao ji	100
 老将	lao jiang	100
 老君山	lao jun shan	100
@@ -3215,22 +2889,17 @@ sort: by_weight
 劳累	lao lei	100
 劳力士	lao li shi	100
 老尼	lao ni	100
-老千	lao qian	100
 崂山	lao shan	100
 老手机	lao shou ji	100
 劳斯莱斯	lao si lai si	100
 老特	lao te	100
-老特拉福德	lao te la fu de	100
 老天师	lao tian shi	100
-老乡杯	lao xiang bei	100
 乐不乐	le bu le	100
-勒布伦	le bu lun	100
 乐高	le gao	100
-乐华经纪	le hua jing ji	100
 乐扣	le kou	100
-乐普心泰医疗科技	le pu xin tai yi liao ke ji	100
 乐山	le shan	100
 勒索	le suo	100
+乐元素	le yuan su	100
 雷暴	lei bao	100
 累抽	lei chou	100
 类魂	lei hun	100
@@ -3239,14 +2908,12 @@ sort: by_weight
 蕾米	lei mi	100
 泪目	lei mu	100
 雷鸟	lei niao	100
-雷鸟创新计划	lei niao chuang xin ji hua	100
-雷鸟ioai眼镜	lei niao I O A I yan jing	100
 泪桥	lei qiao	100
 镭射票	lei she piao	100
 镭射眼	lei she yan	100
 雷神	lei shen	100
-雷速	lei su	100
 雷霆	lei ting	100
+雷霆特工队	lei ting te gong dui	100
 雷州	lei zhou	100
 雷子	lei zi	100
 雷总	lei zong	100
@@ -3254,56 +2921,44 @@ sort: by_weight
 冷的要死	leng de yao si	100
 棱镜	leng jing	100
 棱镜球	leng jing qiu	100
-冷空调	leng kong tiao	100
 冷笑话	leng xiao hua	100
 里昂	li ang	100
 里奥	li ao	100
 李白	li bai	100
 丽贝卡	li bei ka	100
 李斌	li bin	100
-里布	li bu	100
 李晨	li chen	100
-李成钢	li cheng gang	100
 利川	li chuan	100
+里德	li de	100
+李芳	li fang	100
 李飞	li fei	100
-李飞飞	li fei fei	100
-李峰	li feng	100
-丽芙	li fu	100
+黎风	li feng	100
 礼根	li gen	100
 立功	li gong	100
 李昊	li hao	100
-李河民	li he min	100
 李宏毅	li hong yi	100
 狸花猫	li hua mao	100
-利华益集团	li hua yi ji tuan	100
 李火旺	li huo wang	100
-李家超	li jia chao	100
 李嘉诚	li jia cheng	100
 李佳琦	li jia qi	100
-李佳琪	li jia qi	100
 李嘉欣	li jia xin	100
 李佳怡	li jia yi	100
 李健	li jian	100
 立减金	li jian jin	100
 丽江	li jiang	100
-历届	li jie	100
 礼金	li jin	100
-李克杰	li ke jie	100
 利空落地	li kong luo di	100
-李兰迪	li lan di	100
+锂矿	li kuang	100
 李李	li li	100
 莉莉	li li	100
 黎黎	li li	100
-莉莉姆	li li mu	100
-李连杰	li lian jie	100
-黎曼	li man	100
 黎曼猜想	li man cai xiang	100
+李梅	li mei	100
 黎明	li ming	100
 黎明行者	li ming xing zhe	100
 历娜	li na	100
 厉娜	li na	100
 礼拿	li na	100
-李乃文	li nai wen	100
 莉奈娅	li nai ya	100
 李宁	li ning	100
 利欧	li ou	100
@@ -3316,40 +2971,40 @@ sort: by_weight
 李荣浩	li rong hao	100
 黎深	li shen	100
 历史记录	li shi ji lu	100
-李叔	li shu	100
 丽水	li shui	100
 离思赋	li si fu	100
 荔湾	li wan	100
-荔湾湖	li wan hu	100
+李薇	li wei	100
 利维坦	li wei tan	100
 礼温	li wen	100
-李文峰	li wen feng	100
-利文斯顿	li wen si dun	100
-李文耀	li wen yao	100
 梨涡	li wo	100
+利物浦	li wu pu	100
 李现	li xian	100
 李想	li xiang	100
 理想	li xiang	100
-理想高阶辅助驾驶	li xiang gao jie fu zhu jia shi	100
 理想汽车	li xiang qi che	100
 李小璐	li xiao lu	100
 李霄鹏	li xiao peng	100
 利辛	li xin	100
 梨形	li xing	100
+砺行修远	li xing xiu yuan	100
 李雅	li ya	100
-利雅得王国大厦	li ya de wang guo da sha	100
-利雅得王国中心	li ya de wang guo zhong xin	100
+利雅得	li ya de	100
+利雅得胜利	li ya de sheng li	100
+里亚尔	li ya er	100
 李岩	li yan	100
 李一桐	li yi tong	100
 李艺彤	li yi tong	100
-李英辉	li ying hui	100
 李宇春	li yu chun	100
 李煜东	li yu dong	100
 李沅禧	li yuan xi	100
 璃月	li yue	100
-李昀锐	li yun rui	100
+李在明	li zai ming	100
+礼赞锦绣山河	li zan jin xiu shan he	100
 李泽言	li ze yan	100
 礼赠	li zeng	100
+李哲	li zhe	100
+李钟硕	li zhong shuo	100
 立住	li zhu	100
 立柱	li zhu	100
 礼装	li zhuang	100
@@ -3362,34 +3017,35 @@ sort: by_weight
 连读	lian du	100
 连根拔起	lian gen ba qi	100
 联合国	lian he guo	100
-联合国新闻特派员	lian he guo xin wen te pai yuan	100
+联合国维和部队	lian he guo wei he bu dui	100
 炼化	lian hua	100
 莲花古城	lian hua gu cheng	100
 莲花楼	lian hua lou	100
 廉江	lian jiang	100
 炼金	lian jin	100
+连金	lian jin	100
 联络	lian luo	100
 联盟	lian meng	100
+联名	lian ming	100
+联名杯	lian ming bei	100
 恋人	lian ren	100
 涟水	lian shui	100
 连天	lian tian	100
-联网车辆安全法案	lian wang che liang an quan fa an	100
-联网核查	lian wang he cha	100
-联网汽车安全法案	lian wang qi che an quan fa an	100
+连歪	lian wai	100
 联想	lian xiang	100
 连携	lian xie	100
 连携技	lian xie ji	100
 连赢	lian ying	100
 恋与深空	lian yu shen kong	100
 恋与制作人	lian yu zhi zuo ren	100
+涟源	lian yuan	100
 连云港	lian yun gang	100
 恋综	lian zong	100
 量产	liang chan	100
 梁朝伟	liang chao wei	100
+良辰	liang chen	100
 良方	liang fang	100
 亮光	liang guang	100
-凉哈皮	liang ha pi	100
-梁汉文	liang han wen	100
 量级	liang ji	100
 亮剑	liang jian	100
 梁杰财	liang jie cai	100
@@ -3399,25 +3055,18 @@ sort: by_weight
 两门	liang men	100
 亮面	liang mian	100
 梁其伟	liang qi wei	100
-两球	liang qiu	100
 凉山	liang shan	100
-粮食二十三连丰	liang shi er shi san lian feng	100
+梁圣	liang sheng	100
 两碗饭	liang wan fan	100
 两晚上	liang wan shang	100
 梁王	liang wang	100
-梁伟铿	liang wei keng	100
-梁伟铿王昶	liang wei keng wang chang	100
-梁伟铿王昶组合	liang wei keng wang chang zu he	100
 亮眼	liang yan	100
-梁咏琪	liang yong qi	100
 凉州	liang zhou	100
 量子	liang zi	100
 量子科技	liang zi ke ji	100
-量子密钥分发能力	liang zi mi yue fen fa neng li	100
-量子增强成像	liang zi zeng qiang cheng xiang	100
 聊城	liao cheng	100
-辽阔	liao kuo	100
-辽宁男篮	liao ning nan lan	100
+辽宁	liao ning	100
+辽宁本钢	liao ning ben gang	100
 獠犬	liao quan	100
 辽阳	liao yang	100
 疗愈	liao yu	100
@@ -3426,17 +3075,19 @@ sort: by_weight
 烈娜塔	lie na ta	100
 列气	lie qi	100
 劣势	lie shi	100
+裂石	lie shi	100
 猎鹰	lie ying	100
 临安	lin an	100
 林北	lin bei	100
 临场	lin chang	100
+林场	lin chang	100
 林晨	lin chen	100
-临川	lin chuan	100
 林黛玉	lin dai yu	100
 林丹	lin dan	100
 林动	lin dong	100
 临汾	lin fen	100
 临港	lin gang	100
+林更新	lin geng xin	100
 临海	lin hai	100
 林俊杰	lin jun jie	100
 林里	lin li	100
@@ -3444,87 +3095,76 @@ sort: by_weight
 琳奈	lin nai	100
 临平	lin ping	100
 临清	lin qing	100
-临时拨款法案	lin shi bo kuan fa an	100
 林诗栋	lin shi dong	100
 林树	lin shu	100
-临潼	lin tong	100
 林夕	lin xi	100
 林一	lin yi	100
 林忆莲	lin yi lian	100
 林宥嘉	lin you jia	100
-林允	lin yun	100
 林昀儒	lin yun ru	100
-林昀儒郑怡静组合	lin yun ru zheng yi jing zu he	100
 林芝	lin zhi	100
 林州	lin zhou	100
-灵超	ling chao	100
 陵城	ling cheng	100
 领地试炼	ling di shi lian	100
-零点场	ling dian chang	100
 灵动岛	ling dong dao	100
 灵儿	ling er	100
 零封	ling feng	100
-凌赫	ling he	100
 灵魂冲击	ling hun chong ji	100
 灵活就业	ling huo jiu ye	100
 领奖	ling jiang	100
 领克	ling ke	100
 玲玲	ling ling	100
 灵笼	ling long	100
+零命	ling ming	100
 零跑	ling pao	100
-零钱包	ling qian bao	100
 零钱通	ling qian tong	100
 灵巧	ling qiao	100
 领券	ling quan	100
+灵砂	ling sha	100
 零食有鸣	ling shi you ming	100
 陵水	ling shui	100
 领土	ling tu	100
-聆音	ling yin	100
-凌源	ling yuan	100
 凌越	ling yue	100
-凌云峰	ling yun feng	100
 刘邦	liu bang	100
-溜冰场	liu bing chang	100
 刘畅	liu chang	100
-刘琛	liu chen	100
-刘冲	liu chong	100
+刘楚昕	liu chu xin	100
 刘德华	liu de hua	100
 刘丁硕	liu ding shuo	100
+流放之路	liu fang zhi lu	100
 六格	liu ge	100
 刘海	liu hai	100
 刘浩存	liu hao cun	100
 六合彩	liu he cai	100
 柳河岚	liu he lan	100
 刘欢	liu huan	100
+刘徽	liu hui	100
 六极	liu ji	100
 六级	liu ji	100
 六级考试	liu ji kao shi	100
 六级了	liu ji le	100
 六级听力	liu ji ting li	100
 六级作文	liu ji zuo wen	100
+六坤	liu kun	100
 流浪地球	liu lang di qiu	100
-刘李	liu li	100
 刘力扬	liu li yang	100
 溜溜梅	liu liu mei	100
 六命	liu ming	100
-刘念	liu nian	100
 六盘水	liu pan shui	100
 刘培强	liu pei qiang	100
-刘倩	liu qian	100
-刘瑞	liu rui	100
-刘若英	liu ruo ying	100
+刘琦	liu qi	100
 刘禅	liu shan	100
 六神	liu shen	100
-留声机	liu sheng ji	100
 刘诗诗	liu shi shi	100
 刘思慕	liu si mu	100
 刘宪华	liu xian hua	100
 刘翔	liu xiang	100
+柳巷	liu xiang	100
 留校察看	liu xiao cha kan	100
 刘晓燕	liu xiao yan	100
 六星	liu xing	100
 刘星	liu xing	100
 流星	liu xing	100
+流星雨	liu xing yu	100
 刘秀	liu xiu	100
 刘旭东	liu xu dong	100
 柳岩	liu yan	100
@@ -3536,14 +3176,13 @@ sort: by_weight
 流萤	liu ying	100
 刘宇	liu yu	100
 刘宇宁	liu yu ning	100
+刘铮亮	liu zheng liang	100
 柳智敏	liu zhi min	100
-柳宗元	liu zong yuan	100
 流走了	liu zou le	100
 龙餐馆	long can guan	100
 龙丹	long dan	100
 龙飞	long fei	100
 龙魂	long hun	100
-龙江航空	long jiang hang kong	100
 龙晶	long jing	100
 龙卷风	long juan feng	100
 龙珏	long jue	100
@@ -3553,62 +3192,59 @@ sort: by_weight
 龙文	long wen	100
 陇西	long xi	100
 龙岩	long yan	100
-龙鱼	long yu	100
 龙珠	long zhu	100
 娄底	lou di	100
 六安	lu an	100
 路霸	lu ba	100
-鲁班奖	lu ban jiang	100
 卢本伟	lu ben wei	100
 鲁比奥	lu bi ao	100
 鲁大	lu da	100
+鹿岛鹿角	lu dao lu jiao	100
 路灯	lu deng	100
-泸定	lu ding	100
 路段	lu duan	100
 鹿哥	lu ge	100
 卢广仲	lu guang zhong	100
 鹿晗	lu han	100
 路虎	lu hu	100
-陆基常规弹道导弹	lu ji chang gui dan dao dao dan	100
-陆家村	lu jia cun	100
+炉火	lu huo	100
+庐江	lu jiang	100
 鹿角	lu jiao	100
 卢卡	lu ka	100
 卢克肖	lu ke xiao	100
+陆玲珑	lu ling long	100
 橹橹	lu lu	100
 露露	lu lu	100
 璐璐卡	lu lu ka	100
+路面	lu mian	100
 橹穆	lu mu	100
-鲁尼	lu ni	100
 禄劝	lu quan	100
 炉石传说	lu shi chuan shuo	100
-鲁水龙	lu shui long	100
 露思	lu si	100
 卢伟冰	lu wei bing	100
 露西	lu xi	100
 卢锡安	lu xi an	100
 露希尔	lu xi er	100
 路西法	lu xi fa	100
+泸溪河	lu xi he	100
 露西亚	lu xi ya	100
 露西娅	lu xi ya	100
-陆毅	lu yi	100
 路易十六	lu yi shi liu	100
 鲁豫	lu yu	100
 卢昱晓	lu yu xiao	100
 路障	lu zhang	100
 陆昭熹	lu zhao xi	100
 泸州	lu zhou	100
-泸州老窖集团	lu zhou lao jiao ji tuan	100
 鹭卓	lu zhuo	100
-乱射	luan she	100
+乱破	luan po	100
 掠影	lue ying	100
-伦德伯格	lun de bo ge	100
-伦德博格	lun de bo ge	100
 伦敦现货黄金	lun dun xian huo huang jin	100
 罗伯特	luo bo te	100
+落不住	luo bu zhu	100
 罗大佑	luo da you	100
 罗德岛	luo de dao	100
 罗定	luo ding	100
 洛恩	luo en	100
+罗峰	luo feng	100
 罗哥	luo ge	100
 漯河	luo he	100
 罗湖	luo hu	100
@@ -3619,53 +3255,50 @@ sort: by_weight
 裸考	luo kao	100
 洛克	luo ke	100
 洛克王国	luo ke wang guo	100
+落款	luo kuan	100
 罗兰	luo lan	100
-罗丽	luo li	100
 罗罗	luo luo	100
 罗马	luo ma	100
 罗曼	luo man	100
 罗平	luo ping	100
+洛茜	luo qian	100
 罗斯	luo si	100
-螺丝钉	luo si ding	100
+罗素	luo su	100
+罗素兄弟	luo su xiong di	100
 落汤鸡	luo tang ji	100
 洛天依	luo tian yi	100
 骆驼	luo tuo	100
 罗小黑	luo xiao hei	100
+落雪了	luo xue le	100
 罗伊	luo yi	100
 洛鱼	luo yu	100
 罗云熙	luo yun xi	100
-洛竹	luo zhu	100
+落住	luo zhu	100
 落子无悔	luo zi wu hui	100
 吕布	lv bu	100
-滤材	lv cai	100
 吕德华	lv de hua	100
-铝电解槽控系统	lv dian jie cao kong xi tong	100
 吕洞宾	lv dong bin	100
-旅韩双胞胎	lv han shuang bao tai	100
-铝火耦合电解槽	lv huo ou he dian jie cao	100
+旅韩大熊猫幼崽	lv han da xiong mao you zai	100
 绿巨人	lv ju ren	100
 绿军	lv jun	100
-吕莉	lv li	100
 吕梁	lv liang	100
 绿龙	lv long	100
 吕蒙	lv meng	100
+绿盟	lv meng	100
+绿盟科技	lv meng ke ji	100
 绿泡泡	lv pao pao	100
 驴肉	lv rou	100
 律师费	lv shi fei	100
 绿树	lv shu	100
-绿松石	lv song shi	100
 旅行青蛙	lv xing qing wa	100
-旅游酒店股板块	lv you jiu dian gu ban kuai	100
-驴子	lv zi	100
+吕严	lv yan	100
+旅游业	lv you ye	100
 马鞍山	ma an shan	100
-马斌	ma bin	100
-马厂	ma chang	100
 马刺	ma ci	100
 马德里	ma de li	100
 马丁	ma ding	100
-玛恩纳	ma en na	100
+马东	ma dong	100
 马尔代夫	ma er dai fu	100
-马尔斯	ma er si	100
 麻烦	ma fan	100
 麻古	ma gu	100
 马哈	ma ha	100
@@ -3674,41 +3307,42 @@ sort: by_weight
 马嘉祺	ma jia qi	100
 马竞	ma jing	100
 马卡择	ma ka ze	100
+马卡泽	ma ka ze	100
 马科斯政府	ma ke si zheng fu	100
 马克西	ma ke xi	100
+马奎	ma kui	100
+马奎尔	ma kui er	100
 马拉松	ma la song	100
-马拉松赛	ma la song sai	100
 麻辣王子	ma la wang zi	100
 马来西亚	ma lai xi ya	100
 马兰花开的声音	ma lan hua kai de sheng yin	100
+马雷斯卡	ma lei si ka	100
 马丽	ma li	100
-马里塔纳矿业	ma li ta na kuang ye	100
 马良	ma liang	100
 马琳	ma lin	100
 马龙	ma long	100
+马伦	ma lun	100
 马面裙	ma mian qun	100
+马宁	ma ning	100
 马萨卡	ma sa ka	100
 玛莎拉蒂	ma sha la di	100
-玛莎拉蒂混动车型	ma sha la di hun dong che xing	100
 麻绳	ma sheng	100
-马师	ma shi	100
 马思纯	ma si chun	100
 马斯克	ma si ke	100
 马思唯	ma si wei	100
+马踏飞燕	ma ta fei yan	100
 马腾	ma teng	100
 马天宇	ma tian yu	100
 码头	ma tou	100
 马头	ma tou	100
 马西西	ma xi xi	100
-马晓勇	ma xiao yong	100
-马雪阳	ma xue yang	100
-麻阳	ma yang	100
-蚂蚁健康	ma yi jian kang	100
+马鑫	ma xin	100
 马原	ma yuan	100
 马云	ma yun	100
 麻枝准	ma zhi zhun	100
 马自达	ma zi da	100
 妈祖	ma zu	100
+迈阿密	mai a mi	100
 麦迪	mai di	100
 买花	mai hua	100
 麦加	mai jia	100
@@ -3716,79 +3350,61 @@ sort: by_weight
 迈克尔	mai ke er	100
 卖票	mai piao	100
 麦穗	mai sui	100
-麦小登	mai xiao deng	100
 买一送一	mai yi song yi	100
 曼城	man cheng	100
-曼德尔	man de er	100
-曼迪	man di	100
 满格电	man ge dian	100
 满进	man jin	100
-曼联球迷	man lian qiu mi	100
+曼联	man lian	100
+满命了	man ming le	100
 满人	man ren	100
+漫天风雪	man tian feng xue	100
 满突	man tu	100
 漫蛙	man wa	100
 漫威	man wei	100
+漫威电影宇宙	man wei dian ying yu zhou	100
 漫威争锋	man wei zheng feng	100
 曼昱	man yu	100
 满载	man zai	100
 满足	man zu	100
 满座	man zuo	100
 芒果	mang guo	100
-盲狙	mang ju	100
 盲女	mang nv	100
 盲僧	mang seng	100
-芒特	mang te	100
 盲侠	mang xia	100
 毛不易	mao bu yi	100
-茅厕	mao ce	100
-猫雷	mao lei	100
 猫猫头	mao mao tou	100
+毛毛雪	mao mao xue	100
 茂名	mao ming	100
 猫爬架	mao pa jia	100
 猫人	mao ren	100
-猫山王	mao shan wang	100
+锚刃旋游	mao ren xuan you	100
 茅台	mao tai	100
+毛乌素沙漠	mao wu su sha mo	100
 毛选	mao xuan	100
 猫眼	mao yan	100
-贸易休战	mao yi xiu zhan	100
 美宝	mei bao	100
 梅奔	mei ben	100
 美德	mei de	100
-梅德韦杰夫	mei de wei jie fu	100
 霉豆腐	mei dou fu	100
 美队	mei dui	100
-美俄会晤	mei e hui wu	100
 梅尔	mei er	100
-美方	mei fang	100
 美股	mei gu	100
 没关系	mei guan xi	100
-玫瑰战争	mei gui zhan zheng	100
 美国	mei guo	100
 美国队长	mei guo dui zhang	100
-美国海军	mei guo hai jun	100
-美国核心cpi	mei guo he xin C P I	100
-美国联邦基金	mei guo lian bang ji jin	100
-美国选手马里宁	mei guo xuan shou ma li ning	100
-美国治安法令	mei guo zhi an fa ling	100
-美国cpi	mei guo C P I	100
 美和	mei he	100
 没积雪	mei ji xue	100
 美军	mei jun	100
-梅开二度	mei kai er du	100
-魅蓝手机	mei lan shou ji	100
 美乐蒂	mei le di	100
-美丽中国	mei li zhong guo	100
 美联储	mei lian chu	100
-美菱	mei ling	100
 霉霉	mei mei	100
 美琪	mei qi	100
 美区	mei qu	100
-每日互动	mei ri hu dong	100
 每日商店	mei ri shang dian	100
 眉山	mei shan	100
+没上冻	mei shang dong	100
 美声	mei sheng	100
 美术课	mei shu ke	100
-湄潭	mei tan	100
 媒体	mei ti	100
 美图秀秀	mei tu xiu xiu	100
 美团	mei tuan	100
@@ -3800,18 +3416,14 @@ sort: by_weight
 煤油	mei you	100
 美元	mei yuan	100
 梅州	mei zhou	100
-美cpi	mei C P I	100
-门将马丁内斯	men jiang ma ding nei si	100
+门将	men jiang	100
 门尼	men ni	100
-门神洛里	men shen luo li	100
 门徒	men tu	100
+门兴	men xing	100
 蒙城	meng cheng	100
-孟川	meng chuan	100
-孟丹青	meng dan qing	100
 孟德	meng de	100
 蒙的	meng de	100
 蒙多	meng duo	100
-梦飞	meng fei	100
 蒙古包	meng gu bao	100
 梦核	meng he	100
 孟获	meng huo	100
@@ -3835,13 +3447,10 @@ sort: by_weight
 梦魇	meng yan	100
 盟友	meng you	100
 盟约	meng yue	100
-蒙扎	meng zha	100
 孟子	meng zi	100
 孟子义	meng zi yi	100
 米爆	mi bao	100
-米池	mi chi	100
 谜底	mi di	100
-弥渡	mi du	100
 米菲	mi fei	100
 迷宫	mi gong	100
 蜜罐	mi guan	100
@@ -3850,42 +3459,41 @@ sort: by_weight
 迷核	mi he	100
 猕猴	mi hou	100
 猕猴桃	mi hou tao	100
-猕猴punch	mi hou P U N C H	100
 蜜獾	mi huan	100
-米姐	mi jie	100
 密卷	mi juan	100
 米卡	mi ka	100
 密客	mi ke	100
 米垃圾	mi la ji	100
 米兰	mi lan	100
+米勒	mi le	100
 密令	mi ling	100
 米罗	mi luo	100
-密码学	mi ma xue	100
-秘密基地	mi mi ji di	100
+米米诺	mi mi nuo	100
 密谋	mi mou	100
-米诺地尔	mi nuo di er	100
 米沙	mi sha	100
 米莎	mi sha	100
 蜜糖	mi tang	100
 米提亚	mi ti ya	100
 迷雾	mi wu	100
 蜜雪冰城	mi xue bing cheng	100
+米亚	mi ya	100
 米娅	mi ya	100
 米游	mi you	100
+蜜柚	mi you	100
 密钥	mi yue	100
 密云	mi yun	100
 米粥	mi zhou	100
 缅北	mian bei	100
 免单	mian dan	100
-免费领	mian fei ling	100
-棉湖	mian hu	100
+缅怀	mian huai	100
+缅怀先烈	mian huai xian lie	100
 面剂子	mian ji zi	100
 棉柔巾	mian rou jin	100
 面纱	mian sha	100
 棉拖鞋	mian tuo xie	100
+免五	mian wu	100
 棉鞋	mian xie	100
 绵阳	mian yang	100
-妙才	miao cai	100
 秒跟	miao gen	100
 秒没	miao mei	100
 苗苗	miao miao	100
@@ -3895,65 +3503,58 @@ sort: by_weight
 灭建国	mie jian guo	100
 民法	min fa	100
 民法典	min fa dian	100
+民航局	min hang ju	100
 闽侯	min hou	100
-闽江	min jiang	100
 闽南	min nan	100
 民主	min zhu	100
 鸣潮	ming chao	100
 名创优品	ming chuang you pin	100
-命定花种	ming ding hua zhong	100
 名额	ming e	100
-名副其实	ming fu qi shi	100
 冥古龙	ming gu long	100
 明光	ming guang	100
-名将洛里	ming jiang luo li	100
-名将山口茜	ming jiang shan kou qian	100
-明略科技w	ming lue ke ji W	100
+冥河	ming he	100
+铭记	ming ji	100
+铭记历史	ming ji li shi	100
+名将水谷隼	ming jiang shui gu sun	100
 鸣鸣鸣	ming ming ming	100
 明末	ming mo	100
-命破	ming po	100
 名人	ming ren	100
 鸣人	ming ren	100
 名人堂	ming ren tang	100
 明日方舟	ming ri fang zhou	100
 明日之后	ming ri zhi hou	100
 名宿	ming su	100
-名宿邓亚萍	ming su deng ya ping	100
+明天会更好	ming tian hui geng hao	100
 命途	ming tu	100
 明音	ming yin	100
 名誉权	ming yu quan	100
 明月	ming yue	100
 命运	ming yun	100
 命运扳机	ming yun ban ji	100
-命运契约	ming yun qi yue	100
 命座	ming zuo	100
+默哀	mo ai	100
 莫布里	mo bu li	100
-默达生物	mo da sheng wu	100
+默茨	mo ci	100
 魔道祖师	mo dao zu shi	100
 摩的	mo di	100
 魔典	mo dian	100
-摩动核	mo dong he	100
 摩尔	mo er	100
-莫尔德	mo er de	100
 墨尔斯	mo er si	100
-摩尔线程	mo er xian cheng	100
 魔法秘境	mo fa mi jing	100
 魔方	mo fang	100
 墨菲	mo fei	100
 墨菲斯	mo fei si	100
 莫菲丝	mo fei si	100
 莫菲斯	mo fei si	100
-蘑菇屋	mo gu wu	100
 魔盒	mo he	100
-莫界科技	mo jie ke ji	100
 默剧	mo ju	100
 魔抗	mo kang	100
 摩拉克斯	mo la ke si	100
-墨兰	mo lan	100
 莫兰特	mo lan te	100
+莫雷加德	mo lei jia de	100
 茉莉奶白	mo li nai bai	100
 茉莉雨	mo li yu	100
-末路	mo lu	100
+莫洛多	mo luo duo	100
 莫娜	mo na	100
 摩纳哥	mo na ge	100
 莫奈	mo nai	100
@@ -3963,11 +3564,13 @@ sort: by_weight
 魔兽	mo shou	100
 魔兽世界	mo shou shi jie	100
 魔术	mo shu	100
+莫斯科	mo si ke	100
 摩天轮	mo tian lun	100
 末王	mo wang	100
 莫文蔚	mo wen wei	100
 墨香	mo xiang	100
 模型机	mo xing ji	100
+魔形女	mo xing nv	100
 莫弈	mo yi	100
 莫伊拉	mo yi la	100
 摸鱼	mo yu	100
@@ -3981,18 +3584,18 @@ sort: by_weight
 暮蝶	mu die	100
 暮光之城	mu guang zhi cheng	100
 母鸡卡	mu ji ka	100
-穆杰塔巴	mu jie ta ba	100
+穆雷	mu lei	100
 牡蛎	mu li	100
-穆穆	mu mu	100
+沐灵	mu ling	100
+木偶	mu ou	100
 慕斯	mu si	100
 沐雪离	mu xue li	100
 牧羊人	mu yang ren	100
 穆祉丞	mu zhi cheng	100
-姆总	mu zong	100
 那波	na bo	100
 那不勒斯	na bu le si	100
-钠电池agv	na dian chi A G V	100
 纳尔	na er	100
+纳吉	na ji	100
 那刻夏	na ke xia	100
 哪里都是你	na li dou shi ni	100
 娜娜	na na	100
@@ -4000,72 +3603,62 @@ sort: by_weight
 娜然	na ran	100
 纳斯达克	na si da ke	100
 纳塔	na ta	100
-那威	na wei	100
 纳西	na xi	100
 纳西妲	na xi da	100
 拿下	na xia	100
 拿下拿下	na xia na xia	100
-纳贤	na xian	100
 那艺娜	na yi na	100
 那英	na ying	100
 娜扎	na zha	100
 纳指	na zhi	100
-奶豆	nai dou	100
 耐火	nai huo	100
 耐克	nai ke	100
-奶麻薯	nai ma shu	100
+奶龙	nai long	100
 耐受	nai shou	100
 奶蛙	nai wa	100
 奈雪	nai xue	100
 难绷	nan beng	100
-南丹	nan dan	100
 男单	nan dan	100
-男单四分之一决赛	nan dan si fen zhi yi jue sai	100
-男队员温瑞博	nan dui yuan wen rui bo	100
+南方周末	nan fang zhou mo	100
 南航	nan hang	100
 男号	nan hao	100
 南极	nan ji	100
-男嘉宾张真源	nan jia bin zhang zhen yuan	100
+南京	nan jing	100
+南京大屠杀	nan jing da tu sha	100
 男爵	nan jue	100
-男练	nan lian	100
 男明星	nan ming xing	100
 南平	nan ping	100
-南侨食品	nan qiao shi pin	100
-南侨食品集团	nan qiao shi pin ji tuan	100
+南青	nan qing	100
 南沙	nan sha	100
 南山	nan shan	100
 男双	nan shuang	100
 南天门	nan tian men	100
+南通	nan tong	100
 男童	nan tong	100
 男团	nan tuan	100
 南下	nan xia	100
-南亚新材料科技	nan ya xin cai liao ke ji	100
 男演员	nan yan yuan	100
 南阳	nan yang	100
-脑感知解码器	nao gan zhi jie ma qi	100
 脑机	nao ji	100
-脑机接口	nao ji jie kou	100
 内场	nei chang	100
 内定	nei ding	100
 内行	nei hang	100
 内马尔	nei ma er	100
-内蒙古根河市	nei meng gu gen he shi	100
+内蒙古	nei meng gu	100
 内屏	nei ping	100
 内塔尼亚胡	nei ta ni ya hu	100
 内务	nei wu	100
 内战	nei zhan	100
-能喝上	neng he shang	100
 能见度	neng jian du	100
 能赢	neng ying	100
-拟发行公司债券	ni fa xing gong si zhai quan	100
-倪豪凯	ni hao kai	100
-你好星期六	ni hao xing qi liu	100
+尼奥尼	ni ao ni	100
+尼泊尔	ni bo er	100
+你发工资了吗	ni fa gong zi le ma	100
 霓虹	ni hong	100
-倪虹洁	ni hong jie	100
 妮姬	ni ji	100
+尼基塔	ni ji ta	100
 尼可	ni ke	100
 尼克斯	ni ke si	100
-尼克杨	ni ke yang	100
 妮蔻	ni kou	100
 尼禄	ni lu	100
 泥面人	ni mian ren	100
@@ -4076,16 +3669,17 @@ sort: by_weight
 逆战未来	ni zhan wei lai	100
 逆转	ni zhuan	100
 逆转裁判	ni zhuan cai pan	100
-逆转裁判系列	ni zhuan cai pan xi lie	100
-逆转裁判新章	ni zhuan cai pan xin zhang	100
-逆转系列	ni zhuan xi lie	100
 年度	nian du	100
-年度盘点	nian du pan dian	100
+年度报告	nian du bao gao	100
+年度表现力演员	nian du biao xian li yan yuan	100
+年度国剧人奖	nian du guo ju ren jiang	100
+年度国剧人奖项	nian du guo ju ren jiang xiang	100
+年度国剧人荣誉	nian du guo ju ren rong yu	100
+年度精品国剧	nian du jing pin guo ju	100
 年度游戏	nian du you xi	100
 黏糊	nian hu	100
 年锦	nian jin	100
-年轻球员卡马达	nian qing qiu yuan ka ma da	100
-年轻球员偰李永炜	nian qing qiu yuan xie li yong wei	100
+年轻演员赵早儿	nian qing yan yuan zhao zao er	100
 碾压	nian ya	100
 娘家人	niang jia ren	100
 鸟巢	niao chao	100
@@ -4095,15 +3689,14 @@ sort: by_weight
 鸟之诗	niao zhi shi	100
 聂菲斯	nie fei si	100
 涅槃	nie pan	100
-聂玮辰	nie wei chen	100
 孽蜥	nie xi	100
-宁波大碶街道	ning bo da qi jie dao	100
-宁波德业公司	ning bo de ye gong si	100
+宁波	ning bo	100
+宁采臣	ning cai chen	100
 宁德	ning de	100
 宁德时代	ning de shi dai	100
 宁静	ning jing	100
+宁夏	ning xia	100
 宁艺卓	ning yi zhuo	100
-牛儿	niu er	100
 牛姐	niu jie	100
 纽卡	niu ka	100
 牛坤	niu kun	100
@@ -4116,58 +3709,41 @@ sort: by_weight
 牛油	niu you	100
 纽约	niu yue	100
 纽约地铁	niu yue di tie	100
-纽约篮网队	niu yue lan wang dui	100
-纽约曼哈顿华埠	niu yue man ha dun hua bu	100
 农夫山泉	nong fu shan quan	100
 农行	nong hang	100
 浓厚	nong hou	100
-弄简	nong jian	100
 浓眉	nong mei	100
 农心	nong xin	100
-浓烟	nong yan	100
 农庄	nong zhuang	100
 奴婢	nu bi	100
-努比亚	nu bi ya	100
 怒气	nu qi	100
 暖风	nuan feng	100
 暖暖	nuan nuan	100
-暖暖生日快乐	nuan nuan sheng ri kuai le	100
-暖五	nuan wu	100
 暖心	nuan xin	100
 暖阳	nuan yang	100
 虐菜	nue cai	100
-诺艾尔	nuo ai er	100
 诺贝尔	nuo bei er	100
-诺克	nuo ke	100
-诺里斯	nuo li si	100
+诺曼底	nuo man di	100
 糯米鸡	nuo mi ji	100
+糯米裤	nuo mi ku	100
 诺姆	nuo mu	100
 挪威	nuo wei	100
 诺伊	nuo yi	100
+女裁判	nv cai pan	100
 女大十一变	nv da shi yi bian	100
-女单八分之一决赛	nv dan ba fen zhi yi jue sai	100
-女单八强淘汰赛	nv dan ba qiang tao tai sai	100
-女单半决赛王祉怡	nv dan ban jue sai wang zhi yi	100
-女单选手王艺迪	nv dan xuan shou wang yi di	100
-女单选手王祉怡	nv dan xuan shou wang zhi yi	100
-女单总决赛八强	nv dan zong jue sai ba qiang	100
 女队	nv dui	100
 女号	nv hao	100
 女皇	nv huang	100
 女警	nv jing	100
-女乒总决赛	nv ping zong jue sai	100
+女仆长	nv pu chang	100
 女枪	nv qiang	100
 女神异闻录	nv shen yi wen lu	100
 女童	nv tong	100
 女团	nv tuan	100
-女推	nv tui	100
 女娲	nv wa	100
 女武神	nv wu shen	100
 女鞋	nv xie	100
-女星李惠利	nv xing li hui li	100
-女星张萌	nv xing zhang meng	100
-女演员倪虹洁	nv yan yuan ni hong jie	100
-女演员张萌	nv yan yuan zhang meng	100
+女友粉	nv you fen	100
 女仔	nv zai	100
 女主播	nv zhu bo	100
 女足	nv zu	100
@@ -4176,24 +3752,21 @@ sort: by_weight
 欧菲光	ou fei guang	100
 欧冠	ou guan	100
 欧豪	ou hao	100
-欧会杯	ou hui bei	100
 欧坤	ou kun	100
 欧坤呀	ou kun ya	100
 欧莱雅	ou lai ya	100
-欧联杯正赛	ou lian bei zheng sai	100
 欧罗巴	ou luo ba	100
 欧美	ou mei	100
 欧盟	ou meng	100
 欧米伽	ou mi ga	100
 欧若拉	ou ruo la	100
 欧文	ou wen	100
-欧阳靖	ou yang jing	100
-欧阳娜娜	ou yang na na	100
-欧战	ou zhan	100
-欧战总积分榜	ou zhan zong ji fen bang	100
+欧协联	ou xie lian	100
+欧洲	ou zhou	100
 帕尔	pa er	100
 帕尔默	pa er mo	100
 帕克	pa ke	100
+帕里斯	pa li si	100
 帕鲁	pa lu	100
 帕姆	pa mu	100
 爬墙	pa qiang	100
@@ -4201,21 +3774,18 @@ sort: by_weight
 派大兴	pai da xing	100
 派大星	pai da xing	100
 排队	pai dui	100
-排进去	pai jin qu	100
 派克	pai ke	100
 排列五	pai lie wu	100
 排球	pai qiu	100
-盘缠	pan chan	100
+拍雪	pai xue	100
 盘锦	pan jin	100
 盘龙	pan long	100
-盘龙棍	pan long gun	100
 盘龙区	pan long qu	100
 盘前	pan qian	100
 叛忍	pan ren	100
 潘森	pan sen	100
 磐石	pan shi	100
 潘婷	pan ting	100
-潘玮柏	pan wei bo	100
 番禺	pan yu	100
 攀枝花	pan zhi hua	100
 潘子	pan zi	100
@@ -4228,30 +3798,28 @@ sort: by_weight
 泡沫箱	pao mo xiang	100
 跑男	pao nan	100
 泡泡玛特	pao pao ma te	100
-陪产假	pei chan jia	100
+跑位	pao wei	100
 佩恩	pei en	100
-配镜	pei jing	100
-配送保护法案	pei song bao hu fa an	100
-配送保护法草案	pei song bao hu fa cao an	100
+佩雷拉	pei lei la	100
 配文	pei wen	100
 配音圈	pei yin quan	100
 配音演员	pei yin yan yuan	100
 配装	pei zhuang	100
+佩子	pei zi	100
 胚子	pei zi	100
 喷气	pen qi	100
 喷砂	pen sha	100
 盆栽	pen zai	100
 澎程	peng cheng	100
-澎峰科技	peng feng ke ji	100
-鹏翎股份	peng ling gu fen	100
+澎湃新闻	peng pai xin wen	100
 朋朋	peng peng	100
+彭山	peng shan	100
 碰一碰	peng yi peng	100
 朋友的酒	peng you de jiu	100
 朋友费	peng you fei	100
 朋友圈	peng you quan	100
 彭于晏	peng yu yan	100
-屁墩	pi dun	100
-皮肤碎片	pi fu sui pian	100
+郫都区	pi dou qu	100
 批改	pi gai	100
 批假	pi jia	100
 匹克球	pi ke qiu	100
@@ -4260,14 +3828,14 @@ sort: by_weight
 匹诺康尼	pi nuo kang ni	100
 琵琶曲	pi pa qu	100
 琵琶行	pi pa xing	100
-皮亚	pi ya	100
+譬如我	pi ru wo	100
 辟谣	pi yao	100
 漂泊	piao bo	100
-朴成训	piao cheng xun	100
 飘带	piao dai	100
 漂亮饭	piao liang fan	100
-漂南	piao nan	100
 票数	piao shu	100
+票王	piao wang	100
+票星球	piao xing qiu	100
 拼多多	pin duo duo	100
 拼房	pin fang	100
 拼好饭	pin hao fan	100
@@ -4275,19 +3843,25 @@ sort: by_weight
 品牌方	pin pai fang	100
 拼色	pin se	100
 拼团	pin tuan	100
+平安健康	ping an jian kang	100
 平安顺遂	ping an shun sui	100
+平安喜乐	ping an xi le	100
+平川	ping chuan	100
 平顶山	ping ding shan	100
 苹果	ping guo	100
-苹果管理式分期	ping guo guan li shi fen qi	100
+苹果国行版	ping guo guo hang ban	100
 苹果糖	ping guo tang	100
-苹果桌面机器人	ping guo zhuo mian ji qi ren	100
+苹果智能中国	ping guo zhi neng zhong guo	100
+苹果智能中国版	ping guo zhi neng zhong guo ban	100
+苹果中国区	ping guo zhong guo qu	100
 平湖	ping hu	100
 平将门	ping jiang men	100
 萍姐	ping jie	100
+萍姥姥	ping lao lao	100
 平凉	ping liang	100
 乒乓球	ping pang qiu	100
-乒乓球亚洲杯	ping pang qiu ya zhou bei	100
 平平	ping ping	100
+平平安安	ping ping an an	100
 平山	ping shan	100
 平时分	ping shi fen	100
 平台券	ping tai quan	100
@@ -4295,44 +3869,39 @@ sort: by_weight
 平潭发展	ping tan fa zhan	100
 萍乡	ping xiang	100
 平遥	ping yao	100
-平邑	ping yi	100
-评友节	ping you jie	100
+评友	ping you	100
+瓶装水	ping zhuang shui	100
 瓶子君	ping zi jun	100
-破窗	po chuang	100
 破蛋	po dan	100
+破盾器	po dun qi	100
 破坏球	po huai qiu	100
+破界	po jie	100
 珀莱雅	po lai ya	100
 破轮	po lun	100
 破面	po mian	100
-破亿	po yi	100
 破绽	po zhan	100
-普跌	pu die	100
 浦东	pu dong	100
-浦和红钻	pu he hong zuan	100
 普吉岛	pu ji dao	100
 普京	pu jing	100
 普卡	pu ka	100
-普乐拜格公司	pu le bai ge gong si	100
 普普	pu pu	100
+普瑞巴林	pu rui ba lin	100
 菩萨	pu sa	100
 莆田	pu tian	100
 普通班	pu tong ban	100
+濮阳地震	pu yang di zhen	100
 溥仪	pu yi	100
 蒲熠星	pu yi xing	100
-濮院	pu yuan	100
 朴元彬	pu yuan bin	100
 普涨	pu zhang	100
 奇兵	qi bing	100
 奇波	qi bo	100
 奇才	qi cai	100
-弃车	qi che	100
-汽车博主托马斯	qi che bo zhu tuo ma si	100
-汽车人	qi che ren	100
 起初	qi chu	100
 启动器	qi dong qi	100
 起风了	qi feng le	100
-琪哥	qi ge	100
 气罐	qi guan	100
+齐河	qi he	100
 奇幻	qi huan	100
 奇幻朋克	qi huan peng ke	100
 奇迹	qi ji	100
@@ -4340,25 +3909,20 @@ sort: by_weight
 綦江	qi jiang	100
 气竭	qi jie	100
 起来重睡	qi lai chong shui	100
+契灵	qi ling	100
 七龙珠	qi long zhu	100
-綦美合	qi mei he	100
 奇美拉	qi mei la	100
-奇妙日	qi miao ri	100
 奇妙夜	qi miao ye	100
 启明星	qi ming xing	100
-期末作业	qi mo zuo ye	100
 气派	qi pai	100
 棋盘	qi pan	100
 旗袍	qi pao	100
 七匹狼	qi pi lang	100
 棋棋	qi qi	100
-气枪	qi qiang	100
 齐秦	qi qin	100
 期权	qi quan	100
-奇人	qi ren	100
 七日世界	qi ri shi jie	100
 奇瑞	qi rui	100
-奇瑞瑞享生活品牌	qi rui rui xiang sheng huo pin pai	100
 七神	qi shen	100
 启示	qi shi	100
 骑士	qi shi	100
@@ -4367,8 +3931,6 @@ sort: by_weight
 汽水音乐	qi shui yin yue	100
 齐司礼	qi si li	100
 奇思妙想	qi si miao xiang	100
-七台河	qi tai he	100
-奇台能投	qi tai neng tou	100
 齐天	qi tian	100
 齐天大圣	qi tian da sheng	100
 弃王	qi wang	100
@@ -4376,135 +3938,106 @@ sort: by_weight
 奇文	qi wen	100
 七喜	qi xi	100
 齐夏	qi xia	100
-栖霞山	qi xia shan	100
 气象	qi xiang	100
-奇想星	qi xiang xing	100
 七星	qi xing	100
 七星彩	qi xing cai	100
-气旋风暴卡尼	qi xuan feng bao ka ni	100
 起亚	qi ya	100
 琪亚娜	qi ya na	100
 企业微信	qi ye wei xin	100
+奇异大专	qi yi da zhuan	100
 祁煜	qi yu	100
-齐豫	qi yu	100
 奇缘	qi yuan	100
-柒月	qi yue	100
 旗帜	qi zhi	100
 洽洽	qia qia	100
-恰斯卡	qia si ka	100
 潜兵	qian bing	100
 浅唱	qian chang	100
 钎城	qian cheng	100
 千代	qian dai	100
 千岛湖	qian dao hu	100
 钱多多	qian duo duo	100
-前法国队长洛里	qian fa guo dui chang luo li	100
-前法国门将洛里	qian fa guo men jiang luo li	100
-前国脚蒿俊闵	qian guo jiao hao jun min	100
-前国乒主力朱雨玲	qian guo ping zhu li zhu yu ling	100
-前国手邓亚萍	qian guo shou deng ya ping	100
+千分榜	qian fen bang	100
 前海	qian hai	100
-前教练李霄鹏	qian jiao lian li xiao peng	100
+潜江	qian jiang	100
 钎九	qian jiu	100
 千珏	qian jue	100
-千里冰封	qian li bing feng	100
-黔灵山	qian ling shan	100
 潜龙	qian long	100
 前期	qian qi	100
 谦谦	qian qian	100
-千千阙歌	qian qian que ge	100
 千山	qian shan	100
-潜山	qian shan	100
 前四	qian si	100
+前庭	qian ting	100
 千问	qian wen	100
-千问办公	qian wen ban gong	100
-千问办公餐饮版	qian wen ban gong can yin ban	100
-千问ai	qian wen A I	100
-千问ai管家	qian wen A I guan jia	100
-千问app	qian wen A P P	100
 千玺	qian xi	100
 千咲	qian xiao	100
 千星	qian xing	100
-千星奇域	qian xing qi yu	100
 钱学森	qian xue sen	100
-千寻模型	qian xun mo xing	100
+千岩	qian yan	100
 千言万语	qian yan wan yu	100
 前腰	qian yao	100
 千与千寻	qian yu qian xun	100
 牵制	qian zhi	100
-强拆	qiang chai	100
+枪版	qiang ban	100
 强队	qiang dui	100
-强对流	qiang dui liu	100
 强国	qiang guo	100
 枪机	qiang ji	100
-强普	qiang pu	100
+强链	qiang lian	100
 抢七	qiang qi	100
-强气旋风暴卡尼	qiang qi xuan feng bao ka ni	100
 强娶	qiang qu	100
-强盛	qiang sheng	100
 强势	qiang shi	100
+强图	qiang tu	100
 蔷薇	qiang wei	100
 抢先版	qiang xian ban	100
+翘板	qiao ban	100
 桥本	qiao ben	100
-桥本帆乃香	qiao ben fan nai xiang	100
 乔迁	qiao qian	100
-乔兮	qiao xi	100
+乔伊	qiao yi	100
 乔治	qiao zhi	100
 切尔西	qie er xi	100
 切糕	qie gao	100
 切入	qie ru	100
-茄汁	qie zhi	100
 秦安	qin an	100
 秦彻	qin che	100
+琴葛蕾	qin ge lei	100
 勤俭持家	qin jian chi jia	100
 琴酒	qin jiu	100
 秦岭	qin ling	100
 琴女	qin nv	100
 亲戚家	qin qi jia	100
-秦腔	qin qiang	100
 钦州	qin zhou	100
 清白	qing bai	100
-青白江	qing bai jiang	100
+卿本红尘却相宜	qing ben hong chen que xiang yi	100
 庆波	qing bo	100
 请不走的门神	qing bu zou de men shen	100
 清朝	qing chao	100
-青川	qing chuan	100
-青岛港agv	qing dao gang A G V	100
+青岛男篮	qing dao nan lan	100
 庆典	qing dian	100
 青钢影	qing gang ying	100
 轻工	qing gong	100
 庆功宴	qing gong yan	100
 情蛊	qing gu	100
+青海	qing hai	100
 清华	qing hua	100
 请记得我	qing ji de wo	100
 请假条	qing jia tiao	100
 请柬	qing jian	100
 青筋	qing jin	100
 清静	qing jing	100
-情久	qing jiu	100
-清库存	qing ku cun	100
-轻量化gui模型	qing liang hua G U I mo xing	100
 清迈	qing mai	100
-青年大街	qing nian da jie	100
-青年组冰舞比赛	qing nian zu bing wu bi sai	100
+青年演员赵早儿	qing nian yan yuan zhao zao er	100
 青鸟	qing niao	100
 清气满乾坤	qing qi man qian kun	100
 晴晴	qing qing	100
 清清	qing qing	100
 轻轻	qing qing	100
 清泉	qing quan	100
-青人	qing ren	100
 清融	qing rong	100
-青少年世界杯赛事	qing shao nian shi jie bei sai shi	100
 青蛇	qing she	100
 庆生	qing sheng	100
-青书	qing shu	100
 清算	qing suan	100
 青天	qing tian	100
-擎天租	qing tian zu	100
 青蛙王子	qing wa wang zi	100
 情绪价值	qing xu jia zhi	100
-青玄	qing xuan	100
+青选	qing xuan	100
 庆阳	qing yang	100
 青鱼	qing yu	100
 庆余年	qing yu nian	100
@@ -4515,44 +4048,29 @@ sort: by_weight
 青雉	qing zhi	100
 青州	qing zhou	100
 琼海	qiong hai	100
+琼斯	qiong si	100
 球场	qiu chang	100
-邱党	qiu dang	100
 球队	qiu dui	100
 秋假	qiu jia	100
 秋裤	qiu ku	100
 球迷	qiu mi	100
 球球	qiu qiu	100
-秋色	qiu se	100
 球神	qiu shen	100
 囚徒	qiu tu	100
 球王	qiu wang	100
 求稳	qiu wen	100
 球星	qiu xing	100
-球星徐杰	qiu xing xu jie	100
 秋衣秋裤	qiu yi qiu ku	100
 秋游	qiu you	100
 囚于永夜	qiu yu yong ye	100
 球员	qiu yuan	100
-球员何思雨	qiu yuan he si yu	100
-球员基昂特乔治	qiu yuan ji ang te qiao zhi	100
-球员基扬特乔治	qiu yuan ji yang te qiao zhi	100
-球员卡马尔达	qiu yuan ka ma er da	100
-球员洛里斯	qiu yuan luo li si	100
-球员陶汉林	qiu yuan tao han lin	100
-球员特雷杨	qiu yuan te lei yang	100
-球员王楚钦	qiu yuan wang chu qin	100
-球员徐杰	qiu yuan xu jie	100
-球员张帆	qiu yuan zhang fan	100
-球员赵继伟	qiu yuan zhao ji wei	100
-邱泽	qiu ze	100
 曲阜	qu fu	100
 曲靖	qu jing	100
 区块	qu kuai	100
 去你的岛	qu ni de dao	100
-曲彤	qu tong	100
+曲谱	qu pu	100
 衢州	qu zhou	100
 全安	quan an	100
-全北	quan bei	100
 拳补	quan bu	100
 全场	quan chang	100
 权臣	quan chen	100
@@ -4561,88 +4079,71 @@ sort: by_weight
 全队	quan dui	100
 全额	quan e	100
 全副武装	quan fu wu zhuang	100
-全固态锂电池	quan gu tai li dian chi	100
-全国单抗类生物药	quan guo dan kang lei sheng wu yao	100
-全国金融工作会议	quan guo jin rong gong zuo hui yi	100
-全国税务工作会议	quan guo shui wu gong zuo hui yi	100
-全国统一身份标识	quan guo tong yi shen fen biao zhi	100
-全国文联大会	quan guo wen lian da hui	100
-全国医保基金	quan guo yi bao ji jin	100
-全国英语六级考试	quan guo ying yu liu ji kao shi	100
-全国职工医保	quan guo zhi gong yi bao	100
+全海深钻探装备	quan hai shen zuan tan zhuang bei	100
 全红	quan hong	100
+全红婵	quan hong chan	100
 全会	quan hui	100
 全家	quan jia	100
 全家人	quan jia ren	100
 全局	quan ju	100
 全军覆没	quan jun fu mo	100
 全流程	quan liu cheng	100
+权能	quan neng	100
 全能王	quan neng wang	100
 全女	quan nv	100
 全球	quan qiu	100
-全球首席产品官	quan qiu shou xi chan pin guan	100
 全胜	quan sheng	100
+全市	quan shi	100
+全是雪	quan shi xue	100
 全输	quan shu	100
+圈速	quan su	100
 拳套	quan tao	100
-全体集合	quan ti ji he	100
 拳头	quan tou	100
+全歪	quan wai	100
+全歪了	quan wai le	100
 全文	quan wen	100
-全系标配线控底盘	quan xi biao pei xian kong di pan	100
 全系列	quan xi lie	100
-全系配全线控底盘	quan xi pei quan xian kong di pan	100
-全线	quan xian	100
-全线控灵蜥底盘	quan xian kong ling xi di pan	100
-全新纯电e级车型	quan xin chun dian E ji che xing	100
-全新纯电e级轿车	quan xin chun dian E ji jiao che	100
-全新黑武士版车型	quan xin hei wu shi ban che xing	100
+全新ep是名王菲	quan xin E P shi ming wang fei	100
 圈运	quan yun	100
 权志龙	quan zhi long	100
 权重	quan zhong	100
-泉州市	quan zhou shi	100
-全筑	quan zhu	100
 雀巢	que chao	100
+确反	que fan	100
 缺货	que huo	100
-雀人	que ren	100
+缺考	que kao	100
 缺席	que xi	100
 群发	qun fa	100
 群众	qun zhong	100
-燃成	ran cheng	100
 燃尽了	ran jin le	100
 苒苒	ran ran	100
 染色体	ran se ti	100
 燃烧弹	ran shao dan	100
+燃霜	ran shuang	100
+让二	rang er	100
+让二追三	rang er zhui san	100
 绕后	rao hou	100
-绕梁	rao liang	100
-饶毅	rao yi	100
 热巴	re ba	100
 热补丁	re bu ding	100
-热成像产品	re cheng xiang chan pin	100
 热刺	re ci	100
-热电解耦项目	re dian jie ou xiang mu	100
 热辣香骨鸡	re la xiang gu ji	100
-热卤	re lu	100
 热闹	re nao	100
 人保	ren bao	100
 仁德	ren de	100
 忍冬	ren dong	100
 忍法帖	ren fa tie	100
-任菲	ren fei	100
-人工降雨	ren gong jiang yu	100
+人逢喜事	ren feng xi shi	100
 人工智能	ren gong zhi neng	100
-人工智能委员会	ren gong zhi neng wei yuan hui	100
 仁怀	ren huai	100
 任嘉伦	ren jia lun	100
 人教版	ren jiao ban	100
 任九	ren jiu	100
 认领	ren ling	100
 人民币	ren min bi	100
-人民空军	ren min kong jun	100
 人民日报	ren min ri bao	100
 人气	ren qi	100
 人山人海	ren shan ren hai	100
 人社	ren she	100
 人社部	ren she bu	100
-人生四格	ren sheng si ge	100
 任素汐	ren su xi	100
 任天堂	ren tian tang	100
 仁王	ren wang	100
@@ -4652,16 +4153,8 @@ sort: by_weight
 忍者	ren zhe	100
 日报	ri bao	100
 日本	ri ben	100
-日本队	ri ben dui	100
 日本防卫省	ri ben fang wei sheng	100
-日本航空	ri ben hang kong	100
-日本横滨桥商店街	ri ben heng bin qiao shang dian jie	100
-日本瑞宝丸号渔船	ri ben rui bao wan hao yu chuan	100
-日本小猕猴	ri ben xiao mi hou	100
-日本选手工藤璃星	ri ben xuan shou gong teng li xing	100
-日本选手山口茜	ri ben xuan shou shan kou qian	100
-日本渔船瑞宝丸号	ri ben yu chuan rui bao wan hao	100
-日本punch	ri ben P U N C H	100
+日本自卫队	ri ben zi wei dui	100
 日产	ri chan	100
 日剧	ri ju	100
 日军	ri jun	100
@@ -4670,84 +4163,85 @@ sort: by_weight
 日区	ri qu	100
 日元	ri yuan	100
 日照	ri zhao	100
-蓉城	rong cheng	100
+日职	ri zhi	100
+容城	rong cheng	100
+荣都	rong dou	100
 熔断	rong duan	100
 荣光	rong guang	100
-融和科技	rong he ke ji	100
 融化	rong hua	100
+荣获	rong huo	100
 融洽	rong qia	100
 融融	rong rong	100
-榕树	rong shu	100
 荣耀	rong yao	100
 荣耀典藏	rong yao dian cang	100
-荣耀水晶	rong yao shui jing	100
 荣誉	rong yu	100
-荣誉特别探员	rong yu te bie tan yuan	100
+荣梓杉	rong zi shan	100
 容祖儿	rong zu er	100
+柔风	rou feng	100
 肉铺子	rou pu zi	100
 柔顺	rou shun	100
 肉丸	rou wan	100
 柔造	rou zao	100
 入场费	ru chang fei	100
-入冬苹果糖	ru dong ping guo tang	100
 入队	ru dui	100
+如何评价原神	ru he ping jia yuan shen	100
 如家	ru jia	100
-入殓师	ru lian shi	100
 入戏	ru xi	100
+乳牙	ru ya	100
 如愿	ru yuan	100
 如鸢	ru yuan	100
-如约而至	ru yue er zhi	100
 软辅	ruan fu	100
 软胶	ruan jiao	100
 软脚	ruan jiao	100
 软考	ruan kao	100
-阮清越	ruan qing yue	100
+阮梅	ruan mei	100
 瑞安	rui an	100
-瑞昌	rui chang	100
 瑞德	rui de	100
 睿哥	rui ge	100
+瑞鹤仙	rui he xian	100
 瑞金	rui jin	100
 瑞丽	rui li	100
 瑞纳	rui na	100
 芮娜	rui na	100
 锐评	rui ping	100
 锐雯	rui wen	100
-瑞享生活大会	rui xiang sheng huo da hui	100
+瑞辛	rui xin	100
 瑞芯微	rui xin wei	100
 瑞幸	rui xing	100
+瑞幸咖啡	rui xing ka fei	100
+瑞一杯	rui yi bei	100
 瑞兹	rui zi	100
 润培	run pei	100
-弱队	ruo dui	100
 若娜瓦	ruo na wa	100
 若若	ruo ruo	100
 若水	ruo shui	100
 撒贝宁	sa bei ning	100
 萨菲罗斯	sa fei luo si	100
 撒花	sa hua	100
-萨利巴	sa li ba	100
-萨力巴	sa li ba	100
 萨摩耶	sa mo ye	100
 萨姆	sa mu	100
 赛博朋克	sai bo peng ke	100
 赛场	sai chang	100
 塞车	sai che	100
+赛点	sai dian	100
 塞恩	sai en	100
 塞尔达	sai er da	100
+塞尔维亚	sai er wei ya	100
 赛姬	sai ji	100
-赛季球	sai ji qiu	100
 赛迦	sai jia	100
 塞拉斯	sai la si	100
 赛力斯	sai li si	100
-塞钱	sai qian	100
+塞伦盖提大草原	sai lun gai ti da cao yuan	100
 赛事	sai shi	100
 赛特	sai te	100
 赛文	sai wen	100
-塞西莉亚	sai xi li ya	100
 赛制	sai zhi	100
 三波	san bo	100
 三测	san ce	100
 三定	san ding	100
 三更	san geng	100
+三顾臣于草庐之中	san gu chen yu cao lu zhi zhong	100
+三拐一	san guai yi	100
 三国	san guo	100
 三国杀	san guo sha	100
 三国演义	san guo yan yi	100
@@ -4760,8 +4254,9 @@ sort: by_weight
 三角洲	san jiao zhou	100
 三阶段	san jie duan	100
 三丽鸥	san li ou	100
+三连歪	san lian wai	100
+三命	san ming	100
 三明	san ming	100
-三跑	san pao	100
 三人行	san ren xing	100
 三生三世	san sheng san shi	100
 三叔	san shu	100
@@ -4770,32 +4265,32 @@ sort: by_weight
 三星	san xing	100
 三星堆	san xing dui	100
 三亚	san ya	100
-三亚博后村	san ya bo hou cun	100
+三羊马	san yang ma	100
 三叶	san ye	100
 三月七	san yue qi	100
 三折叠	san zhe die	100
-三只松鼠	san zhi song shu	100
-桑蚕丝	sang can si	100
 桑德兰	sang de lan	100
+桑多捏	sang duo nie	100
 桑多涅	sang duo nie	100
 桑启	sang qi	100
-桑坦德	sang tan de	100
 扫福瑞	sao fu rui	100
+扫雪车	sao xue che	100
 扫帚	sao zhou	100
 色块	se kuai	100
 森林	sen lin	100
+森林狼	sen lin lang	100
 沙暴	sha bao	100
 沙二	sha er	100
-沙尔克	sha er ke	100
+沙海之门	sha hai zhi men	100
 沙皇	sha huang	100
+莎姐	sha jie	100
 砂金	sha jin	100
+莎拉	sha la	100
 杀戮尖塔	sha lu jian ta	100
-砂轮	sha lun	100
 杀气	sha qi	100
 杀青	sha qing	100
 沙丘	sha qiu	100
 莎莎	sha sha	100
-杀生丸	sha sheng wan	100
 莎头	sha tou	100
 沙溢	sha yi	100
 沙一汀	sha yi ting	100
@@ -4808,27 +4303,17 @@ sort: by_weight
 山川	shan chuan	100
 闪迪	shan di	100
 山东	shan dong	100
-山东男篮	shan dong nan lan	100
-山东陶汉林	shan dong tao han lin	100
 山海关	shan hai guan	100
-山河无恙	shan he wu yang	100
 珊瑚	shan hu	100
 山口茜	shan kou qian	100
 闪灵	shan ling	100
 山姆	shan mu	100
-山姆超市	shan mu chao shi	100
-山姆公司	shan mu gong si	100
-山姆会员	shan mu hui yuan	100
-山姆会员购	shan mu hui yuan gou	100
 闪暖	shan nuan	100
-山坡	shan po	100
 山山	shan shan	100
 闪身步	shan shen bu	100
 山田	shan tian	100
-汕头市	shan tou shi	100
 闪退	shan tui	100
 汕尾	shan wei	100
-陕西黄土高原	shan xi huang tu gao yuan	100
 单县	shan xian	100
 闪现	shan xian	100
 闪耀哥	shan yao ge	100
@@ -4840,29 +4325,21 @@ sort: by_weight
 尚公主	shang gong zhu	100
 上海	shang hai	100
 伤害	shang hai	100
-上海队	shang hai dui	100
-上海峰飞航空科技	shang hai feng fei hang kong ke ji	100
-上海虹桥站	shang hai hong qiao zhan	100
-上海监管部门	shang hai jian guan bu men	100
-上海马拉松	shang hai ma la song	100
 上海市	shang hai shi	100
-上海檀英基金	shang hai tan ying ji jin	100
-上海洋山港	shang hai yang shan gang	100
 上会	shang hui	100
 商家	shang jia	100
+上交所	shang jiao suo	100
 上届	shang jie	100
 赏金	shang jin	100
 上路	shang lu	100
 商洛	shang luo	100
 上马	shang ma	100
-尚帕尼	shang pa ni	100
-上盘	shang pan	100
 尚气	shang qi	100
-上汽智己	shang qi zhi ji	100
 伤情	shang qing	100
 商丘	shang qiu	100
 汤汤	shang shang	100
 商水	shang shui	100
+伤亡	shang wang	100
 尚雯婕	shang wen jie	100
 商务局	shang wu ju	100
 上下学	shang xia xue	100
@@ -4870,54 +4347,49 @@ sort: by_weight
 上一场	shang yi chang	100
 上影线	shang ying xian	100
 上虞	shang yu	100
+哨兵	shao bing	100
 烧鹅	shao e	100
 少个人	shao ge ren	100
 韶关	shao guan	100
-少年歌行	shao nian ge xing	100
 少年团	shao nian tuan	100
-少女前线	shao nv qian xian	100
-少偶	shao ou	100
+韶山	shao shan	100
 绍宋	shao song	100
 少侠	shao xia	100
 绍兴	shao xing	100
 邵阳	shao yang	100
-邵永灵	shao yong ling	100
 少主	shao zhu	100
 社保卡	she bao ka	100
 社工	she gong	100
+射洪	she hong	100
 社交清算	she jiao qing suan	100
 舍利子	she li zi	100
 射门	she men	100
 赦免	she mian	100
 蛇女	she nv	100
-舍人	she ren	100
 蛇头	she tou	100
-涉诈	she zha	100
 沈北	shen bei	100
-神兵天降	shen bing tian jiang	100
-沈承建	shen cheng jian	100
 深大	shen da	100
 深度安静	shen du an jing	100
 神队	shen dui	100
 神罚	shen fa	100
+深宫曲	shen gong qu	100
 神龟	shen gui	100
-沈海高速	shen hai gao su	100
+深海地质钻探	shen hai di zhi zuan tan	100
 沈河	shen he	100
 申鹤	shen he	100
-申花	shen hua	100
-神话皮	shen hua pi	100
 神界	shen jie	100
-申京	shen jing	100
+神君	shen jun	100
+神君杜姆	shen jun du mu	100
 深空当铺	shen kong dang pu	100
 神里绫华	shen li ling hua	100
 神临	shen lin	100
 申论	shen lun	100
-申论二	shen lun er	100
-深马	shen ma	100
 什么意思夫妇	shen me yi si fu fu	100
 沈梦溪	shen meng xi	100
 神牛	shen niu	100
 神婆	shen po	100
+神奇四侠	shen qi si xia	100
+神奇先生	shen qi xian sheng	100
 神枪	shen qiang	100
 身世	shen shi	100
 神兽	shen shou	100
@@ -4937,57 +4409,45 @@ sort: by_weight
 深渊无间	shen yuan wu jian	100
 沈月	shen yue	100
 深圳	shen zhen	100
-深圳鸿蒙星光盛典	shen zhen hong meng xing guang sheng dian	100
-深圳皇岗海关	shen zhen huang gang hai guan	100
-深圳龙华机场	shen zhen long hua ji chang	100
 神之心	shen zhi xin	100
 神中神	shen zhong shen	100
 神中神罚	shen zhong shen fa	100
 神州	shen zhou	100
 神舟	shen zhou	100
 神装	shen zhuang	100
-生财	sheng cai	100
 牲畜	sheng chu	100
+生存位	sheng cun wei	100
 圣诞快乐	sheng dan kuai le	100
 圣诞快乐呀	sheng dan kuai le ya	100
 圣诞树	sheng dan shu	100
 圣诞祝福	sheng dan zhu fu	100
-盛德鑫泰可转债	sheng de xin tai ke zhuan zhai	100
 盛典	sheng dian	100
 胜负	sheng fu	100
 升国旗	sheng guo qi	100
 声骸	sheng hai	100
 生化奇兵	sheng hua qi bing	100
-生化奇兵传承版	sheng hua qi bing chuan cheng ban	100
-生化奇兵合集	sheng hua qi bing he ji	100
-生化奇兵重制版	sheng hua qi bing zhong zhi ban	100
 生化危机	sheng hua wei ji	100
 省考	sheng kao	100
 生米	sheng mi	100
 生命线	sheng ming xian	100
-胜平负	sheng ping fu	100
 升旗	sheng qi	100
 升起	sheng qi	100
 圣骑士	sheng qi shi	100
 升旗仪式	sheng qi yi shi	100
-省钱月卡	sheng qian yue ka	100
 声生不息	sheng sheng bu xi	100
-声生不息第六季	sheng sheng bu xi di liu ji	100
 盛世	sheng shi	100
 生死局	sheng si ju	100
 昇腾	sheng teng	100
-圣贤	sheng xian	100
 生涯	sheng ya	100
-生育政策	sheng yu zheng ce	100
+生椰拿铁	sheng ye na tie	100
+声音高清滤镜	sheng yin gao qing lv jing	100
+声音清晰度增强	sheng yin qing xi du zeng qiang	100
 省长	sheng zhang	100
 生周	sheng zhou	100
 事变	shi bian	100
-石长姬	shi chang ji	100
 师承	shi cheng	100
-失聪	shi cong	100
 时代	shi dai	100
 时代峰峻	shi dai feng jun	100
-时代奇瑞工厂	shi dai qi rui gong chang	100
 时代少年团	shi dai shao nian tuan	100
 史低	shi di	100
 史蒂芬	shi di fen	100
@@ -4998,79 +4458,70 @@ sort: by_weight
 时光代理人	shi guang dai li ren	100
 时光服	shi guang fu	100
 时光机	shi guang ji	100
+十国集团	shi guo ji tuan	100
 十号了	shi hao le	100
 石河子	shi he zi	100
-视后	shi hou	100
 石灰	shi hui	100
 实机	shi ji	100
-世纪华通	shi ji hua tong	100
 事假	shi jia	100
 时间里的爱人	shi jian li de ai ren	100
 时间线	shi jian xian	100
 世界杯	shi jie bei	100
 世界城	shi jie cheng	100
-世界第二山口茜	shi jie di er shan kou qian	100
 世界第一	shi jie di yi	100
-世界第一安洗莹	shi jie di yi an xi ying	100
 世界和平	shi jie he ping	100
-世界花滑大奖赛	shi jie hua hua da jiang sai	100
-世界级长江大桥	shi jie ji chang jiang da qiao	100
 世界计划	shi jie ji hua	100
 世界末日	shi jie mo ri	100
-世界日出时	shi jie ri chu shi	100
+世界模型	shi jie mo xing	100
 世界赛	shi jie sai	100
 世界线	shi jie xian	100
 世界之外	shi jie zhi wai	100
-世界最佳旅游乡村	shi jie zui jia lv you xiang cun	100
 诗经	shi jing	100
+视觉系	shi jue xi	100
 势均力敌	shi jun li di	100
 石凯	shi kai	100
 屎壳郎	shi ke lang	100
-实控人杨龚轶凡	shi kong ren yang gong yi fan	100
 实况足球	shi kuang zu qiu	100
 史莱克	shi lai ke	100
 史莱姆	shi lai mu	100
 士兰微	shi lan wei	100
+诗丽吉	shi li ji	100
 湿毛巾	shi mao jin	100
 史密奇	shi mi qi	100
 史密斯	shi mi si	100
 市民卡	shi min ka	100
 使命召唤	shi ming zhao huan	100
-食品安全新国标	shi pin an quan xin guo biao	100
-食品标准与规范	shi pin biao zhun yu gui fan	100
 视频号	shi pin hao	100
+视频app红果	shi pin A P P hong guo	100
 士气	shi qi	100
 十全	shi quan	100
 十全十美	shi quan shi mei	100
 十日终焉	shi ri zhong yan	100
 史上	shi shang	100
-时尚节	shi shang jie	100
-时尚圈	shi shang quan	100
 食神	shi shen	100
 师生	shi sheng	100
-实时翻译	shi shi fan yi	100
+石室联合中学	shi shi lian he zhong xue	100
+事事如意	shi shi ru yi	100
 石首市法院	shi shou shi fa yuan	100
 时速	shi su	100
 试探	shi tan	100
-实体版	shi ti ban	100
 史铁生	shi tie sheng	100
 石头	shi tou	100
 时团	shi tuan	100
 十万狂花入梦来	shi wan kuang hua ru meng lai	100
+十尾鲜	shi wei xian	100
 失误	shi wu	100
 实务	shi wu	100
 十五五	shi wu wu	100
 实习生	shi xi sheng	100
+失乡客	shi xiang ke	100
 师兄	shi xiong	100
 试训	shi xun	100
-石洵瑶	shi xun yao	100
 十堰	shi yan	100
 石岩	shi yan	100
 实验小学	shi yan xiao xue	100
 实验中学	shi yan zhong xue	100
-世一上	shi yi shang	100
-食用盐标准	shi yong yan biao zhun	100
-食用鱼生	shi yong yu sheng	100
+实用谷	shi yong gu	100
 使用者	shi yong zhe	100
 史泽鲲	shi ze kun	100
 市政	shi zheng	100
@@ -5079,39 +4530,39 @@ sort: by_weight
 实至名归	shi zhi ming gui	100
 时装	shi zhuang	100
 试妆	shi zhuang	100
-时装节	shi zhuang jie	100
-虱子	shi zi	100
-狮子大开口	shi zi da kai kou	100
+时装秀	shi zhuang xiu	100
 狮子座	shi zi zuo	100
 始祖鸟	shi zu niao	100
 守岸人	shou an ren	100
+首波	shou bo	100
 手长	shou chang	100
-手幅	shou fu	100
 收割	shou ge	100
+收官	shou guan	100
 收获日出	shou huo ri chu	100
 收集者	shou ji zhe	100
 售价	shou jia	100
+首节	shou jie	100
+收卷	shou juan	100
 受力	shou li	100
+手捧繁星	shou peng fan xing	100
 手捧花	shou peng hua	100
-受骗	shou pian	100
-售票员	shou piao yuan	100
 手枪局	shou qiang ju	100
-手球	shou qiu	100
 手绳	shou sheng	100
 首饰	shou shi	100
 寿司郎	shou si lang	100
 手提	shou ti	100
 手瓦	shou wa	100
 守望先锋	shou wang xian feng	100
-首席运营官蒋焘	shou xi yun ying guan jiang tao	100
 手写的	shou xie de	100
 手写信	shou xie xin	100
 兽医	shou yi	100
+首映	shou ying	100
+受灾	shou zai	100
 手帐	shou zhang	100
+手账本	shou zhang ben	100
 数币	shu bi	100
 淑芬	shu fen	100
 树哥	shu ge	100
-术冠	shu guan	100
 曙光	shu guang	100
 赎回	shu hui	100
 树胶	shu jiao	100
@@ -5123,7 +4574,6 @@ sort: by_weight
 输球	shu qiu	100
 蜀山	shu shan	100
 舒适区	shu shi qu	100
-数推	shu tui	100
 戍卫	shu wei	100
 树屋	shu wu	100
 书信	shu xin	100
@@ -5132,34 +4582,32 @@ sort: by_weight
 舒雅	shu ya	100
 沭阳	shu yang	100
 书源	shu yuan	100
-淑元	shu yuan	100
 数值怪	shu zhi guai	100
-数字人概念股	shu zi ren gai nian gu	100
+数字产品制造业	shu zi chan pin zhi zao ye	100
 赎罪	shu zui	100
 刷屏	shua ping	100
+耍雪	shua xue	100
 帅呆了	shuai dai le	100
+双杯	shuang bei	100
 双城	shuang cheng	100
+双代	shuang dai	100
 双帝	shuang di	100
-双底	shuang di	100
 双帝之战	shuang di zhi zhan	100
 双高	shuang gao	100
-双管	shuang guan	100
-双后卫徐杰	shuang hou wei xu jie	100
 双汇	shuang hui	100
-双架	shuang jia	100
-双剑	shuang jian	100
+双金	shuang jin	100
 双卡	shuang ka	100
 爽看	shuang kan	100
 双可	shuang ke	100
+霜龙	shuang long	100
 双强	shuang qiang	100
-爽全	shuang quan	100
-双人包	shuang ren bao	100
 双人成行	shuang ren cheng xing	100
 双色球	shuang se qiu	100
 爽玩	shuang wan	100
 双五	shuang wu	100
 双系统	shuang xi tong	100
 双线	shuang xian	100
+双雄	shuang xiong	100
 双休	shuang xiu	100
 双一流	shuang yi liu	100
 双影奇境	shuang ying qi jing	100
@@ -5171,82 +4619,75 @@ sort: by_weight
 水姐	shui jie	100
 水晶	shui jing	100
 水晶宫	shui jing gong	100
+水均益	shui jun yi	100
 水蓝蓝	shui lan lan	100
 水利	shui li	100
 水门	shui men	100
 水泥地	shui ni di	100
 水鸟	shui niao	100
 水砂	shui sha	100
-水深	shui shen	100
-水卫士	shui wei shi	100
 税务师	shui wu shi	100
 谁稀罕	shui xi han	100
 税一	shui yi	100
 水蛭	shui zhi	100
-顺城	shun cheng	100
 顺德	shun de	100
-顺发恒能控股	shun fa heng neng kong gu	100
 顺丰	shun feng	100
 顺利	shun li	100
+顺钠	shun na	100
 顺遂	shun sui	100
+顺遂无忧	shun sui wu you	100
 顺走	shun zou	100
+说记	shuo ji	100
 说明天	shuo ming tian	100
 朔州	shuo zhou	100
 丝芭	si ba	100
 斯巴达	si ba da	100
-斯宾塞	si bin sai	100
-四川长虹	si chuan chang hong	100
-四川卫视	si chuan wei shi	100
 四词条	si ci tiao	100
 斯大林	si da lin	100
-四渡	si du	100
+伺服	si fu	100
 丝芙兰	si fu lan	100
-四冠王温瑞博	si guan wang wen rui bo	100
 四海	si hai	100
 四海一家	si hai yi jia	100
 四级	si ji	100
 四级翻译	si ji fan yi	100
 四级考试	si ji kao shi	100
 四季青	si ji qing	100
-四级英语考试	si ji ying yu kao shi	100
 四级作文	si ji zuo wen	100
+似锦	si jin	100
 思金神	si jin shen	100
 斯凯奇	si kai qi	100
-斯凯奇物流中心	si kai qi wu liu zhong xin	100
 丝柯克	si ke ke	100
 司空	si kong	100
 司空震	si kong zhen	100
 私联	si lian	100
-思林杰控股	si lin jie kong gu	100
 四六级	si liu ji	100
+斯玛特	si ma te	100
+四命	si ming	100
+死难者	si nan zhe	100
 斯诺克	si nuo ke	100
-斯诺克女子排名赛	si nuo ke nv zi pai ming sai	100
-四跑了	si pao le	100
 四强	si qiang	100
 四驱车	si qu che	100
-四曲面阔直板手机	si qu mian kuo zhi ban shou ji	100
 四杀	si sha	100
 四圣	si sheng	100
 私生	si sheng	100
 丝塔芙	si ta fu	100
+斯塔克	si ta ke	100
+思特奇	si te qi	100
 四听	si ting	100
+思婷	si ting	100
 斯图加特	si tu jia te	100
 思维导图	si wei dao tu	100
-四稳强支撑政策	si wen qiang zhi cheng zheng ce	100
 死刑	si xing	100
 四战	si zhan	100
 丝之歌	si zhi ge	100
-四抓	si zhua	100
 松弛感	song chi gan	100
 松岛	song dao	100
 宋哥	song ge	100
 宋江	song jiang	100
 松江	song jiang	100
 松伦	song lun	100
-嵩明	song ming	100
 宋茜	song qian	100
 松山湖	song shan hu	100
-松桃	song tao	100
 宋威龙	song wei long	100
 宋亚轩	song ya xuan	100
 宋雨琦	song yu qi	100
@@ -5258,12 +4699,11 @@ sort: by_weight
 苏北	su bei	100
 速冻	su dong	100
 速度快	su du kuai	100
-苏家屯	su jia tun	100
-速降	su jiang	100
+苏格兰公开赛	su ge lan gong kai sai	100
 苏姐	su jie	100
 苏联	su lian	100
 苏烈	su lie	100
-素面	su mian	100
+素龙	su long	100
 宿迁	su qian	100
 苏三	su san	100
 苏轼	su shi	100
@@ -5271,13 +4711,11 @@ sort: by_weight
 速通	su tong	100
 苏新皓	su xin hao	100
 苏醒	su xing	100
-苏阳	su yang	100
 宿友	su you	100
-素质课	su zhi ke	100
+苏州	su zhou	100
 宿醉	su zui	100
-酸奶碗	suan nai wan	100
+算术张量几何	suan shu zhang liang ji he	100
 酸胀	suan zhang	100
-绥德铁路	sui de tie lu	100
 绥化	sui hua	100
 隧铠	sui kai	100
 睢宁	sui ning	100
@@ -5285,9 +4723,13 @@ sort: by_weight
 碎片	sui pian	100
 碎钱	sui qian	100
 穗穗	sui sui	100
+岁岁平安	sui sui ping an	100
+岁星	sui xing	100
+遂许先帝以驱驰	sui xu xian di yi qu chi	100
 随州	sui zhou	100
 孙膑	sun bin	100
 孙策	sun ce	100
+孙恩盛	sun en sheng	100
 孙坚	sun jian	100
 孙俪	sun li	100
 孙楠	sun nan	100
@@ -5304,30 +4746,26 @@ sort: by_weight
 索道	suo dao	100
 索尔	suo er	100
 缩放	suo fang	100
-索杰恩	suo jie en	100
 缩量	suo liang	100
 所罗门	suo luo men	100
 娑娜	suo na	100
 索尼	suo ni	100
 锁头	suo tou	100
 索图	suo tu	100
+所愿皆所得	suo yuan jie suo de	100
 所在地	suo zai di	100
-锁帧	suo zhen	100
-他朝若是	ta chao ruo shi	100
-他朝若是同淋雪	ta chao ruo shi tong lin xue	100
 塌房了	ta fang le	100
-塔甘罗格市	ta gan luo ge shi	100
+塔克	ta ke	100
 塔露拉	ta lu la	100
 塔姆	ta mu	100
 塔斯汀	ta si ting	100
+她所眷爱的世界	ta suo juan ai de shi jie	100
 塔图姆	ta tu mu	100
 塔下	ta xia	100
 她真好看	ta zhen hao kan	100
 塔子	ta zi	100
 台北	tai bei	100
-台北个人演唱会	tai bei ge ren yan chang hui	100
 太仓	tai cang	100
-太辰光	tai chen guang	100
 太初	tai chu	100
 太刀	tai dao	100
 太妃	tai fei	100
@@ -5335,27 +4773,21 @@ sort: by_weight
 台风眼	tai feng yan	100
 太古	tai gu	100
 太谷	tai gu	100
-太河食品科技	tai he shi pin ke ji	100
+太鼓	tai gu	100
+台海	tai hai	100
 太湖	tai hu	100
-太华	tai hua	100
-太火爆	tai huo bao	100
-台积电	tai ji dian	100
+泰莱	tai lai	100
 泰勒	tai le	100
 台历	tai li	100
 台林	tai lin	100
 台铃	tai ling	100
 泰奶	tai nai	100
 太能	tai neng	100
-台球手	tai qiu shou	100
-台球桌	tai qiu zhuo	100
 泰森	tai sen	100
 台山	tai shan	100
 泰山	tai shan	100
 泰坦	tai tan	100
 台湾	tai wan	100
-台湾艺人吴克群	tai wan yi ren wu ke qun	100
-胎位	tai wei	100
-泰妍	tai yan	100
 太阳	tai yang	100
 太阳神	tai yang shen	100
 太一	tai yi	100
@@ -5363,52 +4795,45 @@ sort: by_weight
 泰州	tai zhou	100
 太子	tai zi	100
 太子妃	tai zi fei	100
+太子尖	tai zi jian	100
 郯城	tan cheng	100
-碳化硅pm模块	tan hua gui P M mo kuai	100
+弹劾案	tan he an	100
 檀健次	tan jian ci	100
 谭松韵	tan song yun	100
-谭维维	tan wei wei	100
+贪饕	tan tao	100
 谭咏麟	tan yong lin	100
 探岳	tan yue	100
 摊主	tan zhu	100
 糖巢	tang chao	100
 唐哥	tang ge	100
-唐国强	tang guo qiang	100
 糖葫芦	tang hu lu	100
 烫画机	tang hua ji	100
-唐九洲	tang jiu zhou	100
-唐麦克莱恩	tang mai ke lai en	100
 唐尼	tang ni	100
 唐唐	tang tang	100
 汤唯	tang wei	100
-唐舞麟	tang wu lin	100
 溏心蛋	tang xin dan	100
 唐嫣	tang yan	100
 淘宝	tao bao	100
 淘宝闪购	tao bao shan gou	100
 滔博	tao bo	100
-陶瓷龙头珂玛科技	tao ci long tou ke ma ke ji	100
-桃胶木薯	tao jiao mu shu	100
 淘金币	tao jin bi	100
 桃李	tao li	100
-桃木剑	tao mu jian	100
 逃生	tao sheng	100
 淘汰赛	tao tai sai	100
-逃脱者	tao tuo zhe	100
 桃晚安	tao wan an	100
 逃亡	tao wang	100
-淘锡坑钨矿区	tao xi keng wu kuang qu	100
 陶喆	tao zhe	100
 特奥多罗	te ao duo luo	100
 特别的人	te bie de ren	100
 特步	te bu	100
+特大杯	te da bei	100
 特朗普	te lang pu	100
 特例	te li	100
-特鲁姆普	te lu mu pu	100
 特尼尔	te ni er	100
+特首	te shou	100
 特斯拉	te si la	100
-特温特	te wen te	100
 特效药	te xiao yao	100
+特招	te zhao	100
 腾势	teng shi	100
 藤条	teng tiao	100
 滕王阁	teng wang ge	100
@@ -5417,7 +4842,7 @@ sort: by_weight
 腾讯视频	teng xun shi pin	100
 藤原	teng yuan	100
 滕州	teng zhou	100
-替补席偰李永炜	ti bu xi xie li yong wei	100
+缇宝	ti bao	100
 体彩	ti cai	100
 体操	ti cao	100
 梯队	ti dui	100
@@ -5427,6 +4852,7 @@ sort: by_weight
 鹈鹕	ti hu	100
 提款	ti kuan	100
 提名	ti ming	100
+提纳里	ti na li	100
 提欧	ti ou	100
 提欧奥特曼	ti ou ao te man	100
 提前金	ti qian jin	100
@@ -5437,25 +4863,18 @@ sort: by_weight
 体育中心	ti yu zhong xin	100
 天安门	tian an men	100
 天霸	tian ba	100
-天蚕土豆	tian can tu dou	100
-甜橙	tian cheng	100
 填词	tian ci	100
 天赐	tian ci	100
+天孚	tian fu	100
 天宫	tian gong	100
 天官赐福	tian guan ci fu	100
 天河城	tian he cheng	100
 天玑	tian ji	100
-天基导弹拦截器	tian ji dao dan lan jie qi	100
-天基反导武器	tian ji fan dao wu qi	100
-天基拦截技术	tian ji lan jie ji shu	100
-天基拦截装备	tian ji lan jie zhuang bei	100
 天际线	tian ji xian	100
-田嘉瑞	tian jia rui	100
 天降	tian jiang	100
 天界	tian jie	100
 田径	tian jing	100
 田柾国	tian jiu guo	100
-添可	tian ke	100
 天空岛	tian kong dao	100
 田雷	tian lei	100
 天冷	tian leng	100
@@ -5466,32 +4885,29 @@ sort: by_weight
 天美	tian mei	100
 天幕	tian mu	100
 天南	tian nan	100
-天齐锂业a股股份	tian qi li ye A gu gu fen	100
 天人	tian ren	100
+天融信	tian rong xin	100
 天山	tian shan	100
 天神	tian shen	100
-天神之眼方案	tian shen zhi yan fang an	100
-天使之翼	tian shi zhi yi	100
 天水	tian shui	100
 天坛	tian tan	100
 添添	tian tian	100
 天天开心	tian tian kai xin	100
 添望	tian wang	100
-天问	tian wen	100
 天文台	tian wen tai	100
 田曦薇	tian xi wei	100
-天星数科	tian xing shu ke	100
 田栩宁	tian xu ning	100
 天玄刀	tian xuan dao	100
 天旋地转	tian xuan di zhuan	100
-田阳	tian yang	100
 天依	tian yi	100
-田一鸣	tian yi ming	100
 天佑	tian you	100
 天娱	tian yu	100
 甜玉米	tian yu mi	100
 天娱数科	tian yu shu ke	100
+天灾	tian zai	100
+天灾人祸	tian zai ren huo	100
 天照	tian zhao	100
+田字格	tian zi ge	100
 挑杯	tiao bei	100
 调价	tiao jia	100
 调频	tiao pin	100
@@ -5501,28 +4917,27 @@ sort: by_weight
 调香师	tiao xiang shi	100
 调休	tiao xiu	100
 挑战杯	tiao zhan bei	100
-调制乳标签	tiao zhi ru biao qian	100
 贴脸开大	tie lian kai da	100
 铁门	tie men	100
 铁凝	tie ning	100
 铁骑	tie qi	100
 铁人	tie ren	100
-铁通	tie tong	100
 铁头	tie tou	100
 铁衣	tie yi	100
 听潮阁	ting chao ge	100
 停氪	ting ke	100
+停课	ting ke	100
+停课通知	ting ke tong zhi	100
 听力	ting li	100
 听牌	ting pai	100
 婷婷	ting ting	100
 听雨	ting yu	100
 厅长	ting zhang	100
-听证会	ting zheng hui	100
-停止内幕交易法案	ting zhi nei mu jiao yi fa an	100
+同胞	tong bao	100
 铜币	tong bi	100
 同乘	tong cheng	100
+桐城	tong cheng	100
 铜川	tong chuan	100
-通达	tong da	100
 通过率	tong guo lv	100
 童话继姐妹	tong hua ji jie mei	100
 同花顺	tong hua shun	100
@@ -5535,12 +4950,13 @@ sort: by_weight
 痛楼	tong lou	100
 铜牌	tong pai	100
 同仁	tong ren	100
-佟佟的异想世界	tong tong de yi xiang shi jie	100
+潼潼	tong tong	100
+通渭	tong wei	100
 同协	tong xie	100
 同谐	tong xie	100
+童星	tong xing	100
 同意	tong yi	100
 统一	tong yi	100
-统一军事调动规则	tong yi jun shi diao dong gui ze	100
 童禹坤	tong yu kun	100
 统治力	tong zhi li	100
 通州	tong zhou	100
@@ -5558,17 +4974,17 @@ sort: by_weight
 徒儿	tu er	100
 途观	tu guan	100
 突击兵	tu ji bing	100
+突击手	tu ji shou	100
 途径点	tu jing dian	100
 涂卡笔	tu ka bi	100
+图拉姆	tu la mu	100
 图雷	tu lei	100
-图灵ai共驾	tu ling A I gong jia	100
 吐鲁番	tu lu fan	100
+突破腊子口	tu po la zi kou	100
 突如其来	tu ru qi lai	100
-途锐	tu rui	100
 涂色	tu se	100
+屠守锷	tu shou e	100
 土特产	tu te chan	100
-凸透镜	tu tou jing	100
-兔腿	tu tui	100
 图推	tu tui	100
 突围	tu wei	100
 图文	tu wen	100
@@ -5582,41 +4998,36 @@ sort: by_weight
 团体	tuan ti	100
 团圆	tuan yuan	100
 团战	tuan zhan	100
-推动经济转型发展	tui dong jing ji zhuan xing fa zhan	100
 推关	tui guan	100
 褪黑素	tui hei su	100
-腿甲	tui jia	100
-推荐页	tui jian ye	100
+推平	tui ping	100
 推送	tui song	100
 推下	tui xia	100
 退休金	tui xiu jin	100
-退展	tui zhan	100
-拖挂	tuo gua	100
+托比	tuo bi	100
 脱节	tuo jie	100
 托卡	tuo ka	100
 拓宽	tuo kuan	100
 托伦斯	tuo lun si	100
 陀螺	tuo luo	100
 托尼	tuo ni	100
+脱贫	tuo pin	100
+脱贫攻坚	tuo pin gong jian	100
 拖沓	tuo ta	100
 拓维	tuo wei	100
 拓竹	tuo zhu	100
-托子	tuo zi	100
 佤邦	wa bang	100
 娃哈哈	wa ha ha	100
 挖掘机	wa jue ji	100
 挖掘者	wa jue zhe	100
-瓦拉内	wa la nei	100
-瓦蕾莎	wa lei sha	100
-瓦楞原纸期货	wa leng yuan zhi qi huo	100
 瓦列里	wa lie li	100
 蛙趣蛙趣	wa qu wa qu	100
+瓦塞尔	wa sai er	100
 瓦手	wa shou	100
 瓦瓦	wa wa	100
-娃娃们	wa wa men	100
 瓦屋山	wa wu shan	100
-瓦学弟	wa xue di	100
 外交	wai jiao	100
+外交部回应	wai jiao bu hui ying	100
 外径	wai jing	100
 外卡	wai ka	100
 外屏	wai ping	100
@@ -5627,8 +5038,10 @@ sort: by_weight
 外援	wai yuan	100
 外战	wai zhan	100
 万博	wan bo	100
+万磁王	wan ci wang	100
 万达	wan da	100
 万达茂	wan da mao	100
+腕带	wan dai	100
 万古	wan gu	100
 万豪	wan hao	100
 万家	wan jia	100
@@ -5637,74 +5050,57 @@ sort: by_weight
 万科	wan ke	100
 晚课	wan ke	100
 顽刻	wan ke	100
-万里马公司	wan li ma gong si	100
 完美世界	wan mei shi jie	100
 顽皮狗	wan pi gou	100
-万茜	wan qian	100
 顽强	wan qiang	100
 湾区	wan qu	100
 完赛	wan sai	100
 万圣节	wan sheng jie	100
-万兽之王	wan shou zhi wang	100
+万事顺遂	wan shi shun sui	100
 万斯	wan si	100
 万岁	wan sui	100
 晚晚	wan wan	100
-万项	wan xiang	100
 万象城	wan xiang cheng	100
 万象馆	wan xiang guan	100
 万象棋	wan xiang qi	100
 万象天地	wan xiang tian di	100
+玩雪了	wan xue le	100
 晚宴	wan yan	100
 万州	wan zhou	100
 挽昼	wan zhou	100
 丸子	wan zi	100
 王安宇	wang an yu	100
 王宝强	wang bao qiang	100
-王冰冰	wang bing bing	100
-王昶	wang chang	100
-王昶男双	wang chang nan shuang	100
-王楚琪	wang chu qi	100
 王楚钦	wang chu qin	100
-王楚钦孙颖莎	wang chu qin sun ying sha	100
 王楚然	wang chu ran	100
+旺达	wang da	100
 汪东城	wang dong cheng	100
+汪铎	wang duo	100
 王菲	wang fei	100
-王菲谢霆锋	wang fei xie ting feng	100
 汪峰	wang feng	100
 王刚	wang gang	100
 网格	wang ge	100
 王广	wang guang	100
 忘归人	wang gui ren	100
-王国之泪	wang guo zhi lei	100
 王鹤棣	wang he di	100
-网红猴潘趣	wang hong hou pan qu	100
-网红花少北	wang hong hua shao bei	100
-网红李佳琦	wang hong li jia qi	100
-网红苹果糖	wang hong ping guo tang	100
-网红食品苹果糖	wang hong shi pin ping guo tang	100
-网红小猴潘奇	wang hong xiao hou pan qi	100
-网红小猴潘趣	wang hong xiao hou pan qu	100
-网红小猕猴	wang hong xiao mi hou	100
 王嘉尔	wang jia er	100
-王佳怡	wang jia yi	100
 王嘉周	wang jia zhou	100
-王娇	wang jiao	100
 王杰	wang jie	100
-王金岭	wang jin ling	100
 网警	wang jing	100
+王俊杰	wang jun jie	100
 王俊凯	wang jun kai	100
 王老吉	wang lao ji	100
+王莉	wang li	100
 王力宏	wang li hong	100
 王琳凯	wang lin kai	100
 王橹杰	wang lu jie	100
-网络安全	wang luo an quan	100
 王曼昱	wang man yu	100
 王牌	wang pai	100
 王牌对王牌	wang pai dui wang pai	100
 网球	wang qiu	100
-王思聪	wang si cong	100
-王思琪	wang si qi	100
+王烁然	wang shuo ran	100
 汪苏泷	wang su long	100
+王太后	wang tai hou	100
 王甜心	wang tian xin	100
 汪汪队	wang wang dui	100
 王王队	wang wang dui	100
@@ -5712,145 +5108,125 @@ sort: by_weight
 王维	wang wei	100
 王晓东	wang xiao dong	100
 王心凌	wang xin ling	100
-王雪朦	wang xue meng	100
 汪洋	wang yang	100
-王瑶	wang yao	100
 王也	wang ye	100
 网易	wang yi	100
 王一博	wang yi bo	100
 王艺迪	wang yi di	100
 王以太	wang yi tai	100
-王奕芝	wang yi zhi	100
-望仔	wang zai	100
+王源	wang yuan	100
 王昭君	wang zhao jun	100
 王者	wang zhe	100
 王者荣耀	wang zhe rong yao	100
-王铮亮	wang zheng liang	100
 王祉怡	wang zhi yi	100
 王子璇	wang zi xuan	100
 王子轩	wang zi xuan	100
-王子异	wang zi yi	100
 微博	wei bo	100
 微博之夜	wei bo zhi ye	100
+胃肠镜	wei chang jing	100
 魏晨	wei chen	100
 伟大	wei da	100
 伟大的长征	wei da de chang zheng	100
 魏大勋	wei da xun	100
 韦德	wei de	100
+微店	wei dian	100
 微电影	wei dian ying	100
-围堵	wei du	100
 维度	wei du	100
-微短剧红果	wei duan ju hong guo	100
 维尔茨	wei er ci	100
 微风	wei feng	100
 威海	wei hai	100
+玮航科技	wei hang ke ji	100
 违纪	wei ji	100
 维嘉	wei jia	100
 魏家	wei jia	100
 伟杰	wei jie	100
 薇姐	wei jie	100
-维金斯	wei jin si	100
 维京	wei jing	100
 危局	wei ju	100
 维克多	wei ke duo	100
 维克托	wei ke tuo	100
 卫裤	wei ku	100
 维拉	wei la	100
-薇拉	wei la	100
 蔚来	wei lai	100
-蔚来智驾系统	wei lai zhi jia xi tong	100
 蔚蓝档案	wei lan dang an	100
 微粒贷	wei li dai	100
-围猎	wei lie	100
 卫龙	wei long	100
 韦鲁斯	wei lu si	100
 维罗妮卡	wei luo ni ka	100
 维密	wei mi	100
-帷幕	wei mu	100
 威能	wei neng	100
 为你闪耀	wei ni shan yao	100
 维尼修斯	wei ni xiu si	100
 威宁	wei ning	100
 薇诺娜	wei nuo na	100
-魏牌	wei pai	100
 尾盘	wei pan	100
-尾盘经济工作会议	wei pan jing ji gong zuo hui yi	100
 围裙	wei qun	100
 伟人	wei ren	100
 微软	wei ruan	100
 威少	wei shao	100
 威神	wei shen	100
-维什戴尔	wei shen dai er	100
 卫视	wei shi	100
 卫戍	wei shu	100
 卫戍协议	wei shu xie yi	100
+薇丝娜	wei si na	100
 薇斯纳	wei si na	100
 维斯塔潘	wei si ta pan	100
 薇薇安	wei wei an	100
 维吾尔族	wei wu er zu	100
 魏无羡	wei wu xian	100
 微信	wei xin	100
-微信小程序	wei xin xiao cheng xu	100
 微信支付	wei xin zhi fu	100
-纬旭智能	wei xu zhi neng	100
+未许之地	wei xu zhi di	100
 魏延	wei yan	100
 未央城	wei yang cheng	100
 卫衣	wei yi	100
-魏哲鸣	wei zhe ming	100
 伪装者	wei zhuang zhe	100
 魏子宸	wei zi chen	100
 文班	wen ban	100
 文班亚马	wen ban ya ma	100
 汶川	wen chuan	100
 问鼎	wen ding	100
-稳定型门将洛里	wen ding xing men jiang luo li	100
 文姬	wen ji	100
 文吉儿	wen ji er	100
 稳健	wen jian	100
 问界	wen jie	100
 温酒	wen jiu	100
-文俊	wen jun	100
 稳了	wen le	100
 问路	wen lu	100
-温妮莎	wen ni sha	100
+文墨	wen mo	100
 文强	wen qiang	100
 温瑞博	wen rui bo	100
-温瑞博组合	wen rui bo zu he	100
 温莎	wen sha	100
 稳市	wen shi	100
 温太医	wen tai yi	100
 温特	wen te	100
 文轩	wen xuan	100
 稳赢	wen ying	100
-文远	wen yuan	100
 文职	wen zhi	100
 温州大学	wen zhou da xue	100
 稳住	wen zhu	100
 翁法罗斯	weng fa luo si	100
 我爱我家	wo ai wo jia	100
-我的舅舅	wo de jiu jiu	100
 我的身后是祖国	wo de shen hou shi zu guo	100
 我的世界	wo de shi jie	100
 我的有罪之人	wo de you zui zhi ren	100
-沃尔	wo er	100
 沃尔玛	wo er ma	100
 沃尔沃	wo er wo	100
+我候补	wo hou bu	100
 蜗居	wo ju	100
 我考六级	wo kao liu ji	100
 我没错	wo mei cuo	100
 我们	wo men	100
+我们的蓝调时光	wo men de lan diao shi guang	100
 我们来了	wo men lai le	100
 沃什	wo shi	100
-沃芽	wo ya	100
 沃雅妮莎	wo ya ni sha	100
 我要冷死了	wo yao leng si le	100
 我在	wo zai	100
 我真没招了	wo zhen mei zhao le	100
+吾辈自强	wu bei zi qiang	100
 乌巢	wu chao	100
-乌称	wu cheng	100
-无串扰的量子网络	wu chuan rao de liang zi wang luo	100
 武大	wu da	100
-五代机	wu dai ji	100
 武当	wu dang	100
 悟道	wu dao	100
 吴迪	wu di	100
@@ -5860,7 +5236,6 @@ sort: by_weight
 雾都	wu du	100
 吾恩	wu en	100
 误封	wu feng	100
-芜扶信息咨询公司	wu fu xin xi zi xun gong si	100
 五公	wu gong	100
 武功山	wu gong shan	100
 乌龟	wu gui	100
@@ -5868,106 +5243,105 @@ sort: by_weight
 乌海	wu hai	100
 武汉	wu han	100
 武汉大学	wu han da xue	100
+武汉黄鹤楼公园	wu han huang he lou gong yuan	100
+武汉下雪了	wu han xia xue le	100
 芜湖	wu hu	100
+误击	wu ji	100
 无尽冬日	wu jin dong ri	100
 吴京	wu jing	100
+乌军	wu jun	100
 乌克兰	wu ke lan	100
 乌克兰国防部	wu ke lan guo fang bu	100
+乌克兰卡空军基地	wu ke lan ka kong jun ji di	100
 乌克兰空军	wu ke lan kong jun	100
 吴克群	wu ke qun	100
-无可替代	wu ke ti dai	100
 悟空	wu kong	100
-五矿科技创新基金	wu kuang ke ji chuang xin ji jin	100
+武库	wu ku	100
 乌兰	wu lan	100
-乌兰察布	wu lan cha bu	100
 吴磊	wu lei	100
-物理ai	wu li A I	100
 五粮液	wu liang ye	100
-五粮液会员店	wu liang ye hui yuan dian	100
 五菱	wu ling	100
 伍六七	wu liu qi	100
 乌龙镇	wu long zhen	100
 乌鲁木齐	wu lu mu qi	100
 舞美	wu mei	100
+五命	wu ming	100
 无名	wu ming	100
 无名之辈	wu ming zhi bei	100
-无名之辈意义非凡	wu ming zhi bei yi yi fei fan	100
-乌姆斯拉尔号	wu mu si la er hao	100
-无暖	wu nuan	100
 舞女	wu nv	100
-五女一	wu nv yi	100
 武器	wu qi	100
 武器池	wu qi chi	100
 吴奇隆	wu qi long	100
 无期迷途	wu qi mi tu	100
 无人机	wu ren ji	100
-无人机翼龙x	wu ren ji yi long X	100
 无人深空	wu ren shen kong	100
 乌萨奇	wu sa qi	100
 乌萨斯	wu sa si	100
 无色	wu se	100
+武僧	wu seng	100
 武圣	wu sheng	100
 巫师	wu shi	100
 武士裤	wu shi ku	100
 巫师三	wu shi san	100
 吴世勋	wu shi xun	100
 无双	wu shuang	100
+雾凇	wu song	100
 舞台	wu tai	100
 无题	wu ti	100
 五条悟	wu tiao wu	100
 梧桐树	wu tong shu	100
-呜哇嘡	wu wa tang	100
+勿忘	wu wang	100
+勿忘国耻	wu wang guo chi	100
+勿忘历史	wu wang li shi	100
 无畏	wu wei	100
 武威	wu wei	100
 无畏契约	wu wei qi yue	100
 悟悟	wu wu	100
 五五开	wu wu kai	100
+无锡	wu xi	100
 无限大	wu xian da	100
 无限暖暖	wu xian nuan nuan	100
-无限速	wu xian su	100
+无限期	wu xian qi	100
 武校	wu xiao	100
 雾行千山	wu xing qian shan	100
 无袖	wu xiu	100
 吴宣仪	wu xuan yi	100
 无言	wu yan	100
-无烟北京	wu yan bei jing	100
 吴彦祖	wu yan zu	100
-五洋自控股份	wu yang zi kong gu fen	100
-五洋自控股票	wu yang zi kong gu piao	100
 巫妖	wu yao	100
 五一	wu yi	100
 五一广场	wu yi guang chang	100
 武夷山	wu yi shan	100
-吴宜泽	wu yi ze	100
 无印良品	wu yin liang pin	100
 无语子	wu yu zi	100
 婺源	wu yuan	100
-五岳	wu yue	100
 五月天	wu yue tian	100
 乌镇	wu zhen	100
 五指山	wu zhi shan	100
 无中生有	wu zhong sheng you	100
+五洲新春	wu zhou xin chun	100
 乌兹	wu zi	100
 污渍	wu zi	100
 物资	wu zi	100
 雾子	wu zi	100
+无作业日	wu zuo ye ri	100
+西安	xi an	100
 锡安	xi an	100
 西安事变	xi an shi bian	100
 西安饮食	xi an yin shi	100
+洗霸	xi ba	100
+西班牙人	xi ban ya ren	100
 喜报	xi bao	100
-西贝公司	xi bei gong si	100
-西贝牧场	xi bei mu chang	100
 西部计划	xi bu ji hua	100
 喜茶	xi cha	100
 西昌	xi chang	100
-西成铁路	xi cheng tie lu	100
 惜春	xi chun	100
 希尔顿	xi er dun	100
-玺哥	xi ge	100
 西固	xi gu	100
 西湖	xi hu	100
-西湖醋鱼	xi hu cu yu	100
 西湖区	xi hu qu	100
+西极	xi ji	100
+西吉县	xi ji xian	100
 西甲	xi jia	100
 戏剧	xi ju	100
 喜来登	xi lai deng	100
@@ -5976,21 +5350,17 @@ sort: by_weight
 昔涟	xi lian	100
 希罗	xi luo	100
 喜马拉雅	xi ma la ya	100
-西门子工业	xi men zi gong ye	100
 西宁	xi ning	100
 希诺宁	xi nuo ning	100
-西平	xi ping	100
 喜人	xi ren	100
 喜人奇妙夜	xi ren qi miao ye	100
 息肉	xi rou	100
 细弱	xi ruo	100
 喜三	xi san	100
 戏神	xi shen	100
-牺牲品	xi sheng pin	100
 西施	xi shi	100
 西双版纳	xi shuang ban na	100
 稀碎	xi sui	100
-稀土	xi tu	100
 希沃	xi wo	100
 西西亚	xi xi ya	100
 西校区	xi xiao qu	100
@@ -6000,78 +5370,77 @@ sort: by_weight
 西游记	xi you ji	100
 西苑	xi yuan	100
 戏乐	xi yue	100
-喜越汽车设备公司	xi yue qi che she bei gong si	100
+西子廊桥	xi zi lang qiao	100
 下白了	xia bai le	100
 下半	xia ban	100
 下波	xia bo	100
 厦大	xia da	100
 下单的	xia dan de	100
+下的不小	xia de bu xiao	100
 下的好大	xia de hao da	100
 下跌	xia die	100
 瑕蝶	xia die	100
 遐蝶	xia die	100
+下冻雨	xia dong yu	100
 侠兜	xia dou	100
 下个季节	xia ge ji jie	100
 峡谷	xia gu	100
+峡谷来信	xia gu lai xin	100
 厦航	xia hang	100
+下好大的雪	xia hao da de xue	100
+下好大雪	xia hao da xue	100
 夏禾	xia he	100
 夏侯惇	xia hou dun	100
-夏决	xia jue	100
 下落	xia luo	100
 夏洛特	xia luo te	100
+厦门	xia men	100
 夏鸣星	xia ming xing	100
 下嫩大	xia nen da	100
 下盘	xia pan	100
 下期预告	xia qi yu gao	100
 辖区	xia qu	100
-夏日重现	xia ri chong xian	100
-夏日口袋	xia ri kou dai	100
-霞山	xia shan	100
 遐思	xia si	100
 夏娃	xia wa	100
 夏夏	xia xia	100
 夏萧因	xia xiao yin	100
+下雪天	xia xue tian	100
+下雪子	xia xue zi	100
 夏彦	xia yan	100
 下野	xia ye	100
-下一届暴雪嘉年华	xia yi jie bao xue jia nian hua	100
 下一局	xia yi ju	100
 夏一可	xia yi ke	100
 侠隐	xia yin	100
 夏音	xia yin	100
 侠影	xia ying	100
 下雨天	xia yu tian	100
+下这么大雪	xia zhe me da xue	100
 瞎子	xia zi	100
 侠佐	xia zuo	100
 先辈	xian bei	100
 现场	xian chang	100
-现代捷尼赛思	xian dai jie ni sai si	100
-霰弹	xian dan	100
-先导片	xian dao pian	100
+先出发再说	xian chu fa zai shuo	100
 先到先得	xian dao xian de	100
 先帝不以臣卑鄙	xian di bu yi chen bei bi	100
 限定金	xian ding jin	100
-弦动未来科技公司	xian dong wei lai ke ji gong si	100
 馅儿	xian er	100
 宪法	xian fa	100
-宪法宣传	xian fa xuan chuan	100
 先锋	xian feng	100
 贤哥	xian ge	100
 鲜花	xian hua	100
 仙剑	xian jian	100
 仙剑奇侠传	xian jian qi xia zhuan	100
-仙剑四	xian jian si	100
 仙境	xian jing	100
 陷阱	xian jing	100
-线控底盘技术	xian kong di pan ji shu	100
 咸口	xian kou	100
 限量	xian liang	100
+先烈	xian lie	100
 限免	xian mian	100
 仙逆	xian ni	100
 咸宁	xian ning	100
 线圈	xian quan	100
-现任ceo蒋焘	xian ren C E O jiang tao	100
 限时点卷	xian shi dian juan	100
 线束	xian shu	100
+限五	xian wu	100
 闲暇	xian xia	100
 先行	xian xing	100
 显眼包	xian yan bao	100
@@ -6079,41 +5448,35 @@ sort: by_weight
 现役	xian yi	100
 仙游	xian you	100
 闲鱼	xian yu	100
-闲鱼平台	xian yu ping tai	100
+咸鱼飞升	xian yu fei sheng	100
 鲜芋仙	xian yu xian	100
 闲云	xian yun	100
 现在就出发	xian zai jiu chu fa	100
 现在就出发第四季	xian zai jiu chu fa di si ji	100
 仙舟	xian zhou	100
-湘超	xiang chao	100
-乡村振兴投资基金	xiang cun zhen xing tou zi ji jin	100
-相干量子通信网络	xiang gan liang zi tong xin wang luo	100
+香草籽	xiang cao zi	100
 香港	xiang gang	100
-香港混双半决赛	xiang gang hun shuang ban jue sai	100
-香港wtt冠军赛	xiang gang W T T guan jun sai	100
 香格里拉	xiang ge li la	100
 香骨鸡	xiang gu ji	100
 香蕉夹	xiang jiao jia	100
-巷口	xiang kou	100
 项链	xiang lian	100
 向量	xiang liang	100
-翔霖	xiang lin	100
-相柳	xiang liu	100
 香炉	xiang lu	100
 香蜜	xiang mi	100
 香奈儿	xiang nai er	100
 响起	xiang qi	100
 向前	xiang qian	100
-香肉	xiang rou	100
 香山	xiang shan	100
 相提并论	xiang ti bing lun	100
 湘西	xiang xi	100
 象行记	xiang xing ji	100
 襄阳	xiang yang	100
-湘阴	xiang yin	100
+向野	xiang ye	100
 向鱼	xiang yu	100
 小霸王	xiao ba wang	100
 小保底	xiao bao di	100
+小宝弟	xiao bao di	100
+小冰雹	xiao bing bao	100
 小波特	xiao bo te	100
 校车	xiao che	100
 小城	xiao cheng	100
@@ -6129,6 +5492,8 @@ sort: by_weight
 消防	xiao fang	100
 小肥	xiao fei	100
 消费券	xiao fei quan	100
+消费税	xiao fei shui	100
+小分	xiao fen	100
 小海	xiao hai	100
 小孩哥	xiao hai ge	100
 小孩姐	xiao hai jie	100
@@ -6136,17 +5501,12 @@ sort: by_weight
 小黑猫	xiao hei mao	100
 小红	xiao hong	100
 小红书	xiao hong shu	100
-小红书平台	xiao hong shu ping tai	100
-小猴子punch	xiao hou zi P U N C H	100
 小虎牙	xiao hu ya	100
 小花仙	xiao hua xian	100
 小黄鸭	xiao huang ya	100
 校级	xiao ji	100
 小佳	xiao jia	100
-小嘉	xiao jia	100
 小将	xiao jiang	100
-小将卡马尔达	xiao jiang ka ma er da	100
-小节	xiao jie	100
 萧敬腾	xiao jing teng	100
 小酒馆	xiao jiu guan	100
 小巨人	xiao ju ren	100
@@ -6158,31 +5518,24 @@ sort: by_weight
 小落	xiao luo	100
 校门	xiao men	100
 校门口	xiao men kou	100
-小盟	xiao meng	100
 小米	xiao mi	100
-小猕猴punch	xiao mi hou P U N C H	100
-小米集团	xiao mi ji tuan	100
-小米澎程n车型	xiao mi peng cheng N che xing	100
 小米手环	xiao mi shou huan	100
 小米手机	xiao mi shou ji	100
 小苗	xiao miao	100
 小明	xiao ming	100
 小穆	xiao mu	100
+小南	xiao nan	100
 小炮	xiao pao	100
 小鹏	xiao peng	100
-小鹏gx车型	xiao peng G X che xing	100
-小鹏gx汽车	xiao peng G X qi che	100
-小鹏xos	xiao peng X O S	100
 小苹果	xiao ping guo	100
+小琼斯	xiao qiong si	100
 削球	xiao qiu	100
 削球手	xiao qiu shou	100
 小沈阳	xiao shen yang	100
 小升初	xiao sheng chu	100
 小诗	xiao shi	100
-小时榜	xiao shi bang	100
 小说家	xiao shuo jia	100
 小锁	xiao suo	100
-笑探太平镇	xiao tan tai ping zhen	100
 小特	xiao te	100
 小天才	xiao tian cai	100
 小王子	xiao wang zi	100
@@ -6194,121 +5547,95 @@ sort: by_weight
 肖像权	xiao xiang quan	100
 小香猪	xiao xiang zhu	100
 小小号	xiao xiao hao	100
+小星河	xiao xing he	100
 小雪花	xiao xue hua	100
 小雪了	xiao xue le	100
+晓燕	xiao yan	100
 萧炎	xiao yan	100
-小杨哥	xiao yang ge	100
-小洋山北作业区	xiao yang shan bei zuo ye qu	100
-小药	xiao yao	100
-小叶子	xiao ye zi	100
 孝义	xiao yi	100
 萧逸	xiao yi	100
-小艺输入法	xiao yi shu ru fa	100
 消音	xiao yin	100
 晓宇	xiao yu	100
-小缘	xiao yuan	100
-啸月	xiao yue	100
 小月亮	xiao yue liang	100
 校运会	xiao yun hui	100
 小泽	xiao ze	100
 肖战	xiao zhan	100
+小震	xiao zhen	100
+小震不用跑	xiao zhen bu yong pao	100
 小猪佩奇	xiao zhu pei qi	100
 携程	xie cheng	100
-携充电宝乘机新规	xie chong dian bao cheng ji xin gui	100
 协防	xie fang	100
 谢拉格	xie la ge	100
 谢娜	xie na	100
+谢泼德	xie po de	100
 蟹钳	xie qian	100
-谢却山	xie que shan	100
 泄题	xie ti	100
 谢霆锋	xie ting feng	100
 协同	xie tong	100
-协信	xie xin	100
+协鑫	xie xin	100
+协鑫集成	xie xin ji cheng	100
 邪修	xie xiu	100
 写译	xie yi	100
-写真集	xie zhen ji	100
 蝎子	xie zi	100
-新版本聊斋	xin ban ben liao zhai	100
-新版贺岁纪念币	xin ban he sui ji nian bi	100
-新版剧集聊斋	xin ban ju ji liao zhai	100
-新版食品安全国标	xin ban shi pin an quan guo biao	100
-新版食用盐标准	xin ban shi yong yan biao zhun	100
-新版星球大战	xin ban xing qiu da zhan	100
-新版astra	xin ban A S T R A	100
-新宝	xin bao	100
+新版豆包	xin ban dou bao	100
 新车	xin che	100
 辛德拉	xin de la	100
+新地	xin di	100
 新地图	xin di tu	100
+新电影人逢喜事	xin dian ying ren feng xi shi	100
 心动小镇	xin dong xiao zhen	100
 新粉	xin fen	100
 信丰	xin feng	100
-新股酷芯	xin gu ku xin	100
-新冠口服药物	xin guan kou fu yao wu	100
-新光天地	xin guang tian di	100
 新国标	xin guo biao	100
-新行政令	xin hang zheng ling	100
+新国标款充电宝	xin guo biao kuan chong dian bao	100
+新海诚	xin hai cheng	100
 新和鸣	xin he ming	100
 心话	xin hua	100
 新化	xin hua	100
 新花	xin hua	100
+心患	xin huan	100
 新季节	xin ji jie	100
-新机体	xin ji ti	100
 心尖尖	xin jian jian	100
-新建区	xin jian qu	100
-新疆煤炭	xin jiang mei tan	100
-新疆煤炭外运	xin jiang mei tan wai yun	100
-新津	xin jin	100
-新剧朝玉阶	xin ju chao yu jie	100
-新剧聊斋	xin ju liao zhai	100
 新剧情	xin ju qing	100
-新剧铁证	xin ju tie zheng	100
 新角色	xin jue se	100
 辛克莱	xin ke lai	100
 新裤子	xin ku zi	100
-新款pro机型	xin kuan P R O ji xing	100
 新郎	xin lang	100
 新郎新娘	xin lang xin niang	100
 新联邦	xin lian bang	100
 心连心	xin lian xin	100
+新聊斋	xin liao zhai	100
+新聊斋开播	xin liao zhai kai bo	100
 心率	xin lv	100
 新媒体	xin mei ti	100
 新密	xin mi	100
 心迷宫之三重罪	xin mi gong zhi san zhong zui	100
 心魔	xin mo	100
 新模式	xin mo shi	100
+新模型	xin mo xing	100
 新娘	xin niang	100
 新皮肤	xin pi fu	100
-芯片元器件	xin pian yuan qi jian	100
-芯片租借模式	xin pian zu jie mo shi	100
+芯片股	xin pian gu	100
 辛普森	xin pu sen	100
-辛普森一家撞车	xin pu sen yi jia zhuang che	100
 新人	xin ren	100
-新人温瑞博	xin ren wen rui bo	100
 新锐	xin rui	100
 新三国	xin san guo	100
+新深渊	xin shen yuan	100
 新生	xin sheng	100
-新时代文艺高峰	xin shi dai wen yi gao feng	100
-新食品安全国标	xin shi pin an quan guo biao	100
-新时尚大片	xin shi shang da pian	100
-新食用盐	xin shi yong yan	100
-新食用盐标准	xin shi yong yan biao zhun	100
-新食用盐国标	xin shi yong yan guo biao	100
 心兽	xin shou	100
-心诉定档	xin su ding dang	100
+新手池	xin shou chi	100
+新四星	xin si xing	100
 新闻联播	xin wen lian bo	100
 信息课	xin xi ke	100
 新希望	xin xi wang	100
 新乡	xin xiang	100
-新享	xin xiang	100
 新星	xin xing	100
-新型锂离子电池	xin xing li li zi dian chi	100
-新秀温瑞博	xin xiu wen rui bo	100
+新型全国产超节点	xin xing quan guo chan chao jie dian	100
 薪血	xin xue	100
 信阳	xin yang	100
 信宜	xin yi	100
 新沂	xin yi	100
-新一代玛莎拉蒂	xin yi dai ma sha la di	100
-新一期esg评级	xin yi qi E S G ping ji	100
+新一代超节点	xin yi dai chao jie dian	100
 新音	xin yin	100
 新英雄	xin ying xiong	100
 新游	xin you	100
@@ -6316,13 +5643,16 @@ sort: by_weight
 鑫源	xin yuan	100
 新月	xin yue	100
 心月狐	xin yue hu	100
-新掌门人袁庆伟	xin zhang men ren yuan qing wei	100
+鑫仔	xin zai	100
 心之钢	xin zhi gang	100
 忻州	xin zhou	100
+新周	xin zhou	100
+新周本	xin zhou ben	100
 新专	xin zhuan	100
+新专辑	xin zhuan ji	100
+新专辑是名王菲	xin zhuan ji shi ming wang fei	100
 新作	xin zuo	100
-新ceo蒋焘	xin C E O jiang tao	100
-新gpu深算四号	xin G P U shen suan si hao	100
+新ep是名王菲	xin E P shi ming wang fei	100
 星巴克	xing ba ke	100
 星布	xing bu	100
 星布谷	xing bu gu	100
@@ -6330,25 +5660,26 @@ sort: by_weight
 行测	xing ce	100
 星超导	xing chao dao	100
 星尘	xing chen	100
-星飞帆	xing fei fan	100
+星反应	xing fan ying	100
 幸福者退让	xing fu zhe tui rang	100
 星光大赏	xing guang da shang	100
 星光对决	xing guang dui jue	100
-星光卡	xing guang ka	100
 星轨	xing gui	100
-星河湾	xing he wan	100
-星河万里	xing he wan li	100
 猩红	xing hong	100
 兴化	xing hua	100
 幸会	xing hui	100
 星魂	xing hun	100
+星际战甲	xing ji zhan jia	100
 星舰	xing jian	100
 星姐	xing jie	100
 刑警	xing jing	100
+星爵	xing jue	100
 星扩散	xing kuo san	100
 醒来	xing lai	100
+星链	xing lian	100
 星芒	xing mang	100
 星眠	xing mian	100
+星启	xing qi	100
 星期八	xing qi ba	100
 星琼	xing qiong	100
 星穹	xing qiong	100
@@ -6365,57 +5696,47 @@ sort: by_weight
 星铁	xing tie	100
 星象	xing xiang	100
 醒醒	xing xing	100
+星星人	xing xing ren	100
 星夜	xing ye	100
 兴义	xing yi	100
 星元	xing yuan	100
 幸运咖	xing yun ka	100
 星战	xing zhan	100
-行政执法	xing zheng zhi fa	100
-星之海	xing zhi hai	100
 雄安	xiong an	100
-雄安一卡通	xiong an yi ka tong	100
 熊出没	xiong chu mo	100
 熊大	xiong da	100
-熊凛	xiong lin	100
 雄鹿	xiong lu	100
-雄伟	xiong wei	100
 熊掌	xiong zhang	100
-胸主动脉覆膜支架	xiong zhu dong mai fu mo zhi jia	100
-秀彬	xiu bin	100
 秀禾	xiu he	100
-修可芙	xiu ke fu	100
+休盘	xiu pan	100
 秀山	xiu shan	100
 修水	xiu shui	100
-休闲游戏	xiu xian you xi	100
-徐必成	xu bi cheng	100
 许昌	xu chang	100
 徐东	xu dong	100
-徐冬冬	xu dong dong	100
 许飞	xu fei	100
 虚构	xu gou	100
+虚构叙事	xu gou xu shi	100
+徐浩	xu hao	100
 徐和谊	xu he yi	100
 虚幻武器	xu huan wu qi	100
 许家印	xu jia yin	100
 徐佳莹	xu jia ying	100
 徐杰	xu jie	100
-徐均朔	xu jun shuo	100
+许晋亨	xu jin heng	100
+徐静雨	xu jing yu	100
 叙拉古	xu la gu	100
 徐来	xu lai	100
+叙利亚	xu li ya	100
 徐良	xu liang	100
 序列	xu lie	100
 序列号	xu lie hao	100
 徐明浩	xu ming hao	100
-许墨	xu mo	100
 虚胖	xu pang	100
-许晴	xu qing	100
 旭日	xu ri	100
 徐若晗	xu ruo han	100
-许劭	xu shao	100
 虚狩	xu shou	100
-徐庶	xu shu	100
-蓄水	xu shui	100
+虚数	xu shu	100
 许嵩	xu song	100
-徐湘平	xu xiang ping	100
 许昕	xu xin	100
 徐徐	xu xu	100
 旭旭宝宝	xu xu bao bao	100
@@ -6424,8 +5745,6 @@ sort: by_weight
 续约	xu yue	100
 序章	xu zhang	100
 虚照	xu zhao	100
-徐振轩	xu zhen xuan	100
-宣布结婚	xuan bu jie hun	100
 炫彩蛋	xuan cai dan	100
 宣城	xuan cheng	100
 选出	xuan chu	100
@@ -6436,54 +5755,64 @@ sort: by_weight
 玄机	xuan ji	100
 宣讲	xuan jiang	100
 悬念	xuan nian	100
+玄全	xuan quan	100
 轩染	xuan ran	100
 选人	xuan ren	100
 炫神	xuan shen	100
-选手温瑞博	xuan shou wen rui bo	100
-选手早田希娜	xuan shou zao tian xi na	100
 宣威	xuan wei	100
 玄武	xuan wu	100
 玄武湖	xuan wu hu	100
-玄武山	xuan wu shan	100
 悬崖	xuan ya	100
 旋转木马	xuan zhuan mu ma	100
 雪豹	xue bao	100
 雪碧	xue bi	100
+雪场	xue chang	100
+雪大	xue da	100
+雪大的	xue da de	100
+雪大了	xue da le	100
+雪地模式	xue di mo shi	100
 学而思	xue er si	100
 学法	xue fa	100
 学功夫	xue gong fu	100
-雪孩子	xue hai zi	100
+雪好大	xue hao da	100
 雪假	xue jia	100
-血迷宫	xue mi gong	100
+雪景	xue jing	100
+雪粒子	xue li zi	100
+雪灵兽	xue ling shou	100
+雪米子	xue mi zi	100
 雪女	xue nv	100
-学前篇	xue qian pian	100
+雪人	xue ren	100
 薛仁雅	xue ren ya	100
 血色全传	xue se quan zhuan	100
 学生证	xue sheng zheng	100
-学识	xue shi	100
+雪水	xue shui	100
 学硕	xue shuo	100
+雪天	xue tian	100
+雪王	xue wang	100
 雪乡	xue xiang	100
 学信网	xue xin wang	100
 血性	xue xing	100
 雪熊	xue xiong	100
 学业	xue ye	100
+学业进步	xue ye jin bu	100
+学业有成	xue ye you cheng	100
 雪御前	xue yu qian	100
+雪仗	xue zhang	100
+薛甄珠	xue zhen zhu	100
 薛之谦	xue zhi qian	100
 雪中悍刀行	xue zhong han dao xing	100
+雪珠	xue zhu	100
 学子	xue zi	100
 雪子	xue zi	100
 雪籽	xue zi	100
 血族	xue zu	100
-迅策科技	xun ce ke ji	100
-巡店	xun dian	100
 讯飞	xun fei	100
-循环街区	xun huan jie qu	100
 巡回	xun hui	100
 迅捷	xun jie	100
-训练基地	xun lian ji di	100
+巡猎	xun lie	100
 寻梦	xun meng	100
 迅猛龙	xun meng long	100
-寻味	xun wei	100
+浚县	xun xian	100
 巡游	xun you	100
 雅安	ya an	100
 丫蛋	ya dan	100
@@ -6497,14 +5826,12 @@ sort: by_weight
 亚马逊	ya ma xun	100
 亚米	ya mi	100
 鸭皮	ya pi	100
+亚婆离	ya po li	100
 亚瑟士	ya se shi	100
 鸭舌	ya she	100
 雅诗兰黛	ya shi lan dai	100
 雅思	ya si	100
 亚太	ya tai	100
-亚太经合组织	ya tai jing he zu zhi	100
-亚特兰大	ya te lan da	100
-鸭头肉	ya tou rou	100
 亚轩	ya xuan	100
 丫丫	ya ya	100
 鸭鸭	ya ya	100
@@ -6514,13 +5841,11 @@ sort: by_weight
 压制	ya zhi	100
 亚洲	ya zhou	100
 压轴	ya zhou	100
-亚洲顶级乒乓赛事	ya zhou ding ji ping pang sai shi	100
-亚洲乒乓球锦标赛	ya zhou ping pang qiu jin biao sai	100
-亚洲乒坛	ya zhou ping tan	100
+亚洲国际电影节	ya zhou guo ji dian ying jie	100
 鸭嘴兽	ya zui shou	100
 延安	yan an	100
 闫桉	yan an	100
-延保	yan bao	100
+颜安	yan an	100
 延边	yan bian	100
 腌菜	yan cai	100
 盐场	yan chang	100
@@ -6531,38 +5856,31 @@ sort: by_weight
 研二	yan er	100
 烟绯	yan fei	100
 严浩翔	yan hao xiang	100
-咽喉癌	yan hou ai	100
 烟花	yan hua	100
-烟花厂	yan hua chang	100
 宴会节	yan hui jie	100
-宴会厅	yan hui ting	100
 烟火气	yan huo qi	100
 研究所	yan jiu suo	100
 盐粒	yan li	100
 言论	yan lun	100
-颜宁	yan ning	100
 岩雀	yan que	100
 颜如玉	yan ru yu	100
-岩山	yan shan	100
-岩山科技	yan shan ke ji	100
 衍生物	yan sheng wu	100
 鼹鼠	yan shu	100
-淹水	yan shui	100
 烟台科技	yan tai ke ji	100
-研讨班	yan tao ban	100
+烟台科技学院	yan tai ke ji xue yuan	100
 炎王龙	yan wang long	100
 演武	yan wu	100
 烟雾	yan wu	100
 言行	yan xing	100
 言语	yan yu	100
-演员高圣远	yan yuan gao sheng yuan	100
-演员金靖	yan yuan jin jing	100
-演员林沐然	yan yuan lin mu ran	100
-演员刘萧旭	yan yuan liu xiao xu	100
-演员倪虹洁	yan yuan ni hong jie	100
-演员邱泽	yan yuan qiu ze	100
-演员张萌	yan yuan zhang meng	100
-演员周迅	yan yuan zhou xun	100
+演员郭宇欣	yan yuan guo yu xin	100
+演员侯明昊	yan yuan hou ming hao	100
+演员刘宇	yan yuan liu yu	100
+演员罗云熙	yan yuan luo yun xi	100
+演员任嘉伦	yan yuan ren jia lun	100
+演员荣梓杉	yan yuan rong zi shan	100
+演员张亮	yan yuan zhang liang	100
+演员赵早儿	yan yuan zhao zao er	100
 燕云	yan yun	100
 燕云十六声	yan yun shi liu sheng	100
 研招网	yan zhao wang	100
@@ -6571,33 +5889,29 @@ sort: by_weight
 杨博文	yang bo wen	100
 羊钞	yang chao	100
 杨超越	yang chao yue	100
-阳澄湖	yang cheng hu	100
 杨丞琳	yang cheng lin	100
 羊村	yang cun	100
 杨迪	yang di	100
 阳谷	yang gu	100
-阳谷县	yang gu xian	100
-阳光诺和控股	yang guang nuo he kong gu	100
-阳光诺和控股公司	yang guang nuo he kong gu gong si	100
-央行降息	yang hang jiang xi	100
+杨慧	yang hui	100
 阳江	yang jiang	100
+洋节	yang jie	100
 杨坤	yang kun	100
 养老金	yang lao jin	100
 杨林	yang lin	100
 杨龙	yang long	100
 杨幂	yang mi	100
 仰慕	yang mu	100
-羊年贺岁纪念币	yang nian he sui ji nian bi	100
-羊年贺岁纪念币钞	yang nian he sui ji nian bi chao	100
+羊年春晚	yang nian chun wan	100
+羊年春晚官宣	yang nian chun wan guan xuan	100
 杨千嬅	yang qian hua	100
 阳泉	yang quan	100
-杨蓉	yang rong	100
 羊肉汤	yang rou tang	100
-洋山西段i码头	yang shan xi duan I ma tou	100
 央视	yang shi	100
-央视星光会客厅	yang shi xing guang hui ke ting	100
+央视春晚	yang shi chun wan	100
+央视跨年晚会	yang shi kua nian wan hui	100
+央视新闻	yang shi xin wen	100
 阳朔	yang shuo	100
-杨婷	yang ting	100
 羊驼	yang tuo	100
 仰望	yang wang	100
 杨威	yang wei	100
@@ -6606,63 +5920,64 @@ sort: by_weight
 秧秧	yang yang	100
 阳阳	yang yang	100
 杨毅	yang yi	100
+杨颖	yang ying	100
 杨有林	yang you lin	100
 杨紫	yang zi	100
 杨紫琼	yang zi qiong	100
 摇摆	yao bai	100
+遥测	yao ce	100
 药厂	yao chang	100
+摇动	yao dong	100
 药二	yao er	100
-遥感五十六号卫星	yao gan wu shi liu hao wei xing	100
 爻光	yao guang	100
 妖狐	yao hu	100
 妖姬	yao ji	100
 耀佳音	yao jia yin	100
 耀嘉音	yao jia yin	100
+要结冰	yao jie bing	100
 药老	yao lao	100
 爻老板	yao lao ban	100
 姚明	yao ming	100
 摇奶茶	yao nai cha	100
-药神	yao shen	100
 药师	yao shi	100
-瑶台	yao tai	100
+遥十六火箭	yao shi liu huo jian	100
+遥十六运载火箭	yao shi liu yun zai huo jian	100
 耀文	yao wen	100
+摇醒了	yao xing le	100
 瑶瑶	yao yao	100
 耀耀	yao yao	100
+药浴	yao yu	100
 药宗	yao zong	100
 药综	yao zong	100
-夜坝	ye ba	100
 野榜	ye bang	100
 野辅	ye fu	100
 野火	ye huo	100
 野鸡奖	ye ji jiang	100
 夜兰	ye lan	100
+叶莲娜	ye lian na	100
 耶路撒冷	ye lu sa leng	100
 叶罗丽	ye luo li	100
-叶洛亚	ye luo ya	100
 夜幕之下	ye mu zhi xia	100
-夜排	ye pai	100
 夜市	ye shi	100
 叶师傅	ye shi fu	100
 椰树	ye shu	100
 野树莓	ye shu mei	100
-叶童	ye tong	100
 叶问	ye wen	100
 叶文洁	ye wen jie	100
-叶问舟	ye wen zhou	100
 野心家	ye xin jia	100
 爷爷不泡茶	ye ye bu pao cha	100
 爷爷奶奶那些事	ye ye nai nai na xie shi	100
 椰子树	ye zi shu	100
 伊埃斯	yi ai si	100
-医保辅助生殖政策	yi bao fu zhu sheng zhi zheng ce	100
-医保个账资金	yi bao ge zhang zi jin	100
 一波	yi bo	100
+衣橱	yi chu	100
 宜春	yi chun	100
+意大利	yi da li	100
 一代人	yi dai ren	100
 一等奖	yi deng jiang	100
 乙方	yi fang	100
+一方有难	yi fang you nan	100
 伊芙琳	yi fu lin	100
-乙肝集采药	yi gan ji cai yao	100
 一哥	yi ge	100
 异格	yi ge	100
 毅哥	yi ge	100
@@ -6678,71 +5993,52 @@ sort: by_weight
 遗迹	yi ji	100
 一加	yi jia	100
 意甲	yi jia	100
-议价	yi jia	100
 一家亲	yi jia qin	100
 一建	yi jian	100
 意见	yi jian	100
-易捷	yi jie	100
+一箭双星	yi jian shuang xing	100
 以旧换新	yi jiu huan xin	100
 壹决	yi jue	100
-一卡通	yi ka tong	100
-异拉	yi la	100
-易拉宝	yi la bao	100
 依兰	yi lan	100
+艺蓝	yi lan	100
 伊朗	yi lang	100
-伊劳拉	yi lao la	100
 伊蕾娜	yi lei na	100
+易立竞	yi li jing	100
 医疗保险	yi liao bao xian	100
-翼龙无人机	yi long wu ren ji	100
-翼龙x型无人机	yi long X xing wu ren ji	100
 一路顺风	yi lu shun feng	100
-议论文	yi lun wen	100
+伊洛伊	yi luo yi	100
 伊梅	yi mei	100
 移民	yi min	100
 伊莫	yi mo	100
-一念关山	yi nian guan shan	100
-一念江南	yi nian jiang nan	100
 一年一度	yi nian yi du	100
 易怒	yi nu	100
 一诺	yi nuo	100
-伊旗	yi qi	100
 遗器	yi qi	100
 一切如你所见	yi qie ru ni suo jian	100
 一球	yi qiu	100
-一拳超人	yi quan chao ren	100
 异人	yi ren	100
-艺人刘萧旭	yi ren liu xiao xu	100
-艺人孟子义	yi ren meng zi yi	100
-艺人孙盛希	yi ren sun sheng xi	100
-艺人吴克群	yi ren wu ke qun	100
+艺人荣梓杉	yi ren rong zi shan	100
+艺人张亮	yi ren zhang liang	100
+艺人赵早儿	yi ren zhao zao er	100
 一人之下	yi ren zhi xia	100
 异人之下	yi ren zhi xia	100
-艺人周震南	yi ren zhou zhen nan	100
+伊萨克	yi sa ke	100
 以色列	yi se lie	100
-以色列安全内阁	yi se lie an quan nei ge	100
 以色列议会	yi se lie yi hui	100
 以闪	yi shan	100
 沂山	yi shan	100
-以闪亮	yi shan liang	100
 以闪亮之名	yi shan liang zhi ming	100
-一笙	yi sheng	100
 医师	yi shi	100
 一束花	yi shu hua	100
 艺术家	yi shu jia	100
 艺术节	yi shu jie	100
 艺术品	yi shu pin	100
-艺术指导	yi shu zhi dao	100
-伊塔	yi ta	100
-以太坊	yi tai fang	100
 伊藤	yi teng	100
+壹同制作	yi tong zhi zuo	100
 一突	yi tu	100
 意图	yi tu	100
-一围	yi wei	100
 义乌	yi wu	100
 议息会议	yi xi hui yi	100
-易县	yi xian	100
-一线队	yi xian dui	100
-一线控灵蜥底盘	yi xian kong ling xi di pan	100
 异想天开	yi xiang tian kai	100
 宜兴	yi xing	100
 一选	yi xuan	100
@@ -6750,26 +6046,26 @@ sort: by_weight
 益阳	yi yang	100
 一氧化碳	yi yang hua tan	100
 易烊千玺	yi yang qian xi	100
-一夜安眠	yi ye an mian	100
-一夜入冬	yi ye ru dong	100
-意义非凡	yi yi fei fan	100
-移远xr算力单元	yi yuan X R suan li dan yuan	100
 一造	yi zao	100
 驿站	yi zhan	100
+易中天	yi zhong tian	100
 宜州	yi zhou	100
-医专	yi zhuan	100
-遗作	yi zuo	100
 阴兵	yin bing	100
 饮茶	yin cha	100
-因凡蒂诺	yin fan di nuo	100
-银河航天	yin he hang tian	100
+银川	yin chuan	100
+印度	yin du	100
+银河护卫队	yin he hu wei dui	100
 银河左岸	yin he zuo an	100
+隐患排查治理条例	yin huan pai cha zhi li tiao li	100
 银灰	yin hui	100
 银基	yin ji	100
 银角	yin jiao	100
+音节	yin jie	100
 尹净汉	yin jing han	100
 银狼	yin lang	100
 银龙	yin long	100
+隐瞒之事	yin man zhi shi	100
+隐秘的角落	yin mi de jiao luo	100
 隐匿	yin ni	100
 银色	yin se	100
 隐身	yin shen	100
@@ -6778,40 +6074,37 @@ sort: by_weight
 阴司	yin si	100
 引体向上	yin ti xiang shang	100
 阴险	yin xian	100
-音效卡	yin xiao ka	100
+隐形女	yin xing nv	100
 阴阳师	yin yang shi	100
 银翼	yin yi	100
 音译	yin yi	100
 音音	yin yin	100
-因缘	yin yuan	100
-因缘精灵	yin yuan jing ling	100
+音玉	yin yu	100
 饮月	yin yue	100
-音乐盒	yin yue he	100
 音乐节	yin yue jie	100
 音乐缘计划	yin yue yuan ji hua	100
-应变	ying bian	100
+银装素裹	yin zhuang su guo	100
 英超	ying chao	100
-英超豪门	ying chao hao men	100
-影帝周润发	ying di zhou run fa	100
 英歌	ying ge	100
 英格兰	ying ge lan	100
 英冠	ying guan	100
+英国	ying guo	100
 影后	ying hou	100
 赢家	ying jia	100
 鹰角	ying jiao	100
-英锦赛	ying jin sai	100
 营口	ying kou	100
 赢麻了	ying ma le	100
+鹰派	ying pai	100
+英配	ying pei	100
+影评	ying ping	100
 赢球	ying qiu	100
 影石	ying shi	100
 影视飓风	ying shi ju feng	100
-硬实力	ying shi li	100
 鹰潭	ying tan	100
 英特尔	ying te er	100
 英伟达	ying wei da	100
 英雄	ying xiong	100
 英雄池	ying xiong chi	100
-英雄杀	ying xiong sha	100
 营业图	ying ye tu	100
 英语六级	ying yu liu ji	100
 英语四级	ying yu si ji	100
@@ -6820,30 +6113,33 @@ sort: by_weight
 嬴政	ying zheng	100
 影之刃	ying zhi ren	100
 影之刃零	ying zhi ren ling	100
+英专生	ying zhuan sheng	100
+影子调查队	ying zi diao cha dui	100
 佣兵	yong bing	100
 永存	yong cun	100
 永恩	yong en	100
 永辉	yong hui	100
 永劫无间	yong jie wu jian	100
-永清广高铁	yong qing guang gao tie	100
 用人	yong ren	100
 勇士	yong shi	100
 永泰	yong tai	100
 用心	yong xin	100
 永兴	yong xing	100
+永远不死	yong yuan bu si	100
 永州	yong zhou	100
 邮差	you chai	100
 尤长靖	you chang jing	100
 有大	you da	100
 犹大	you da	100
+又地震	you di zhen	100
+有点滑	you dian hua	100
 有点紧张	you dian jin zhang	100
 有点离谱	you dian li pu	100
 有点凉	you dian liang	100
 油管	you guan	100
-幼猴punch	you hou P U N C H	100
-游记	you ji	100
 优酷	you ku	100
 游历	you li	100
+幽灵外卖	you ling wai mai	100
 游龙	you long	100
 游牧	you mu	100
 尤尼克斯	you ni ke si	100
@@ -6852,124 +6148,117 @@ sort: by_weight
 游骑兵	you qi bing	100
 友圈	you quan	100
 友商	you shang	100
+鼬神	you shen	100
 优势	you shi	100
+由是感激	you shi gan ji	100
 右手	you shou	100
 尤文	you wen	100
+尤文图斯	you wen tu si	100
 优先级	you xian ji	100
 游行	you xing	100
 柚叶	you ye	100
+友谊长存	you yi chang cun	100
 优衣库	you yi ku	100
 有一手	you yi shou	100
 幽影	you ying	100
 幽幽	you you	100
 又又又	you you you	100
-邮政	you zheng	100
 游走	you zou	100
+呦yo快线	you Y O kuai xian	100
 雨爱	yu ai	100
 育碧	yu bi	100
-渝超	yu chao	100
-余承东	yu cheng dong	100
+余波	yu bo	100
+雨补	yu bu	100
+庾澄庆	yu cheng qing	100
 玉池	yu chi	100
 玉簟秋	yu dian qiu	100
-于东来	yu dong lai	100
 余额宝	yu e bao	100
 喻繁	yu fan	100
-俞飞鸿	yu fei hong	100
-御风	yu feng	100
 预告片	yu gao pian	100
-羽哥	yu ge	100
 玉桂狗	yu gui gou	100
 雨果	yu guo	100
-于海田	yu hai tian	100
 宇航员	yu hang yuan	100
 于和伟	yu he wei	100
-于洪	yu hong	100
-渝怀场	yu huai chang	100
 玉环	yu huan	100
-玉环海塘安澜工程	yu huan hai tang an lan gong cheng	100
 余晖	yu hui	100
+雨季诗章	yu ji shi zhang	100
 宇将军	yu jiang jun	100
 鱼姐	yu jie	100
 预警	yu jing	100
-玉昆	yu kun	100
-宇蓝研究院	yu lan yan jiu yuan	100
 余力	yu li	100
 榆林	yu lin	100
 玉林	yu lin	100
 御龙	yu long	100
-玉龙穿空	yu long chuan kong	100
 玉龙雪山	yu long xue shan	100
 雨露	yu lu	100
 羽毛球	yu mao qiu	100
-余梦	yu meng	100
-雨梦	yu meng	100
-鱼苗	yu miao	100
+遇难	yu nan	100
+豫能	yu neng	100
 预判	yu pan	100
 雨披	yu pi	100
 雨琦	yu qi	100
 玉麒麟	yu qi lin	100
 于谦	yu qian	100
 愚人金	yu ren jin	100
-宇闪	yu shan	100
+愚人众	yu ren zhong	100
 玉山	yu shan	100
 雨神	yu shen	100
 于适	yu shi	100
 宇树	yu shu	100
-宇树开源机器人	yu shu kai yuan ji qi ren	100
+宇树科技	yu shu ke ji	100
 虞书欣	yu shu xin	100
 虞书欣工作室	yu shu xin gong zuo shi	100
-雨刷	yu shua	100
-羽坛女帝安洗莹	yu tan nv di an xi ying	100
 御天	yu tian	100
 雨婷	yu ting	100
 雨桐	yu tong	100
 玉兔	yu tu	100
+豫味暖冬	yu wei nuan dong	100
 玉溪	yu xi	100
 玉玺	yu xi	100
-遇袭	yu xi	100
 预下载	yu xia zai	100
-盂县	yu xian	100
+雨雪	yu xue	100
+雨靴	yu xue	100
+雨雪天	yu xue tian	100
 雨雪天气	yu xue tian qi	100
 喻言	yu yan	100
 欲言难止	yu yan nan zhi	100
-于阳	yu yang	100
 余姚	yu yao	100
 语音包	yu yin bao	100
 瑜瑜	yu yu	100
 语语	yu yu	100
 郁郁	yu yu	100
 余宇涵	yu yu han	100
+玉泽	yu ze	100
 预兆	yu zhao	100
 愚者	yu zhe	100
 余震	yu zhen	100
 宇智波	yu zhi bo	100
+雨之城	yu zhi cheng	100
 遇知音	yu zhi yin	100
+榆中	yu zhong	100
+宇宙	yu zhou	100
 宇宙机器人	yu zhou ji qi ren	100
 宇宙之心	yu zhou zhi xin	100
-远程导弹系统	yuan cheng dao dan xi tong	100
-原党组成员朱昌杰	yuan dang zu cheng yuan zhu chang jie	100
 园丁	yuan ding	100
+远东地区	yuan dong di qu	100
 源哥	yuan ge	100
 远哥	yuan ge	100
 远古	yuan gu	100
 原号主	yuan hao zhu	100
 袁基	yuan ji	100
-缘计划	yuan ji hua	100
 袁记云饺	yuan ji yun jiao	100
 远见	yuan jian	100
-源杰科技股份	yuan jie ke ji gu fen	100
-远距离量子纠缠	yuan ju li liang zi jiu chan	100
+源杰	yuan jie	100
 原力	yuan li	100
 愿礼	yuan li	100
 圆梦	yuan meng	100
-源梦	yuan meng	100
-元让	yuan rang	100
+圆明园	yuan ming yuan	100
+原批	yuan pi	100
+愿平安	yuan ping an	100
+源千代	yuan qian dai	100
+渊上	yuan shang	100
 原神	yuan shen	100
-原首席运营官蒋焘	yuan shou xi yun ying guan jiang tao	100
 元坦	yuan tan	100
-原厅长徐湘平	yuan ting zhang xu xiang ping	100
-鸢尾花	yuan wei hua	100
-圆心	yuan xin	100
 原形	yuan xing	100
 原形毕露	yuan xing bi lu	100
 袁一琦	yuan yi qi	100
@@ -6983,49 +6272,49 @@ sort: by_weight
 圆锥曲线	yuan zhui qu xian	100
 原子弹	yuan zi dan	100
 原子之心	yuan zi zhi xin	100
-原ceo蒋焘	yuan C E O jiang tao	100
 阅兵	yue bing	100
+阅读	yue du	100
 月付	yue fu	100
-月宫	yue gong	100
+月感电	yue gan dian	100
 约基奇	yue ji qi	100
-月结晶	yue jie jing	100
-越剧	yue ju	100
+月老庙	yue lao miao	100
+约老师	yue lao shi	100
 乐理	yue li	100
 岳麓区	yue lu qu	100
 岳麓山	yue lu shan	100
-约罗	yue luo	100
+月评	yue ping	100
 月球	yue qiu	100
 约瑟夫	yue se fu	100
 约书亚	yue shu ya	100
 越塔	yue ta	100
+越位	yue wei	100
 岳阳	yue yang	100
 悦悦	yue yue	100
 岳云鹏	yue yun peng	100
 芸阿娜	yun a na	100
+云巴	yun ba	100
 云宝	yun bao	100
 云包场	yun bao chang	100
 云冰山	yun bing shan	100
-云彩	yun cai	100
 运城	yun cheng	100
 云初	yun chu	100
 云初令	yun chu ling	100
+云初令大结局	yun chu ling da jie ju	100
 云顶之弈	yun ding zhi yi	100
-云朵新巡演	yun duo xin xun yan	100
+运动员张家齐	yun dong yuan zhang jia qi	100
 云浮	yun fu	100
-运管	yun guan	100
 运河	yun he	100
 云集	yun ji	100
 云间	yun jian	100
 运来	yun lai	100
-云岭茉莉	yun ling mo li	100
+云璃	yun li	100
 云露	yun lu	100
 韵母	yun mu	100
 云南白药	yun nan bai yao	100
 云旗	yun qi	100
-云企nscale	yun qi N S C A L E	100
+运球	yun qiu	100
 云闪付	yun shan fu	100
 云台	yun tai	100
-云台相机赛道	yun tai xiang ji sai dao	100
 云玩家	yun wan jia	100
 云雾	yun wu	100
 云霄	yun xiao	100
@@ -7043,6 +6332,7 @@ sort: by_weight
 再会长江	zai hui chang jiang	100
 再来一次	zai lai yi ci	100
 再旅	zai lv	100
+灾区	zai qu	100
 载人	zai ren	100
 载物	zai wu	100
 赞赏	zan shang	100
@@ -7053,13 +6343,14 @@ sort: by_weight
 早春晴朗	zao chun qing lang	100
 枣糕	zao gao	100
 早高峰	zao gao feng	100
+造梦师	zao meng shi	100
 早苗	zao miao	100
 早鸟	zao niao	100
 早田	zao tian	100
 早田希娜	zao tian xi na	100
+早雾	zao wu	100
 造型师	zao xing shi	100
 枣庄	zao zhuang	100
-泽拉斯	ze la si	100
 泽丽	ze li	100
 泽连斯基	ze lian si ji	100
 泽泽	ze ze	100
@@ -7071,13 +6362,10 @@ sort: by_weight
 炸弹	zha dan	100
 炸弹猫	zha dan mao	100
 炸弹人	zha dan ren	100
-炸服	zha fu	100
 炸鸡叔	zha ji shu	100
 炸开	zha kai	100
 扎克	zha ke	100
-扎克伯格夫妇	zha ke bo ge fu fu	100
 扎口	zha kou	100
-榨油	zha you	100
 战报	zhan bao	100
 战车	zhan che	100
 站出来	zhan chu lai	100
@@ -7094,7 +6382,6 @@ sort: by_weight
 战令	zhan ling	100
 战略	zhan lue	100
 詹姆斯	zhan mu si	100
-站前	zhan qian	100
 战区	zhan qu	100
 斩杀线	zhan sha xian	100
 战神	zhan shen	100
@@ -7102,27 +6389,24 @@ sort: by_weight
 战术	zhan shu	100
 占位	zhan wei	100
 站位	zhan wei	100
-战战	zhan zhan	100
-张安达	zhang an da	100
+展信佳	zhan xin jia	100
+崭新之日	zhan xin zhi ri	100
+战衣	zhan yi	100
 张柏芝	zhang bai zhi	100
 张本	zhang ben	100
-张本美和	zhang ben mei he	100
-张本智和	zhang ben zhi he	100
 张碧晨	zhang bi chen	100
 张博	zhang bo	100
 张驰	zhang chi	100
 张楚岚	zhang chu lan	100
+张纯如	zhang chun ru	100
 张福正	zhang fu zheng	100
 长官	zhang guan	100
 张桂源	zhang gui yuan	100
-张国庆	zhang guo qing	100
-张国清	zhang guo qing	100
 张国荣	zhang guo rong	100
 张涵	zhang han	100
 张函瑞	zhang han rui	100
-张豪	zhang hao	100
-章昊	zhang hao	100
 张恒	zhang heng	100
+张宏璞	zhang hong pu	100
 张怀义	zhang huai yi	100
 张极	zhang ji	100
 张继科	zhang ji ke	100
@@ -7130,16 +6414,19 @@ sort: by_weight
 张家界	zhang jia jie	100
 张家口	zhang jia kou	100
 张佳乐	zhang jia le	100
-张佳宁	zhang jia ning	100
+张家齐	zhang jia qi	100
 张杰	zhang jie	100
 张婧仪	zhang jing yi	100
-张居正	zhang ju zheng	100
 张峻豪	zhang jun hao	100
+张亮	zhang liang	100
+张亮麻辣烫	zhang liang ma la tang	100
+张亮麻辣烫公司	zhang liang ma la tang gong si	100
+张亮麻辣烫品牌方	zhang liang ma la tang pin pai fang	100
 张辽	zhang liao	100
 张凌赫	zhang ling he	100
 张灵玉	zhang ling yu	100
+张璐	zhang lu	100
 张萌	zhang meng	100
-张淼怡	zhang miao yi	100
 漳浦	zhang pu	100
 张起灵	zhang qi ling	100
 章丘	zhang qiu	100
@@ -7147,129 +6434,125 @@ sort: by_weight
 张若昀	zhang ruo yun	100
 张韶涵	zhang shao han	100
 掌声	zhang sheng	100
-张水华	zhang shui hua	100
-张颂文	zhang song wen	100
 掌瓦	zhang wa	100
 张万森	zhang wan sen	100
+张伟博	zhang wei bo	100
+张欣	zhang xin	100
 张新成	zhang xin cheng	100
 张馨予	zhang xin yu	100
 张雪	zhang xue	100
 张雪峰	zhang xue feng	100
-张雪机车	zhang xue ji che	100
 张学友	zhang xue you	100
-张艳	zhang yan	100
+张亚东	zhang ya dong	100
 张掖	zhang ye	100
 张译	zhang yi	100
 张一鸣	zhang yi ming	100
 张奕然	zhang yi ran	100
 张艺兴	zhang yi xing	100
-张懿赵杰代表	zhang yi zhao jie dai biao	100
 张勇	zhang yong	100
 张予德	zhang yu de	100
 章鱼哥	zhang yu ge	100
 张雨涵	zhang yu han	100
 张予曦	zhang yu xi	100
-张禹珍	zhang yu zhen	100
 张远	zhang yuan	100
 张元英	zhang yuan ying	100
 张月	zhang yue	100
 张云龙	zhang yun long	100
 张泽禹	zhang ze yu	100
-张展硕	zhang zhan shuo	100
+张昭	zhang zhao	100
 张钊	zhang zhao	100
 张真源	zhang zhen yuan	100
-张真源庆生	zhang zhen yuan qing sheng	100
 张震岳	zhang zhen yue	100
 张之维	zhang zhi wei	100
 漳州	zhang zhou	100
 张子墨	zhang zi mo	100
+章子怡	zhang zi yi	100
 张作霖	zhang zuo lin	100
 赵本山	zhao ben shan	100
 赵大	zhao da	100
-赵公山	zhao gong shan	100
 招行	zhao hang	100
 朝花夕拾	zhao hua xi shi	100
 赵怀真	zhao huai zhen	100
 召回	zhao hui	100
-兆级量子密钥	zhao ji liang zi mi yue	100
 赵今麦	zhao jin mai	100
-招考院	zhao kao yuan	100
 赵丽颖	zhao li ying	100
 照料	zhao liao	100
 赵露思	zhao lu si	100
-招募令	zhao mu ling	100
 赵鹏	zhao peng	100
 招聘会	zhao pin hui	100
 肇庆	zhao qing	100
-招商船舶工业	zhao shang chuan bo gong ye	100
-赵四	zhao si	100
 昭通	zhao tong	100
-赵小童	zhao xiao tong	100
+兆威机电	zhao wei ji dian	100
 赵信	zhao xin	100
 赵心童	zhao xin tong	100
 朝阳	zhao yang	100
-兆易	zhao yi	100
 赵雨凡	zhao yu fan	100
 赵云	zhao yun	100
-赵昭仪	zhao zhao yi	100
+赵早儿	zhao zao er	100
+朝朝宝	zhao zhao bao	100
 浙大网新	zhe da wang xin	100
 折叠屏	zhe die ping	100
+这个雪	zhe ge xue	100
 折痕	zhe hen	100
-浙江省径山村	zhe jiang sheng jing shan cun	100
-浙江省科协	zhe jiang sheng ke xie	100
-浙江医药股份	zhe jiang yi yao gu fen	100
+浙江	zhe jiang	100
+浙江跨年演唱会	zhe jiang kua nian yan chang hui	100
+浙江衢州隧道	zhe jiang qu zhou sui dao	100
+浙江卫视	zhe jiang wei shi	100
 这六级	zhe liu ji	100
 遮天	zhe tian	100
 谪星	zhe xing	100
 这一秒过火	zhe yi miao guo huo	100
-折月亮	zhe yue liang	100
+珍爱	zhen ai	100
+珍爱和平	zhen ai he ping	100
 侦察兵	zhen cha bing	100
 真唱	zhen chang	100
 真成	zhen cheng	100
 真刺激	zhen ci ji	100
 阵地	zhen di	100
 真东西	zhen dong xi	100
-震耳欲聋	zhen er yu long	100
 震感	zhen gan	100
 甄嬛传	zhen huan zhuan	100
 镇魂街	zhen hun jie	100
+震级	zhen ji	100
 镇江	zhen jiang	100
 珍姐	zhen jie	100
 珍品	zhen pin	100
 真强	zhen qiang	100
-真人秀我是名人	zhen ren xiu wo shi ming ren	100
 阵容	zhen rong	100
 真伤	zhen shang	100
 震慑	zhen she	100
 镇守	zhen shou	100
+侦探	zhen tan	100
+真探	zhen tan	100
 针头	zhen tou	100
 真维斯	zhen wei si	100
 真我	zhen wo	100
+真下雪	zhen xia xue	100
 阵型	zhen xing	100
+振兴中华	zhen xing zhong hua	100
 真言	zhen yan	100
 阵营赛	zhen ying sai	100
-蓁蓁	zhen zhen	100
+震源	zhen yuan	100
 珍重	zhen zhong	100
+震中	zhen zhong	100
 真昼	zhen zhou	100
 真珠	zhen zhu	100
-珍珠港	zhen zhu gang	100
 贞子	zhen zi	100
 甄子丹	zhen zi dan	100
 整场	zheng chang	100
 郑成灿	zheng cheng can	100
-证代廖保宇	zheng dai liao bao yu	100
 正定	zheng ding	100
 整段	zheng duan	100
 争锋	zheng feng	100
 争锋赛	zheng feng sai	100
 正佳	zheng jia	100
+证监会	zheng jian hui	100
 郑凯	zheng kai	100
 蒸馏	zheng liu	100
 正路	zheng lu	100
 正面	zheng mian	100
 郑朋	zheng peng	100
 整容	zheng rong	100
-正荣	zheng rong	100
 郑润泽	zheng run ze	100
 正赛	zheng sai	100
 征神	zheng shen	100
@@ -7281,11 +6564,9 @@ sort: by_weight
 铮铮	zheng zheng	100
 蒸蒸日上	zheng zheng ri shang	100
 整治	zheng zhi	100
-政治局	zheng zhi ju	100
 挚爱	zhi ai	100
 直板	zhi ban	100
 至本	zhi ben	100
-职测	zhi ce	100
 纸袋	zhi dai	100
 值得买	zhi de mai	100
 至冬	zhi dong	100
@@ -7293,38 +6574,27 @@ sort: by_weight
 知否	zhi fou	100
 支付宝	zhi fu bao	100
 知更鸟	zhi geng niao	100
-智和	zhi he	100
 指环王	zhi huan wang	100
 指挥官	zhi hui guan	100
+忮忌	zhi ji	100
 智己	zhi ji	100
-智己ls	zhi ji L S	100
 智驾	zhi jia	100
-智驾策略	zhi jia ce lue	100
-智驾车险	zhi jia che xian	100
-智驾汽车	zhi jia qi che	100
-智驾险试点	zhi jia xian shi dian	100
 指尖谋杀	zhi jian mou sha	100
 直角肩	zhi jiao jian	100
-质量效应	zhi liang xiao ying	100
 织梦	zhi meng	100
 智敏	zhi min	100
-知名女演员张萌	zhi ming nv yan yuan zhang meng	100
-知名演员张萌	zhi ming yan yuan zhang meng	100
-职能化组织架构	zhi neng hua zu zhi jia gou	100
+智能声音增强功能	zhi neng sheng yin zeng qiang gong neng	100
 智能体	zhi neng ti	100
 纸尿裤	zhi niao ku	100
 织女	zhi nv	100
-智谱	zhi pu	100
 智取	zhi qu	100
 值日	zhi ri	100
-至上励合	zhi shang li he	100
 纸条	zhi tiao	100
 直推	zhi tui	100
 知网	zhi wang	100
 职务	zhi wu	100
 之喜	zhi xi	100
 知夏	zhi xia	100
-执行董事代慧忠	zhi xing dong shi dai hui zhong	100
 知行合一	zhi xing he yi	100
 智学网	zhi xue wang	100
 执业	zhi ye	100
@@ -7338,134 +6608,87 @@ sort: by_weight
 执政	zhi zheng	100
 之之	zhi zhi	100
 蜘蛛侠	zhi zhu xia	100
-众安	zhong an	100
-中保投智汇新嘉兴	zhong bao tou zhi hui xin jia xing	100
-中本聪	zhong ben cong	100
 众宾欢也	zhong bin huan ye	100
-中冰建交	zhong bing jian jiao	100
 中部	zhong bu	100
 中餐	zhong can	100
 中超	zhong chao	100
 忠臣	zhong chen	100
-中储粮	zhong chu liang	100
 重锤	zhong chui	100
-中村	zhong cun	100
 仲达	zhong da	100
 中单	zhong dan	100
-中电装集采	zhong dian zhuang ji cai	100
+中方回应	zhong fang hui ying	100
 中锋	zhong feng	100
-中锋陶汉林	zhong feng tao han lin	100
 中福袋	zhong fu dai	100
 中古	zhong gu	100
 中关村	zhong guan cun	100
 中国	zhong guo	100
-中国奥运计划	zhong guo ao yun ji hua	100
-中国版arena	zhong guo ban A R E N A	100
 中国长城	zhong guo chang cheng	100
-中国纯电乘用车	zhong guo chun dian cheng yong che	100
-中国单板滑雪u池	zhong guo dan ban hua xue U chi	100
 中国电信	zhong guo dian xin	100
 中国队	zhong guo dui	100
-中国复合材料学会	zhong guo fu he cai liao xue hui	100
-中国服务	zhong guo fu wu	100
-中国服务业	zhong guo fu wu ye	100
-中国国务院	zhong guo guo wu yuan	100
-中国国羽女团	zhong guo guo yu nv tuan	100
-中国海警	zhong guo hai jing	100
-中国海洋石油集团	zhong guo hai yang shi you ji tuan	100
-中国航展	zhong guo hang zhan	100
-中国花滑队	zhong guo hua hua dui	100
-中国抗灾稳产体系	zhong guo kang zai wen chan ti xi	100
-中国女嫌犯钱志敏	zhong guo nv xian fan qian zhi min	100
-中国女选手周苡竹	zhong guo nv xuan shou zhou yi zhu	100
-中国汽车进口法案	zhong guo qi che jin kou fa an	100
-中国球员孙心然	zhong guo qiu yuan sun xin ran	100
-中国球员张懿赵杰	zhong guo qiu yuan zhang yi zhao jie	100
-中国式	zhong guo shi	100
-中国台湾	zhong guo tai wan	100
-中国体育总局	zhong guo ti yu zong ju	100
-中国小将周苡竹	zhong guo xiao jiang zhou yi zhu	100
-中国新能源车市场	zhong guo xin neng yuan che shi chang	100
-中国幸福城市论坛	zhong guo xing fu cheng shi lun tan	100
-中国熊猫债	zhong guo xiong mao zhai	100
-中国选手王艺迪	zhong guo xuan shou wang yi di	100
-中国选手周苡竹	zhong guo xuan shou zhou yi zhu	100
+中国海牛号钻机	zhong guo hai niu hao zuan ji	100
+中国苹果	zhong guo ping guo	100
+中国式现代化	zhong guo shi xian dai hua	100
 中国移动	zhong guo yi dong	100
 中国银行	zhong guo yin hang	100
-中国驻印度使馆	zhong guo zhu yin du shi guan	100
-中国自贸协定	zhong guo zi mao xie ding	100
-中国足球领域	zhong guo zu qiu ling yu	100
+中国足协	zhong guo zu xie	100
 中行	zhong hang	100
 钟会	zhong hui	100
 中级	zhong ji	100
 中际	zhong ji	100
 终极版	zhong ji ban	100
-中级经济师	zhong ji jing ji shi	100
-钟嘉欣	zhong jia xin	100
+中际旭创	zhong ji xu chuang	100
 中建	zhong jian	100
 中街	zhong jie	100
-终结的炽天使	zhong jie de chi tian shi	100
 中京	zhong jing	100
 终局	zhong ju	100
 中考	zhong kao	100
 中科院	zhong ke yuan	100
 钟离	zhong li	100
 钟离权	zhong li quan	100
+中美元首	zhong mei yuan shou	100
 终末	zhong mo	100
 终末地	zhong mo di	100
-中企云链	zhong qi yun lian	100
 中山路	zhong shan lu	100
 众神	zhong shen	100
 中石化	zhong shi hua	100
 中石油	zhong shi you	100
-中石油企业	zhong shi you qi ye	100
 种树	zhong shu	100
-中水渔业子公司	zhong shui yu ye zi gong si	100
 中特	zhong te	100
-种田游戏	zhong tian you xi	100
-中铁五局	zhong tie wu ju	100
 钟无艳	zhong wu yan	100
-中西医协同能力	zhong xi yi xie tong neng li	100
-中西医协同治疗	zhong xi yi xie tong zhi liao	100
 中下	zhong xia	100
 重肖	zhong xiao	100
 中兴	zhong xing	100
 中亚	zhong ya	100
 中央	zhong yang	100
-中央财政工作会议	zhong yang cai zheng gong zuo hui yi	100
+中央财办	zhong yang cai ban	100
 中央大街	zhong yang da jie	100
 中央经济工作会议	zhong yang jing ji gong zuo hui yi	100
-重要宽基指数样本	zhong yao kuan ji zhi shu yang ben	100
 中野	zhong ye	100
 钟意	zhong yi	100
 众议院	zhong yi yuan	100
-中英防务	zhong ying fang wu	100
 重云	zhong yun	100
 终章	zhong zhang	100
 中正	zhong zheng	100
 重制版	zhong zhi ban	100
-中州	zhong zhou	100
 种子	zhong zi	100
 种族歧视	zhong zu qi shi	100
 周传雄	zhou chuan xiong	100
 周大福	zhou da fu	100
-周放	zhou fang	100
 周黑鸭	zhou hei ya	100
 周杰	zhou jie	100
 周杰伦	zhou jie lun	100
-周楷恒	zhou kai heng	100
 周柯宇	zhou ke yu	100
 周口	zhou kou	100
 周码	zhou ma	100
-周琦	zhou qi	100
 周启豪	zhou qi hao	100
-周棋洛	zhou qi luo	100
 舟山	zhou shan	100
 周深	zhou shen	100
-周受资	zhou shou zi	100
 宙斯	zhou si	100
-周文强	zhou wen qiang	100
+周天成	zhou tian cheng	100
+周铁男	zhou tie nan	100
+周孝伟	zhou xiao wei	100
 周星驰	zhou xing chi	100
+周兴哲	zhou xing zhe	100
 周迅	zhou xun	100
 周也	zhou ye	100
 周易	zhou yi	100
@@ -7473,12 +6696,9 @@ sort: by_weight
 周震南	zhou zhen nan	100
 周至	zhou zhi	100
 周周	zhou zhou	100
-周子瑜	zhou zi yu	100
 主包	zhu bao	100
 主场	zhu chang	100
-朱昌杰	zhu chang jie	100
 诸城	zhu cheng	100
-主持人刘萧旭	zhu chi ren liu xiao xu	100
 祝大家	zhu da jia	100
 主队	zhu dui	100
 珠峰	zhu feng	100
@@ -7490,20 +6710,15 @@ sort: by_weight
 珠海航展	zhu hai hang zhan	100
 珠海航展展馆	zhu hai hang zhan zhan guan	100
 珠海舰	zhu hai jian	100
-朱海珏	zhu hai jue	100
-主花	zhu hua	100
 烛煌	zhu huang	100
-烛火	zhu huo	100
 诸暨	zhu ji	100
-珠江新城	zhu jiang xin cheng	100
 猪颈肉	zhu jing rou	100
 主角	zhu jue	100
-主力球员徐杰	zhu li qiu yuan xu jie	100
+朱玲玲	zhu ling ling	100
 蛛楼	zhu lou	100
 主路	zhu lu	100
 驻马店	zhu ma dian	100
 主母	zhu mu	100
-猪排饭	zhu pai fan	100
 主权	zhu quan	100
 祝融	zhu rong	100
 猪肉脯	zhu rou pu	100
@@ -7511,28 +6726,23 @@ sort: by_weight
 朱苏	zhu su	100
 住宿生	zhu su sheng	100
 主套	zhu tao	100
-主题店	zhu ti dian	100
 主题曲	zhu ti qu	100
 助威	zhu wei	100
-主武器	zhu wu qi	100
 朱熹	zhu xi	100
-主演白鹿陈哲远	zhu yan bai lu chen zhe yuan	100
+住校生	zhu xiao sheng	100
 竹爷爷	zhu ye ye	100
 朱一龙	zhu yi long	100
 逐玉	zhu yu	100
 朱雨玲	zhu yu ling	100
-住院分娩保障政策	zhu yuan fen mian bao zhang zheng ce	100
-住宅维修资金	zhu zhai wei xiu zi jin	100
+主宇宙	zhu yu zhou	100
 朱瞻基	zhu zhan ji	100
+朱朝阳	zhu zhao yang	100
 逐帧	zhu zhen	100
 朱志鑫	zhu zhi xin	100
 株洲	zhu zhou	100
 猪猪侠	zhu zhu xia	100
-主桌	zhu zhuo	100
-抓宠	zhua chong	100
 抓取	zhua qu	100
 转播	zhuan bo	100
-转化率	zhuan hua lv	100
 转会期	zhuan hui qi	100
 专链	zhuan lian	100
 赚麻了	zhuan ma le	100
@@ -7541,53 +6751,44 @@ sort: by_weight
 专区	zhuan qu	100
 专硕	zhuan shuo	100
 专题	zhuan ti	100
-专业乒乓球机器人	zhuan ye ping pang qiu ji qi ren	100
+专武	zhuan wu	100
 转赠	zhuan zeng	100
 转折点	zhuan zhe dian	100
 转转	zhuan zhuan	100
 装甲核心	zhuang jia he xin	100
-撞款	zhuang kuan	100
-撞门	zhuang men	100
 妆前	zhuang qian	100
-撞题	zhuang ti	100
-壮志雄心	zhuang zhi xiong xin	100
 追捕	zhui bu	100
 追觅	zhui mi	100
 准考证	zhun kao zheng	100
-卓尔	zhuo er	100
-卓哥	zhuo ge	100
 捉奸	zhuo jian	100
-灼免	zhuo mian	100
 啄木鸟	zhuo mu niao	100
 着色器	zhuo se qi	100
 着手	zhuo shou	100
-卓沅	zhuo yuan	100
 兹白	zi bai	100
 自爆	zi bao	100
+咨臣以当世之事	zi chen yi dang shi zhi shi	100
 子弹	zi dan	100
 自担	zi dan	100
-子弹横飞百老汇	zi dan heng fei bai lao hui	100
 子枫	zi feng	100
+资格赛	zi ge sai	100
 自贡	zi gong	100
 子公司	zi gong si	100
 紫花	zi hua	100
 字节	zi jie	100
 字节跳动	zi jie tiao dong	100
-紫禁城	zi jin cheng	100
 紫金爪	zi jin zhao	100
 自来卷	zi lai juan	100
-资料分析	zi liao fen xi	100
 自命题	zi ming ti	100
 子墨	zi mo	100
 字母哥	zi mu ge	100
 紫皮	zi pi	100
-紫萍	zi ping	100
 自强	zi qiang	100
 自染	zi ran	100
 自然卷	zi ran juan	100
 自首	zi shou	100
 姿态	zi tai	100
 紫薇	zi wei	100
+仔细阅读	zi xi yue du	100
 紫萱	zi xuan	100
 自选图	zi xuan tu	100
 资阳	zi yang	100
@@ -7596,62 +6797,50 @@ sort: by_weight
 自治区	zi zhi qu	100
 自走棋	zi zou qi	100
 总榜	zong bang	100
+总分	zong fen	100
 宗馥莉	zong fu li	100
-宗馥莉颁奖	zong fu li ban jiang	100
 总攻	zong gong	100
 总冠军	zong guan jun	100
 纵横	zong heng	100
 纵横巅峰赛	zong heng dian feng sai	100
-总经理何瀚	zong jing li he han	100
-总经理蒋焘	zong jing li jiang tao	100
-总决赛男单四强	zong jue sai nan dan si qiang	100
 总理	zong li	100
-棕色尘埃	zong se chen ai	100
 宗师	zong shi	100
 综述	zong shu	100
-综应	zong ying	100
+综艺导演吴彤	zong yi dao yan wu tong	100
+综艺向野的我们	zong yi xiang ye de wo men	100
 宗主	zong zhu	100
+邹城	zou cheng	100
 走马上任	zou ma shang ren	100
 走起来	zou qi lai	100
 走位	zou wei	100
-走下	zou xia	100
 祖国	zu guo	100
+祖龙	zu long	100
 足球	zu qiu	100
-足球名将洛里	zu qiu ming jiang luo li	100
-足协杯	zu xie bei	100
 祖训	zu xun	100
 足银	zu yin	100
 祖祖	zu zu	100
 罪恶都市	zui e du shi	100
 罪犯	zui fan	100
+最后一舞	zui hou yi wu	100
 最后一役	zui hou yi yi	100
 醉驾	zui jia	100
 最佳动作	zui jia dong zuo	100
-最佳旅游乡村奖项	zui jia lv you xiang cun jiang xiang	100
-最佳移动游戏	zui jia yi dong you xi	100
 最佳游戏	zui jia you xi	100
 醉梦	zui meng	100
 最强	zui qiang	100
-最强全离子加速器	zui qiang quan li zi jia su qi	100
 最终幻想	zui zhong huan xiang	100
 尊宝	zun bao	100
-尊界	zun jie	100
-尊界电车	zun jie dian che	100
-尊界新能源	zun jie xin neng yuan	100
 遵义	zun yi	100
 作案	zuo an	100
 左耳	zuo er	100
 左航	zuo hang	100
-作家铁凝	zuo jia tie ning	100
 左见	zuo jian	100
 左尼克	zuo ni ke	100
 左奇函	zuo qi han	100
 作曲	zuo qu	100
 作曲家	zuo qu jia	100
 左然	zuo ran	100
-左殇	zuo shang	100
 左手	zuo shou	100
-坐忘道	zuo wang dao	100
 座位号	zuo wei hao	100
 作文	zuo wen	100
 作文翻译	zuo wen fan yi	100
@@ -7662,79 +6851,21 @@ sort: by_weight
 佐助	zuo zhu	100
 左左	zuo zuo	100
 a股	A gu	100
-a股多指数样本	A gu duo zhi shu yang ben	100
-a股公司晶华微	A gu gong si jing hua wei	100
-a股宽基指数	A gu kuan ji zhi shu	100
 a股市场	A gu shi chang	100
-aaa颁奖礼	A A A ban jiang li	100
-ai拨号功能	A I bo hao gong neng	100
-ai大脑解码技术	A I da nao jie ma ji shu	100
-ai代理dots	A I dai li D O T S	100
-ai短剧	A I duan ju	100
-ai股票市场	A I gu piao shi chang	100
-ai健康管家	A I jian kang guan jia	100
-ai健康小屋	A I jian kang xiao wu	100
-ai美股市场	A I mei gu shi chang	100
-ai千问app	A I qian wen A P P	100
+ai国行	A I guo hang	100
+ai全民创作人	A I quan min chuang zuo ren	100
 ai全民制作人	A I quan min zhi zuo ren	100
-ai时代	A I shi dai	100
-ai数据中心	A I shu ju zhong xin	100
-ai研究大脑	A I yan jiu da nao	100
-ai硬件公司	A I ying jian gong si	100
-ai游戏土豆史诗	A I you xi tu dou shi shi	100
-ai治理会议	A I zhi li hui yi	100
-ai助手dots	A I zhu shou D O T S	100
-astra版本	A S T R A ban ben	100
+ai智能体	A I zhi neng ti	100
 b站	B zhan	100
 c罗	C luo	100
-cat陈正正	C A T chen zheng zheng	100
-cba纪录之夜	C B A ji lu zhi ye	100
-ceo苏慰国	C E O su wei guo	100
-dji大疆创新	D J I da jiang chuang xin	100
-esg评级中枢	E S G ping ji zhong shu	100
-hybe娱乐集团	H Y B E yu le ji tuan	100
-ios模拟器	I O S mo ni qi	100
-ipo申购信息	I P O shen gou xin xi	100
-ipx评级	I P X ping ji	100
-ipxesg评级	I P X E S G ping ji	100
-iso数字人民币	I S O shu zi ren min bi	100
+dyg大名单	D Y G da ming dan	100
+ios版豆包	I O S ban dou bao	100
 kpl联盟	K P L lian meng	100
-meta解码器	M E T A jie ma qi	100
-meta脑解码	M E T A nao jie ma	100
-meta脑解码器	M E T A nao jie ma qi	100
-mimax团队	M I M A X tuan dui	100
-mit量子实验室	M I T liang zi shi yan shi	100
-nba杯	N B A bei	100
-nba杯决赛	N B A bei jue sai	100
-nba赛场	N B A sai chang	100
-openai项目	O P E N A I xiang mu	100
-openai中国	O P E N A I zhong guo	100
-oppo手机	O P P O shou ji	100
-oppo云台相机	O P P O yun tai xiang ji	100
+pel刺激杯	P E L ci ji bei	100
 q币	Q bi	100
 qq音乐	Q Q yin yue	100
-st发展股票	S T fa zhan gu piao	100
-st佳缘	S T jia yuan	100
-st三房股票	S T san fang gu piao	100
 t恤	T xu	100
-tga最佳移动奖	T G A zui jia yi dong jiang	100
-u池世界杯	U chi shi jie bei	100
-u型池世界杯	U xing chi shi jie bei	100
-wtt单打八强赛	W T T dan da ba qiang sai	100
-wtt多哈总决赛	W T T duo ha zong jue sai	100
-wtt男单赛	W T T nan dan sai	100
-wtt女单比赛	W T T nv dan bi sai	100
-wtt女单决赛	W T T nv dan jue sai	100
-wtt女单赛	W T T nv dan sai	100
-wtt女单四强	W T T nv dan si qiang	100
-wtt女单四强赛	W T T nv dan si qiang sai	100
-wtt女单总决赛	W T T nv dan zong jue sai	100
-wtt欧洲对决	W T T ou zhou dui jue	100
-wtt四强对决	W T T si qiang dui jue	100
-wtt四强赛	W T T si qiang sai	100
-wtt香港	W T T xiang gang	100
-wtt香港半决赛	W T T xiang gang ban jue sai	100
-wtt香港比赛	W T T xiang gang bi sai	100
-wtt香港女单赛	W T T xiang gang nv dan sai	100
+wtt香港赛	W T T xiang gang sai	100
 wtt香港总决赛	W T T xiang gang zong jue sai	100
 wtt总决赛	W T T zong jue sai	100
+x战警	X zhan jing	100
