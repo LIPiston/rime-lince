@@ -8,20 +8,19 @@
 
 感谢 [rime-ice 的全部贡献者](https://github.com/iDvel/rime-ice/graphs/contributors)。同步使用普通 merge 保留上游原始提交、作者及提交说明，可在[本仓库提交历史](https://github.com/LIPiston/rime-lince/commits/main/)中查看。方案署名按本仓库修改者、原方案作者的顺序保留，LIPiston 排在最前；文件中的第三方署名和许可继续保留。
 
-## 许可范围与修改记录
+## 许可范围
 
 猞猁拼音主体及对雾凇拼音的修改采用 [GNU GPL 第 3 版（GPL-3.0-only）](../../LICENSE)。第三方方案、词库、映射和脚本保留各自的版权和许可。合并打包不改变这些条款。分包用户可按实际包含的文件查阅下文。
 
-- 2026-12-16，LIPiston 将全拼方案、主词典和 Plum 配方 ID 统一为 `lince`，相应调整了默认配置、双拼、九键、英文和拆字方案的引用，以及补丁示例与候选置顶脚本中的说明。
-- 2026-12-15，猞猁拼音项目调整了安装配方、配置助手、发布流程和文档，补充了方案元数据和许可声明。CyIME 包还调整了资源名称及引用，带 `lince_` 前缀的文件沿用对应源文件的许可。
-- 2026-12-15，LIPiston 参考 CyIME 的雾凇 14 键和九键方案，加入猞猁拼音 14 键方案并调整九键容错规则，CyIME 包内包含相应的 14 键键盘绑定。
+CyIME 包内带 `lince_` 前缀的文件沿用对应源文件的许可。
 
-下列许可正文随包提供，知识共享（CC）条款见各词库的许可链接。
+下列许可与使用条件正文随包提供，知识共享（CC）条款见各内容的许可链接。
 
 - [MIT](licenses/MIT.txt) 包含 THUOCL、pinyin-data 和 Shewer Lu 的版权声明。
 - [Unicode License V3](licenses/Unicode-3.0.txt) 适用于所用的 Unicode 数据。
 - [Apache License 2.0](licenses/Apache-2.0.txt) 适用于所用的 rime-melt 内容。
 - [LGPL 第 3 版](licenses/LGPL-3.0.txt) 与 [GPL 第 3 版](../../LICENSE) 一并阅读，涉及简化字八股文、以词定字和数字金额大写的原作。
+- [香港天文台资料声明与非商业使用条件](licenses/HKO-Data.txt) 适用于农历数据库采用的天文台网站资料，包含知识产权公告、使用条件和指定免责声明。
 
 ## 字表和中文词库
 
@@ -36,20 +35,22 @@
 | [cpd.dict.yaml](../../cn_dicts/cpd.dict.yaml) | [wuhgit/CustomPinyinDictionary（CPD）](https://github.com/wuhgit/CustomPinyinDictionary)，从完整 Fcitx 发布词库转换为 Rime 格式，移除被 `base/ext` 同词同音且词频不低的多音节记录覆盖的条目。 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。转换和去重由猞猁拼音词库更新工作流完成；再分发时须署名、保留许可链接、标明修改，分享改编作品须遵循相同方式共享条款。 |
 | [others.dict.yaml](../../cn_dicts/others.dict.yaml) | [rime-ice](https://github.com/iDvel/rime-ice) 的杂项词条；叠字条目参考维基百科的[二叠字](https://zh.wikipedia.org/zh-cn/%E4%BA%8C%E5%8F%A0%E5%AD%97)、[三叠字](https://zh.wikipedia.org/wiki/%E4%B8%89%E5%8F%A0%E5%AD%97)和[四叠字](https://zh.wikipedia.org/wiki/%E5%9B%9B%E5%8F%A0%E5%AD%97)。 | 来源链接亦保留在词库注释中。 |
 | [hotwords.dict.yaml](../../cn_dicts/hotwords.dict.yaml) | [搜狗输入法「网络流行新词」](https://pinyin.sogou.com/dict/detail/index/4)。 | 从搜狗细胞词库转换，使用条件以来源网站声明为准。 |
-| [moegirl.dict.yaml](../../cn_dicts/moegirl.dict.yaml) | 内容来源于[萌娘百科](https://zh.moegirl.org.cn/)及其贡献者。收录 [mw2fcitx 发布的 Rime 词库](https://github.com/outloudvi/mw2fcitx/releases/latest/download/moegirl.dict.yaml)，另见[构建与补充词条来源](https://github.com/outloudvi/mw2fcitx/wiki/fcitx5-pinyin-moegirl)。 | [萌娘百科著作权信息](https://zh.moegirl.org.cn/萌娘百科:著作权信息)注明，除另有说明外，站点文本采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)。[词库分支](https://github.com/outloudvi/mw2fcitx/tree/pkg-moegirl)将数据标为 CC BY-NC-SA，未指定版本，MIT 仅适用于构建代码。 |
+| [moegirl.dict.yaml](../../cn_dicts/moegirl.dict.yaml) | 来自[萌娘百科](https://zh.moegirl.org.cn/)及其贡献者的页面标题、模板链接名称等，由上游清理、注音后生成词条。收录 [mw2fcitx 发布的 Rime 词库](https://github.com/outloudvi/mw2fcitx/releases/latest/download/moegirl.dict.yaml)，另见[构建配置](https://github.com/outloudvi/mw2fcitx/blob/pkg-moegirl/utils/moegirl_dict.py)及[补充词条来源](https://github.com/outloudvi/mw2fcitx/wiki/fcitx5-pinyin-moegirl)。 | [萌娘百科著作权信息](https://zh.moegirl.org.cn/萌娘百科:著作权信息)注明，除另有说明外，站点文本采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)。[词库分支](https://github.com/outloudvi/mw2fcitx/tree/pkg-moegirl)将数据标为 CC BY-NC-SA，未指定版本，MIT 仅适用于构建代码。 |
 | [minecraft-cn.dict.yaml](../../cn_dicts/minecraft-cn.dict.yaml) | [中文 Minecraft Wiki](https://zh.minecraft.wiki/)贡献者的页面标题。由 [oldherl](https://github.com/oldherl/fcitx5-pinyin-minecraft) 和 [LIPiston](https://github.com/LIPiston/fcitx5-pinyin-minecraft) 的项目生成拼音词库，本仓库将 Fcitx5 词库解码并转换为 Rime 格式。 | [词库项目](https://github.com/LIPiston/fcitx5-pinyin-minecraft#license)依据 [Wiki 著作权声明](https://zh.minecraft.wiki/w/Minecraft_Wiki:著作权)将生成数据标为 [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/)。[Unlicense](https://github.com/LIPiston/fcitx5-pinyin-minecraft/blob/master/LICENSE) 仅适用于构建代码。 |
 
-上述两份 Wiki 词库中受 CC BY-NC-SA 保护的内容仅限非商业性使用，另获授权的除外。再分发时请保留署名、来源和许可链接，注明所作修改。公开分享改编内容时须按相应版本的相同方式共享条款授权。引用萌娘百科文本时还须注明“萌娘百科”并提供原页面完整 URL。
+上述两份 Wiki 词库中受 CC BY-NC-SA 保护的内容仅限非商业性使用，另获授权的除外。再分发时请保留署名、来源和许可链接，注明所作修改。公开分享改编内容时须按相应版本的相同方式共享条款授权。
+
+萌娘词库以名称类词条为主，本仓库按整份词库保留萌娘百科及其贡献者、词库项目和构建来源的署名与许可说明。另行转载萌娘百科正文时，还须按其著作权信息注明“萌娘百科”并提供原页面完整 URL。
 
 ## 英文、中英混输和映射
 
 | 本仓库数据 | 来源与贡献者 | 许可或来源说明 |
 | --- | --- | --- |
-| [en.dict.yaml](../../en_dicts/en.dict.yaml) | [first20hours/google-10000-english](https://github.com/first20hours/google-10000-english) 的常见英文词表，以及 [tumuyan/rime-melt](https://github.com/tumuyan/rime-melt) 的部分英文词汇。 | 英文词表参见其[许可说明](https://github.com/first20hours/google-10000-english/blob/master/LICENSE.md)；rime-melt：[Apache 2.0](https://github.com/tumuyan/rime-melt/blob/master/LICENSE)。 |
+| [en.dict.yaml](../../en_dicts/en.dict.yaml) | 直接同步 [rime-ice](https://github.com/iDvel/rime-ice/blob/main/en_dicts/en.dict.yaml) 的成品词库。上游整合了 [first20hours/google-10000-english](https://github.com/first20hours/google-10000-english) 的常见英文词表，以及 [tumuyan/rime-melt](https://github.com/tumuyan/rime-melt) 的部分英文词汇。 | 沿用 rime-ice 的项目许可声明，并保留各数据来源的许可信息。英文词表参见其[许可说明](https://github.com/first20hours/google-10000-english/blob/master/LICENSE.md)；rime-melt：[Apache 2.0](https://github.com/tumuyan/rime-melt/blob/master/LICENSE)。 |
 | [en_ext.dict.yaml](../../en_dicts/en_ext.dict.yaml) 和 [cn_en*.txt](../../en_dicts/) | [rime-ice](https://github.com/iDvel/rime-ice) 整理的英文补充词汇及全拼、双拼中英混输词库。 | 保留上游来源及许可说明。 |
 | [opencc/emoji.txt](../../opencc/emoji.txt) 和 [opencc/others.txt](../../opencc/others.txt) | [rime-ice](https://github.com/iDvel/rime-ice) 的 Emoji 和特殊词映射。Dvel 根据 [Unicode Emoji 数据](https://www.unicode.org/emoji/charts/index.html)整理[中文映射](https://github.com/iDvel/rime-ice/blob/main/others/emoji-map.txt)。 | Unicode 数据见 [Unicode License V3](licenses/Unicode-3.0.txt)。 |
 
-`en.dict.yaml` 中的常用两万词来自 Google Web Trillion Word Corpus 的子集，由 Peter Norvig 提供子集，Josh Kaufman 整理。按[上游许可说明](https://github.com/first20hours/google-10000-english/blob/master/LICENSE.md)，该数据可用于教育、个人和研究用途。上游建议商用前先向 [Linguistic Data Consortium（LDC）](https://catalog.ldc.upenn.edu/LDC2006T13) 取得许可。Norvig 的 MIT 许可只适用于其贡献，不代表整个语料库已获商用或自由再分发授权。
+rime-ice 在[项目说明](https://github.com/iDvel/rime-ice#许可证)中声明 GPL-3.0-only，并在 `en.dict.yaml` 文件头保留上述两项数据来源；本仓库沿用这一处理方式。常用两万词来自 Google Web Trillion Word Corpus 的子集，由 Peter Norvig 提供子集，Josh Kaufman 整理。按[原始词表的许可说明](https://github.com/first20hours/google-10000-english/blob/master/LICENSE.md)，该数据可用于教育、个人和研究用途。原始词表维护者建议商用前先向 [Linguistic Data Consortium（LDC）](https://catalog.ldc.upenn.edu/LDC2006T13) 取得许可。Norvig 的 MIT 许可只适用于其贡献，rime-ice 的项目许可声明也不构成对更早来源权利的额外授权；原始数据的商用及公开再分发范围仍需依据其来源条款核实。
 
 ## 词库构建工具
 
@@ -74,7 +75,7 @@
 
 ## 方案和功能
 
-- `lua/input_statistics.lua` 的统计口径和换行保护参考 [万象拼音的输入统计脚本](https://github.com/amzxyz/rime-wanxiang/blob/fd18632ccd29d2356731aa7070169f08666f1c20/lua/wanxiang/input_statistics.lua)（amzxyz，CC BY 4.0）。2026-12-17，LIPiston 为猞猁拼音独立实现按方案分日存储、今日及近三天和近30天汇总、过期记录清理、活跃输入时长及短行树状面板，代码采用本项目的 GPL 第 3 版。
+- `lua/input_statistics.lua` 的统计口径和换行保护参考 [万象拼音的输入统计脚本](https://github.com/amzxyz/rime-wanxiang/blob/fd18632ccd29d2356731aa7070169f08666f1c20/lua/wanxiang/input_statistics.lua)（amzxyz，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）。猞猁拼音版本由 LIPiston 独立实现，代码采用本项目的 GPL 第 3 版。
 - 拼音加加双拼原方案署名 Owen，九键原方案署名包括 [morse.hsiao](https://github.com/imfuxiao)。
 - 14 键逐位派生规则和九键适配参考 Cyletix/CyIME 的 [pinyin_14jian](https://github.com/Cyletix/CyIME/blob/6ed9d3bda951e6226933b1d933a03bc106e5c6d3/app/src/main/assets/rime_chinese/pinyin_14jian.schema.yaml) 和 [t9_pinyin](https://github.com/Cyletix/CyIME/blob/6ed9d3bda951e6226933b1d933a03bc106e5c6d3/app/src/main/assets/rime_chinese/t9_pinyin.schema.yaml)（GPL 第 3 版）。九键使用 Xime 的 librime-t9 组件。
 - [双拼键位映射](https://github.com/rime/rime-double-pinyin)（[GPL 第 3 版](https://github.com/rime/rime-double-pinyin/blob/master/LICENSE)），由雾凇拼音整合到各双拼方案。
@@ -84,6 +85,7 @@
 - `lua/unicode.lua` 源自 Shewer Lu 的 [Unicode 插件](https://github.com/shewer/librime-lua-script/blob/main/lua/component/unicode.lua)（[MIT](licenses/MIT.txt)）。雾凇拼音调整了触发前缀和编码上限检查。
 - `lua/select_character.lua` 源自 BlindingDark 的[以词定字插件](https://github.com/BlindingDark/rime-lua-select-character)（[LGPL 第 3 版](https://github.com/BlindingDark/rime-lua-select-character/blob/master/LICENSE)）。雾凇拼音重写了取字逻辑，增加长句和光标位置处理，详见[修改记录](https://github.com/iDvel/rime-ice/commits/main/lua/select_character.lua)。
 - `lua/number_translator.lua` 源自 98 五笔的[数字、人民币大写插件](https://github.com/yanhuacuo/98wubi/blob/master/lua/number.lua)（[LGPL 第 3 版](https://github.com/yanhuacuo/98wubi/blob/master/LICENSE.txt)）。
-- `lua/convert_ar_num_to_zh.lua` 沿用雾凇拼音的数字转换实现。Dvel 于 2024-01-02 在[农历脚本](https://github.com/iDvel/rime-ice/blob/659f132fbca90c1b937f17ab1ed6427a40b08148/lua/lunar.lua)中注明了 [CSDN 原文](https://blog.csdn.net/lp12345678910/article/details/121396243)。Karlbaey 于 2026-03-08 [将转换逻辑拆为独立模块](https://github.com/iDvel/rime-ice/pull/1485)。上游文件和提交记录中未找到原文代码的单独授权说明。
+- `lua/lunar.lua` 和 `lua/lunar.db` 直接同步雾凇拼音的农历实现。按脚本中的来源说明，数据库资料来自香港特别行政区政府拥有知识产权、由香港天文台出版的网站中的[公历与农历日期对照表](https://www.hko.gov.hk/tc/gts/time/conversion1_text.htm)；上游注明修正了 2051 年星期偏移和农历年份偏移。脚本代码沿用项目许可，网站资料另见[天文台知识产权公告](https://www.hko.gov.hk/tc/readme/readme.htm)及随包提供的[非商业使用条件和免责声明](licenses/HKO-Data.txt)。网站资料的商用须按其[商业使用条件](https://www.hko.gov.hk/tc/appweb/commercial.htm)事先取得天文台书面授权。CyIME 包内的 `lua/lince_lunar.db` 为同一数据库的重命名副本。
+- `lua/convert_ar_num_to_zh.lua` 直接沿用雾凇拼音的数字转换实现，沿用 rime-ice 的 GPL-3.0-only 项目许可声明，并保留早期来源及其许可信息。Dvel 在[农历脚本](https://github.com/iDvel/rime-ice/blob/659f132fbca90c1b937f17ab1ed6427a40b08148/lua/lunar.lua)中注明了 [CSDN 转载页](https://blog.csdn.net/lp12345678910/article/details/121396243)，Karlbaey [将转换逻辑拆为独立模块](https://github.com/iDvel/rime-ice/pull/1485)。转载页指向 [ArisKing 的原文](https://blog.csdn.net/arisking/article/details/99209292)，原文声明采用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。[CC 官方兼容说明](https://creativecommons.org/share-your-work/licensing-considerations/compatible-licenses/)允许按其条件将 BY-SA 4.0 内容的改编贡献以 GPLv3 授权；原作者署名、出处和原始许可信息仍予保留。
 
 部分引用的脚本作者、协议标注在本库源码中。

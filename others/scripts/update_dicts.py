@@ -16,7 +16,7 @@ DICTIONARIES = {
     "moegirl": (
         "萌娘百科",
         "https://github.com/outloudvi/mw2fcitx/releases/latest/download/moegirl.dict.yaml",
-        "CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "CC BY-NC-SA（上游数据未指定版本）；站点文本为 CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/",
     ),
     "hotwords": (
         "搜狗网络热词",
@@ -101,6 +101,20 @@ def prepare(name, source, staging, root=ROOT):
             f"# 来源：{url}\n# 许可：{license_note}\n"
             "# 猞猁拼音：转换为 Rime 格式并整理文件头。\n"
         )
+        if name == "moegirl":
+            target.write(
+                "# 内容来源：萌娘百科及其贡献者 https://zh.moegirl.org.cn/\n"
+                "# 收录范围：页面标题、模板链接名称等，由上游清理并注音生成词条。\n"
+                "# 构建及补充词条来源：https://github.com/outloudvi/mw2fcitx/wiki/fcitx5-pinyin-moegirl\n"
+            )
+        elif name == "minecraft-cn":
+            target.write(
+                "# 内容来源：中文 Minecraft Wiki 贡献者 https://zh.minecraft.wiki/\n"
+                "# 词库项目：https://github.com/LIPiston/fcitx5-pinyin-minecraft\n"
+                "# 原项目：https://github.com/oldherl/fcitx5-pinyin-minecraft\n"
+            )
+        if name in ("moegirl", "minecraft-cn"):
+            target.write("# 完整来源及使用说明：others/docs/Credits.md\n")
         if name == "cpd":
             target.write("# 修改：移除被 base/ext 相同文字、相同拼音且词频不低的多音节记录覆盖的条目。\n")
         target.write(f'---\nname: {name}\nversion: "{date}"\nsort: by_weight\n...\n')

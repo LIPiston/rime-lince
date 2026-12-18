@@ -63,7 +63,7 @@ jobs:
             - `all_dicts.zip`：以上四个词库的整合
             - `LICENSE.txt`：猞猁拼音主体的 GPL-3.0-only 许可
 
-            方案包和词库包均附有 `others/docs/Credits.md` 和许可正文（CyIME 主包在 `lince/` 下）。部分词库限非商业性使用，详见[致谢与许可](https://github.com/LIPiston/rime-lince/blob/${{ github.sha }}/others/docs/Credits.md)。
+            方案包和词库包均附有 `others/docs/Credits.md` 和许可及使用条件正文（CyIME 主包在 `lince/` 下）。部分词库限非商业性使用，农历数据库采用的香港天文台网站资料商用须事先取得书面授权，详见[致谢与许可](https://github.com/LIPiston/rime-lince/blob/${{ github.sha }}/others/docs/Credits.md)。
 
           tag_name: nightly
           name: "nightly build"

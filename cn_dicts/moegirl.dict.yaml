@@ -1,3 +1,13 @@
+# Rime dictionary
+# encoding: utf-8
+# 内容来源：萌娘百科及其贡献者 https://zh.moegirl.org.cn/
+# 收录范围：页面标题、模板链接名称等，由上游清理并注音生成词条。
+# 词库来源：https://github.com/outloudvi/mw2fcitx/releases/latest/download/moegirl.dict.yaml
+# 构建及补充词条来源：https://github.com/outloudvi/mw2fcitx/wiki/fcitx5-pinyin-moegirl
+# 站点文本许可：CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+# 上游词库将数据标为 CC BY-NC-SA，未指定版本；MIT 仅适用于构建代码。
+# 猞猁拼音：收录上游 Rime 成品词库并整理来源与许可注释。
+# 完整来源及使用说明：others/docs/Credits.md
 ---
 name: moegirl
 sort: by_weight
