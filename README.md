@@ -1,8 +1,8 @@
 # 猞猁拼音（rime-lince）
 ![alt text](others/demo-lipiston.png)
 
-> Lince 是西班牙语和葡萄牙语中“猞猁”的意思，对应英语的 *lynx*。
-本项目从原始上游 [rime-ice（雾凇拼音）](https://github.com/iDvel/rime-ice) 分支发展而来，是在原项目基础上独立修改、扩展和维护的衍生版本，并非雾凇拼音官方发行版。  
+> Lince 是西班牙语和葡萄牙语中“猞猁”的意思，对应英语的 *lynx*。  
+本项目从原始上游 [rime-ice（雾凇拼音）](https://github.com/iDvel/rime-ice) 分支发展而来，是在原项目基础上独立修改、扩展和维护的衍生版本，并非雾凇拼音官方发行版。    
 猞猁拼音现由独立仓库 [LIPiston/rime-lince](https://github.com/LIPiston/rime-lince) 承载；上游词库、修复和功能会按猞猁拼音的配置、项目结构与发布方式逐项适配，并保留原项目及第三方内容的来源、版权和许可说明。
 
 **[文档中心](others/docs/README.md)** | **[功能输入与快捷键速查](others/docs/Feature-Reference.md)**  
