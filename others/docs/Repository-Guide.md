@@ -89,7 +89,7 @@ CPD 每次下载完整的 Fcitx 上游词库，使用 `libime_pinyindict` 解码
 
 修改配置、词库、映射或 Lua 功能后，在本地 Rime 客户端重新部署并验证相关输入行为，再提交变更。更多验证要求见[仓库协作指南](../../AGENTS.md#本地验证)。
 
-输入统计的数值、时间窗口和持久化回归测试可在仓库根目录运行 `TZ=America/New_York lua others/scripts/test_input_statistics.lua`。测试使用模拟时钟和内存存储，夏令时用例按纽约时区验证；客户端部署和候选行为仍需在 Rime 中验证。
+输入统计的数值、时间窗口、候选拆分、热力图、多设备同步去重和备份恢复回归测试可在仓库根目录运行 `TZ=America/New_York lua others/scripts/test_input_statistics.lua`。测试使用模拟时钟、内存存储和文件接口替身，夏令时用例按纽约时区验证；客户端部署、候选上屏，以及多个独立用户目录通过 `sync` 交换快照、往返同步和数据库丢失后的实际恢复行为仍需在 Rime 中验证。
 
 词库更新脚本的去重、无变化跳过和分项提交验证可运行 `python3 -B others/scripts/test_update_dicts.py`。测试在临时目录生成小词库和 Git 仓库，不下载数据或修改当前词库。
 

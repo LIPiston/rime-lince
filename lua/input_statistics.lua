@@ -1,4 +1,4 @@
--- uvv：今日、近三天及近30天输入统计，仅保留最近30个自然日的汇总数值。
+-- uvv：今日和近三天、近30天总计和热力图两条候选；仅保留最近30个自然日的汇总数值。
 -- 统计口径参考 amzxyz/rime-wanxiang 的 input_statistics.lua（CC BY 4.0）：
 -- https://github.com/amzxyz/rime-wanxiang/blob/fd18632ccd29d2356731aa7070169f08666f1c20/lua/wanxiang/input_statistics.lua
 -- 2026-12-17 LIPiston 为猞猁拼音独立实现，采用按方案分日存储和短行树状输出。
@@ -16,6 +16,21 @@ local PEAK_WINDOW = 10000
 local MINIMUM_AVERAGE = 15000
 local COUNT_UNITS = { "", "k", "m", "b", "t" }
 local RETENTION_DAYS = 30
+local SNAPSHOT_NAME = "lince_stats.txt"
+local DEVICE_KEY = "_lince/device"
+local prepare_store
+
+local function valid_device(device)
+    return device and device:match("^[%w_-]+$") ~= nil
+end
+
+local function record_key(key, device)
+    local schema, day = key:match("^v1/([^/%s]+)/(%d%d%d%d%d%d%d%d)$")
+    if schema then return device, schema, day end
+    local origin
+    origin, schema, day = key:match("^v2/([%w_-]+)/([^/%s]+)/(%d%d%d%d%d%d%d%d)$")
+    return origin, schema, day
+end
 
 local function now_ms()
     return rime_api.get_time_ms and rime_api.get_time_ms() or os.time() * 1000
@@ -35,12 +50,12 @@ local function prune_records(store)
     local today = day_id()
     if store.retained_day == today then return true end
     local cutoff = calendar_day(os.date("*t"), RETENTION_DAYS - 1)
-    local records = store.db:query("v1/")
+    local records = store.db:query("v")
     if not records then return false end
     local expired = {}
     for key in records:iter() do
-        if key:sub(1, 3) ~= "v1/" then break end
-        local day = key:match("^v1/[^/]+/(%d%d%d%d%d%d%d%d)$")
+        if key:sub(1, 1) ~= "v" then break end
+        local _, _, day = record_key(key, store.device)
         if day and day < cutoff then expired[#expired + 1] = key end
     end
     -- 遍历完再删除，清理所有方案的旧记录；每个数据库每天只清理一次。
@@ -78,8 +93,7 @@ end
 local function read_stats(env, day)
     local db = env.store.db
     if not db then return nil end
-    if not db:loaded() and not db:open() then return nil end
-    if not prune_records(env.store) then return nil end
+    if not prepare_store(env.store) then return nil end
     return parse_stats(db:fetch(env.prefix .. day))
 end
 
@@ -93,12 +107,160 @@ local function merge_stats(total, data)
     end
 end
 
-local function write_stats(env, day, data)
+local function pack_stats(data)
     local values = {}
     for i, field in ipairs(fields) do
         values[i] = string.format("%.0f", data[field])
     end
-    return env.store.db:update(env.prefix .. day, table.concat(values, "\t"))
+    return table.concat(values, "\t")
+end
+
+local function write_stats(env, day, data)
+    return env.store.db:update(env.prefix .. day, pack_stats(data))
+end
+
+local function merge_record(store, device, schema, day, data)
+    local key = "v2/" .. device .. "/" .. schema .. "/" .. day
+    local previous = store.db:fetch(key)
+    local current = parse_stats(previous)
+    if not current then return false end
+    -- 每台设备的计数只增不减：取逐字段最大值，重复同步及中断重试均不重复累计。
+    for _, field in ipairs(fields) do current[field] = math.max(current[field], data[field]) end
+    local value = pack_stats(current)
+    return value == previous or store.db:update(key, value)
+end
+
+local function import_snapshot(store, path, source)
+    local file = io.open(path, "r")
+    if not file then return true end -- 对端快照可能尚未传输完成，下一次同步重试。
+    local text = file:read("*a")
+    file:close()
+    if not text or text:sub(-1) ~= "\n" then return false end
+    local version = text:match("^# lince input statistics v([12])\r?\n")
+    if not version then return false end
+    local rows = {}
+    local cutoff, today = calendar_day(os.date("*t"), RETENTION_DAYS - 1), day_id()
+    for line in text:gmatch("[^\r\n]+") do
+        if line:sub(1, 1) ~= "#" then
+            local key, value = line:match("^([^\t]+)\t(.+)$")
+            if not key or key:sub(1, 2) ~= "v" .. version then return false end
+            local device, schema, day = record_key(key, source)
+            if not valid_device(device) or not day then return false end
+            if day >= cutoff and day <= today then
+                local data = parse_stats(value)
+                if not data then return false end
+                rows[#rows + 1] = { device, schema, day, data }
+            end
+        end
+    end
+    -- 整份文件通过校验后再写入；不从半份快照恢复部分数值。
+    for _, row in ipairs(rows) do
+        if not merge_record(store, table.unpack(row)) then return false end
+    end
+    return true
+end
+
+prepare_store = function(store)
+    local db = store.db
+    if not db or (not db:loaded() and not db:open()) then return false end
+    if store.restored then return prune_records(store) end
+    local device = rime_api.get_user_id()
+    if not valid_device(device) then return false end
+    store.device = device
+    local previous_device = db:fetch(DEVICE_KEY)
+    local legacy_device = previous_device or device
+    if not valid_device(legacy_device) then return false end
+    if not prune_records(store) then return false end
+    -- 旧版 v1 记录仅在首次升级时绑定来源设备；v2 把来源直接写入键，复制目录也不会重复计数。
+    if not previous_device and not db:update(DEVICE_KEY, device) then return false end
+    local legacy = db:query("v1/")
+    if not legacy then return false end
+    local migrated = {}
+    for key, value in legacy:iter() do
+        if key:sub(1, 3) ~= "v1/" then break end
+        local _, schema, day = record_key(key, legacy_device)
+        if day then
+            local data = parse_stats(value)
+            if data then
+                if not merge_record(store, legacy_device, schema, day, data) then return false end
+                migrated[#migrated + 1] = key
+            elseif day <= day_id() then return false end
+        end
+    end
+    for _, key in ipairs(migrated) do if not db:erase(key) then return false end end
+    -- 唯一参与 Rime 原生词典同步的记录：交换设备 ID，避免 Lua 依赖目录扫描或 shell。
+    if not db:update("device/" .. device .. " \tlince_stats", "c=1 d=0 t=0") then return false end
+    if not import_snapshot(store, rime_api.get_user_data_dir() .. "/" .. SNAPSHOT_NAME,
+        legacy_device) then return false end
+    local records = db:query("device/")
+    if not records then return false end
+    for key in records:iter() do
+        if key:sub(1, 7) ~= "device/" then break end
+        local source = key:match("^device/([%w_-]+) \tlince_stats$")
+        if source and not import_snapshot(store,
+            rime_api.get_sync_dir() .. "/" .. source .. "/" .. SNAPSHOT_NAME, source) then
+            return false
+        end
+    end
+    store.restored = true
+    return true
+end
+
+local function daily_totals(env)
+    if not prepare_store(env.store) then return nil end
+    local records, days = env.store.db:query("v"), {}
+    if not records then return nil end
+    local cutoff, today = calendar_day(os.date("*t"), RETENTION_DAYS - 1), day_id()
+    for key, value in records:iter() do
+        if key:sub(1, 1) ~= "v" then break end
+        local device, schema, day = record_key(key, env.store.device)
+        if device and schema == env.engine.schema.schema_id and day >= cutoff and day <= today then
+            local data = parse_stats(value)
+            if not data then return nil end
+            days[day] = days[day] or empty_stats()
+            merge_stats(days[day], data)
+        end
+    end
+    return days
+end
+
+local function export_snapshot(store)
+    local db = store.db
+    if not prepare_store(store) then return false end
+    local records = db:query("v")
+    if not records then return false end
+    local lines = { "# lince input statistics v2",
+        "# key\tcharacters\tcommits\tspeed_characters\tmilliseconds\tpeak\tinput_milliseconds" }
+    local today = day_id()
+    for key, value in records:iter() do
+        if key:sub(1, 1) ~= "v" then break end
+        local device, schema, day = record_key(key, store.device)
+        if device and day <= today then
+            local data = parse_stats(value)
+            -- 不用残缺或损坏的导出覆盖上一次完整备份。
+            if not data then return false end
+            lines[#lines + 1] = "v2/" .. device .. "/" .. schema .. "/" .. day
+                .. "\t" .. pack_stats(data)
+        end
+    end
+    local path = rime_api.get_user_data_dir() .. "/" .. SNAPSHOT_NAME
+    local temporary = path .. ".tmp"
+    local file = io.open(temporary, "w")
+    if not file then return false end
+    local written = file:write(table.concat(lines, "\n") .. "\n")
+    local closed = file:close()
+    if not written or not closed then os.remove(temporary); return false end
+    if os.rename(temporary, path) then return true end
+    -- Windows 的 rename 不覆盖已有文件；保留旧文件，替换失败时回滚。
+    local backup = path .. ".bak"
+    if not os.rename(path, backup) then os.remove(temporary); return false end
+    if not os.rename(temporary, path) then
+        os.rename(backup, path)
+        os.remove(temporary)
+        return false
+    end
+    os.remove(backup)
+    return true
 end
 
 local function chinese_length(text)
@@ -258,25 +420,60 @@ local function row(label, data)
         .. "├均速 " .. average .. "\n└峰速 " .. peak
 end
 
+local function heatmap(date, days)
+    local first = calendar_day(date, RETENTION_DAYS - 1)
+    local first_date = os.date("*t", os.time({ year = tonumber(first:sub(1, 4)),
+        month = tonumber(first:sub(5, 6)), day = tonumber(first:sub(7, 8)), hour = 12 }))
+    local padding = (first_date.wday + 5) % 7 -- 周一至周日。
+    local maximum = 0
+    for _, data in ipairs(days) do maximum = math.max(maximum, data.characters) end
+    local shades = { "░", "▒", "▓", "█" }
+    local lines = { "输入热力图", first:sub(5, 6) .. "/" .. first:sub(7, 8)
+        .. "—" .. os.date("%m/%d"), "   一二三四五六日" }
+    local cells, label = {}, nil
+    for slot = 0, math.ceil((padding + RETENTION_DAYS) / 7) * 7 - 1 do
+        local index = slot - padding + 1
+        if index >= 1 and index <= RETENTION_DAYS then
+            local day = calendar_day(date, RETENTION_DAYS - index)
+            label = label or day:sub(7, 8)
+            local count = days[index].characters
+            cells[#cells + 1] = count == 0 and "·"
+                or shades[math.min(4, math.ceil(count * 4 / maximum))]
+        else
+            cells[#cells + 1] = " "
+        end
+        if slot % 7 == 6 then
+            -- 每行至多七格，只标日号，给 QQ 等窄聊天气泡留出余量。
+            lines[#lines + 1] = label .. " " .. (table.concat(cells, " "):gsub(" +$", ""))
+            cells, label = {}, nil
+        end
+    end
+    lines[#lines + 1] = "· 无输入"
+    lines[#lines + 1] = "少 ░▒▓█ 多"
+    return table.concat(lines, "\n")
+end
+
 local function report(env)
     local date = os.date("*t")
-    local today = read_stats(env, calendar_day(date, 0))
-    if not today then return nil end
-    local recent, month = empty_stats(), empty_stats()
+    local totals = daily_totals(env)
+    if not totals then return nil end
+    local today = totals[calendar_day(date, 0)] or empty_stats()
+    local recent, month, days = empty_stats(), empty_stats(), {}
     for offset = 0, RETENTION_DAYS - 1 do
-        local data = offset == 0 and today or read_stats(env, calendar_day(date, offset))
-        if not data then return nil end
+        local data = totals[calendar_day(date, offset)] or empty_stats()
         if offset < 3 then merge_stats(recent, data) end
         merge_stats(month, data)
+        days[RETENTION_DAYS - offset] = data
     end
     return "🐾 lince › stats\n" .. row("今日", today) .. "\n\n"
-        .. row("近三天", recent) .. "\n\n" .. row("近30天", month)
+        .. row("近三天", recent),
+        "🐾 lince › stats\n" .. row("近30天", month) .. "\n\n" .. heatmap(date, days)
 end
 
 function M.init(env)
     local config = env.engine.schema.config
     env.trigger = config:get_string("input_statistics/trigger") or "uvv"
-    env.prefix = "v1/" .. env.engine.schema.schema_id .. "/"
+    env.prefix = "v2/" .. rime_api.get_user_id() .. "/" .. env.engine.schema.schema_id .. "/"
     local name = "lince_stats"
     if not databases[name] then
         databases[name] = { db = LevelDb(name), users = 0 }
@@ -303,13 +500,16 @@ end
 
 function M.func(input, seg, env)
     if input ~= env.trigger or seg.start ~= 0 or env.engine.context.input ~= input then return end
-    local text = report(env)
-    -- 参考万象：在换行前加 U+200B 零宽空格，缓解 Electron 将行尾字符移到末尾的问题。
-    local multiline = text and text:gsub("\n", "\226\128\139\n")
-    local candidate = Candidate("lince_stats", seg.start, seg._end,
-        multiline or "统计存储不可用", text and "树状统计 · 时:分:秒 · 字/分钟" or "输入统计")
-    candidate.quality = 100
-    yield(candidate)
+    local recent, total = report(env)
+    for index, text in ipairs({ recent or "统计存储不可用", total }) do
+        -- 参考万象：在换行前加 U+200B 零宽空格，缓解 Electron 将行尾字符移到末尾的问题。
+        local candidate = Candidate("lince_stats", seg.start, seg._end,
+            (text:gsub("\n", "\226\128\139\n")), not recent and "输入统计"
+                or index == 1 and "今日 / 近三天 · 时:分:秒 · 字/分钟"
+                or "近30天总计 / 热力图")
+        candidate.quality = 101 - index
+        yield(candidate)
+    end
 end
 
 function M.fini(env)
@@ -319,6 +519,11 @@ function M.fini(env)
     env.store.users = env.store.users - 1
     if env.store.users == 0 then
         if env.store.db then
+            -- Rime 同步先清理所有会话，再备份用户目录的 .txt 文件。
+            -- 独立文本避免 userdb 的词条格式和词频合并规则破坏统计数值。
+            if not export_snapshot(env.store) and log then
+                log.warning("input_statistics: failed to export " .. SNAPSHOT_NAME)
+            end
             -- query 访问器由 Lua GC 释放；先回收已结束的查询，再关闭 LevelDB。
             -- 只在最后一个使用者退出时执行，不进入逐键或上屏统计路径。
             collectgarbage("collect")
