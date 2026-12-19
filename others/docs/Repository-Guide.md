@@ -47,7 +47,7 @@ CPD 每次下载完整的 Fcitx 上游词库，使用 `libime_pinyindict` 解码
 - 是多音节词，且在 `base` 或 `ext` 中存在文字和完整拼音均相同的词条。
 - 核心词库中该词条的有效词频不低于 CPD 的词频。
 
-保留不同读音、独有词和词频更高的 CPD 记录。同权重词条的原有顺序保留。去重仅作用于下载的 CPD 数据；`base/ext` 仅供只读比对，`8105/41448/base/ext/others`、英文词库、中英混输和 OpenCC 映射等本仓库保留的 rime-ice 原有数据均不清理、不改写。每次从完整来源重建，可补回核心词库后来删除的词条。处理代码为 [update_dicts.py](../scripts/update_dicts.py)，提交正文记录来源、保留条数和 CPD 去重条数。
+保留不同读音、独有词和词频更高的 CPD 记录。同权重词条的原有顺序保留。去重仅作用于下载的 CPD 数据；`base/ext` 仅供只读比对，`8105/41448/base/ext/others`、英文补充词库、中英混输和 OpenCC 映射等保留的 rime-ice 数据均不清理、不改写，独立维护的 SCOWL 英语主词库也不参与该流程。每次从完整来源重建，可补回核心词库后来删除的词条。处理代码为 [update_dicts.py](../scripts/update_dicts.py)，提交正文记录来源、保留条数和 CPD 去重条数。
 
 提交标题分别为 `chore(dict(cn)): 更新萌娘百科词库`、`chore(dict(cn)): 更新搜狗网络热词词库`、`chore(dict(cn)): 更新 Minecraft 中文 Wiki 词库` 和 `chore(dict(cn)): 更新 CPD 词库并去重`；CPD 未移除记录时省略“并去重”。字表、`base/ext/others` 等雾凇数据不通过这个四来源更新工作流同步。
 
@@ -55,11 +55,11 @@ CPD 每次下载完整的 Fcitx 上游词库，使用 `libime_pinyindict` 解码
 
 ### 英文及中英混合词库
 
-- `en_dicts/en.dict.yaml`：核心英文词库。
+- `en_dicts/scowl.dict.yaml`：固定 SCOWL/ESDB size 35、美式 A、变体级别 1、去重音的完整导出，共 43,735 个词形，统一权重 100；由本仓库显式重建，不再跟随 rime-ice 成品覆盖。来源和复现见[英语主词库](English-Dictionary.md)。
 - `en_dicts/en_ext.dict.yaml`：扩展英文词库，收录网络用语、产品名称、特别缩写和标准名称等。
 - `en_dicts/software.dict.yaml`：软件、开发工具和实用程序名称。
 - `en_dicts/cn_en*.txt`：全拼和各双拼直接使用的中英混合词库，跟随 rime-ice 上游同步。
-- `melt_eng.dict.yaml`：英文方案主词典引用清单，挂载具体英文词库。
+- `melt_eng.dict.yaml`：英文方案主词典引用清单，按 software、en_ext、scowl 顺序挂载，保留补充词库带权重记录的优先级。
 
 ### OpenCC 映射
 
@@ -81,6 +81,7 @@ CPD 每次下载完整的 Fcitx 上游词库，使用 `libime_pinyindict` 解码
 ## 扩展与维护工具
 
 - `lua/`：使用 `librime-lua` API 的扩展脚本。
+- `others/scowl/source.lock.json`：英语主词库固定来源、参数、词形数和摘要；[build_scowl.py](../scripts/build_scowl.py)在显式源码目录离线重建，完整替换生成文件，普通部署不需该工具或 SCOWL 数据库。
 - `lua/lince_prediction.lua` 与 `lua/lince_prediction_filter.lua`：调用原生 predictor，适配连续选择、简繁查询、隐私开关及取消按键，最终限制四个中文接续；不把整库载入 Lua 表。
 - `others/prediction/`：原创联想功能夹具、来源注册、原生构建／测试薄驱动和后续 `.gram` manifest 契约；与上游主词库独立，不在词库更新工作流中生成。
 - `others/scripts/prediction.py`：显式 TSV 导入、来源及词典覆盖审计、确定性裁剪、原生构建／回读、hash 验证与独立评测入口。产物写入显式输出目录，本地 `dist/` 不纳入版本控制。
@@ -91,7 +92,7 @@ CPD 每次下载完整的 Fcitx 上游词库，使用 `libime_pinyindict` 解码
 
 ## 本地验证
 
-猞猁拼音以 rime-ice 的成品配置和数据为基础进行二次适配。同步上游时使用其成品配置、词库、中英混输和 OpenCC 映射，按需适配项目功能与设置。
+猞猁拼音以 rime-ice 的成品配置和数据为基础进行二次适配。同步上游时使用其成品配置、词库、中英混输和 OpenCC 映射，按需适配项目功能与设置；英语主词库是固定 SCOWL 的明确例外，上游触及时须人工处理，不得恢复旧主词库。
 
 修改配置、词库、映射或 Lua 功能后，在本地 Rime 客户端重新部署并验证相关输入行为，再提交变更。更多验证要求见[仓库协作指南](../../AGENTS.md#本地验证)。
 

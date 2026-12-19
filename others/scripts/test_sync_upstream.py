@@ -112,6 +112,44 @@ class UpstreamSyncTests(unittest.TestCase):
         self.assert_stopped_cleanly()
         self.assertIn("本地数据有定制", self.report.read_text())
 
+    def test_english_main_dictionary_always_requires_manual_review(self):
+        # Even a new file with no merge conflict cannot silently restore Google/melt.
+        path = "en_dicts/en.dict.yaml"
+        self.upstream({path: "---\nname: en\n...\nlegacy\tlegacy\n"})
+        with self.assertRaises(sync_upstream.SyncError):
+            self.sync()
+        self.assert_stopped_cleanly()
+        self.assertFalse((self.root / path).exists())
+        self.assertIn(path, self.report.read_text())
+
+    def test_scowl_dictionary_is_preserved_when_upstream_changes_english(self):
+        path = "en_dicts/en.dict.yaml"
+        self.git("switch", "upstream")
+        self.write(path, "---\nname: en\n...\nlegacy\tlegacy\n")
+        self.commit("shared legacy English")
+        self.git("switch", "main")
+        self.git("merge", "--no-edit", "upstream")
+        scowl_path = "en_dicts/scowl.dict.yaml"
+        scowl = "---\nname: scowl\n...\nSCOWL\tSCOWL\t100\n"
+        self.git("rm", path)
+        self.write(scowl_path, scowl)
+        self.commit("replace with pinned SCOWL")
+        self.start = self.git("rev-parse", "HEAD")
+        self.upstream({path: "---\nname: en\n...\nlegacy\tlegacy\nrestored\trestored\n"})
+        with self.assertRaises(sync_upstream.SyncError):
+            self.sync()
+        self.assert_stopped_cleanly()
+        self.assertFalse((self.root / path).exists())
+        self.assertEqual((self.root / scowl_path).read_text(), scowl)
+
+    def test_upstream_cannot_override_the_new_scowl_dictionary(self):
+        path = "en_dicts/scowl.dict.yaml"
+        self.upstream({path: "unapproved replacement\n"})
+        with self.assertRaises(sync_upstream.SyncError):
+            self.sync()
+        self.assert_stopped_cleanly()
+        self.assertFalse((self.root / path).exists())
+
     def test_dictionary_deletion_blocks(self):
         self.upstream({self.data: None})
         with self.assertRaises(sync_upstream.SyncError):

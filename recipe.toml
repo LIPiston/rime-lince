@@ -6,6 +6,7 @@ name = "猞猁拼音（全拼、双拼、九键、14键）"
 source = [
   "LICENSE",
   "others/docs/Credits.md",
+  "others/docs/English-Dictionary.md",
   "others/docs/licenses/*.txt",
   "cn_dicts/*.dict.yaml",
   "en_dicts/*.dict.yaml",

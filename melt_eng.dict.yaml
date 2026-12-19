@@ -9,6 +9,6 @@ name: melt_eng
 version: "2026-12-15"
 import_tables:
   - en_dicts/software # 软件、开发工具和实用程序名称
-  - en_dicts/en_ext # 补充（里面有些许带权重的，且和 en 重复，需要把 en_ext 放在上面）
-  - en_dicts/en     # 英文主词库
+  - en_dicts/en_ext # 补充（里面有些许带权重的，且和 scowl 重复，需要把 en_ext 放在上面）
+  - en_dicts/scowl  # 固定 SCOWL 英文主词库
 ...

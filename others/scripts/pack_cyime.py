@@ -100,8 +100,13 @@ def pack(archive):
         "  qwerty_14:\n"
         "    schemas: [pinyin_14jian, double_pinyin_flypy_14jian, lince_14jian]\n",
     )
-    for path in (ROOT / "LICENSE", ROOT / "others/docs/Credits.md", *sorted(ROOT.glob("others/docs/licenses/*.txt"))):
-        add("lince/" + path.relative_to(ROOT).as_posix(), path.read_bytes())
+    for path in (ROOT / "LICENSE", ROOT / "others/docs/Credits.md",
+                 ROOT / "others/docs/English-Dictionary.md", *sorted(ROOT.glob("others/docs/licenses/*.txt"))):
+        data = path.read_bytes()
+        if path.name == "Credits.md":
+            # English dictionaries live outside lince/ in the CyIME archive.
+            data = data.replace(b"](../../en_dicts/", b"](../../../lince_en_dicts/")
+        add("lince/" + path.relative_to(ROOT).as_posix(), data)
     modules = {"convert_ar_num_to_zh"}
     schemas = ["lince", "t9", "lince_14jian", "melt_eng", "radical_pinyin"]
     schemas += sorted(p.name.removesuffix(".schema.yaml") for p in ROOT.glob("double_pinyin*.schema.yaml"))

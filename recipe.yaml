@@ -7,6 +7,7 @@ recipe:
 install_files: >-
   LICENSE
   others/docs/Credits.md
+  others/docs/English-Dictionary.md
   others/docs/licenses/*.txt
   cn_dicts/*.dict.yaml
   en_dicts/*.dict.yaml

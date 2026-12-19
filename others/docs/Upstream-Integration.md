@@ -33,7 +33,8 @@ Git 远程约定如下：
 | 文件 | 自动处理方式 |
 | --- | --- |
 | `cn_dicts/` 下 `8105`、`41448`、`base`、`ext`、`others` 五份 `*.dict.yaml` | 接受现有文件的内容更新；上游增加、删除或改变文件类型时停止。 |
-| `en_dicts/en.dict.yaml`、`en_ext.dict.yaml` 及现有四个中英混输码表 | 同上，精确文件清单见脚本；不按通配符接收新文件。智能 ABC、搜狗、紫光和拼音加加双拼的码表已退出维护；这四个明确文件的上游更新会保留本地删除。 |
+| `en_dicts/en_ext.dict.yaml` 及现有四个中英混输码表 | 同上，精确文件清单见脚本；不按通配符接收新文件。智能 ABC、搜狗、紫光和拼音加加双拼的码表已退出维护；这四个明确文件的上游更新会保留本地删除。 |
+| `en_dicts/en.dict.yaml`、`en_dicts/scowl.dict.yaml` | 旧 `en` 已删除，英文方案改用本地固定 SCOWL/ESDB 的 `scowl`。上游触及任一文件时，即使无文本冲突，也停止整轮同步并要求人工适配，不自动恢复旧库或覆盖新库。来源与重建规则见[英语主词库](English-Dictionary.md)。 |
 | `opencc/emoji.json`、`emoji.txt`、`others.txt` | 同上。 |
 | `cn_dicts/tencent.dict.yaml` | 本地仍不存在时维持删除。暂不启用；未来若决定启用，应完整引入并重新评估排序、体积和去重。 |
 | `others/script/rime/错别字.txt` | 本地仍不存在时维持删除。这是上游构建检查素材，并非 Rime 加载的词库。 |
@@ -59,7 +60,7 @@ Git 远程约定如下：
 2. 从最新 `origin/main` 创建独立工作分支，例如 `git switch -c review/rime-ice-YYYYMMDD origin/main`。若要保护当前工作区，改用 `git worktree add -b review/rime-ice-YYYYMMDD <新目录> origin/main`。
 3. 从日志复制完整上游 SHA，用 `git show <上游SHA>` 核实对象，再运行 `git merge-base --all HEAD <上游SHA>`、`git log --reverse HEAD..<上游SHA>`、`git diff --name-status <共同祖先> <上游SHA>`。日志目标已被远端改写或无法获取时，先说明历史差异，不静默改为最新版本。
 4. 使用 `git -c rerere.enabled=false -c merge.renames=false merge --no-ff --no-commit <上游SHA>`。查看全部差异及 `git diff --name-only --diff-filter=U`；既处理冲突，也审查无冲突的方案和 Lua 改动。可用 `git show <上游SHA>:<文件>` 核对原始实现。没有完成适配就使用 `git merge --abort` 退出本轮，不为消除报错扩大自动处理范围。
-5. 只有本地仍删除时，对两个已排除文件保留删除。其他内容按下方适配清单处理，检查主词典引用、功能依赖、来源及许可；大型词库先读文件头、用 `rg` 定位，按上游成品核对，不另行生成或清理核心数据。
+5. 只有本地仍删除时，对明确已排除文件保留删除。其他内容按下方适配清单处理，检查主词典引用、功能依赖、来源及许可；大型词库先读文件头、用 `rg` 定位，按上游成品核对，不另行生成或清理核心数据。英语主词库保留固定 SCOWL 来源，不能回退为上游 Google/melt 合并数据；处理上游该文件的原因和取舍须显式记录。
 6. 运行 `git diff --cached --check`，检查无未解决冲突；在本地 Rime 客户端重新部署，验证涉及的全拼／双拼、词条和功能。修改了同步规则时还应运行 `python3 -B others/scripts/test_sync_upstream.py`。Action 的格式检查不能代替输入行为验证。
 7. 用 Conventional Commits 标题和中文正文提交 merge，说明固定 SHA、文件取舍和验证范围。用 `git show -s --format='%H %P' HEAD` 检查双亲，再用 `git merge-base --is-ancestor <上游SHA> HEAD` 确认原提交为祖先。若通过 PR 落地，应选择 **Create a merge commit**；squash/rebase 会丢失所需的原始祖先关系。
 8. 按维护者授权普通推送，拒绝强推。若远端 main 已前进，先合并并重新验证。人工合并完成后，重新运行 Action，应报告上游目标已在历史中；若阻塞来自本地定制，需明确继续人工维护还是调整对应的精确文件规则。

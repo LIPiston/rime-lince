@@ -122,7 +122,7 @@ function Test-Installable {
     param([string]$Relative)
     if ($Relative -match '\.custom\.yaml$|\.gram$|\.userdb/') { return $false }
     if ($Relative -match '^(cn_dicts|en_dicts|opencc|lua)/') { return $true }
-    if ($Relative -match '^(LICENSE|others/docs/Credits\.md|others/docs/licenses/[^/]+\.txt)$') { return $true }
+    if ($Relative -match '^(LICENSE|others/docs/Credits\.md|others/docs/English-Dictionary\.md|others/docs/licenses/[^/]+\.txt)$') { return $true }
     if ($Relative -match '^(custom_phrase\.txt|others/version|others/scripts/helper\.(sh|ps1))$') { return $true }
     if ($Relative -match '/|^(recipe|installation|user)\.yaml$') { return $false }
     return $Relative -match '\.yaml$'

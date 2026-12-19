@@ -18,7 +18,8 @@ CyIME 包内带 `lince_` 前缀的文件沿用对应源文件的许可。
 
 - [MIT](licenses/MIT.txt) 包含 THUOCL、pinyin-data 和 Shewer Lu 的版权声明。
 - [Unicode License V3](licenses/Unicode-3.0.txt) 适用于所用的 Unicode 数据。
-- [Apache License 2.0](licenses/Apache-2.0.txt) 适用于所用的 rime-melt 内容。
+- [SCOWL/ESDB 原始版权与许可](licenses/SCOWL-Copyright.txt)适用于英语主词库，允许按声明条件复制、修改、分发和销售生成词表。
+- [Apache License 2.0](licenses/Apache-2.0.txt)随包保留；rime-melt 将其适用范围限定于明确标注由 tumuyan 制作的文件，不能据此覆盖其全部方案和词库，具体见下文。
 - [LGPL 第 3 版](licenses/LGPL-3.0.txt) 与 [GPL 第 3 版](../../LICENSE) 一并阅读，涉及简化字八股文、以词定字和数字金额大写的原作。
 - [LufsX/rime 的 GPL 第 3 版全文](licenses/LufsX-rime-GPL-3.0.txt)及[来源与改写说明](licenses/LufsX-rime-NOTICE.txt)随配置提供，适用于下述联想历史适配的上游代码。
 - [香港天文台资料声明与非商业使用条件](licenses/HKO-Data.txt) 适用于农历数据库采用的天文台网站资料，包含知识产权公告、使用条件和指定免责声明。
@@ -47,11 +48,12 @@ CyIME 包内带 `lince_` 前缀的文件沿用对应源文件的许可。
 
 | 本仓库数据 | 来源与贡献者 | 许可或来源说明 |
 | --- | --- | --- |
-| [en.dict.yaml](../../en_dicts/en.dict.yaml) | 直接同步 [rime-ice](https://github.com/iDvel/rime-ice/blob/main/en_dicts/en.dict.yaml) 的成品词库。上游整合了 [first20hours/google-10000-english](https://github.com/first20hours/google-10000-english) 的常见英文词表，以及 [tumuyan/rime-melt](https://github.com/tumuyan/rime-melt) 的部分英文词汇。 | 沿用 rime-ice 的项目许可声明，并保留各数据来源的许可信息。英文词表参见其[许可说明](https://github.com/first20hours/google-10000-english/blob/master/LICENSE.md)；rime-melt：[Apache 2.0](https://github.com/tumuyan/rime-melt/blob/master/LICENSE)。 |
+| [scowl.dict.yaml](../../en_dicts/scowl.dict.yaml) | [SCOWL / English Speller Database](https://github.com/en-wl/wordlist/tree/92f7c7b7943e0f51d29a267cb5f402d5ed78f28b)，Kevin Atkinson 及原文列出的贡献者；固定 size 35、美式 A、变体级别 1、去重音，共 43,735 个词形。 | [完整原始声明](licenses/SCOWL-Copyright.txt)逐字节保留；使用、复制、修改、分发及销售生成词表须保留版权和许可声明。来源、转换及适用范围见[英语主词库](English-Dictionary.md)。这不是 MIT 许可或词频排名。 |
 | [en_ext.dict.yaml](../../en_dicts/en_ext.dict.yaml) 和 [cn_en*.txt](../../en_dicts/) | [rime-ice](https://github.com/iDvel/rime-ice) 整理的英文补充词汇及全拼、双拼中英混输词库。 | 保留上游来源及许可说明。 |
+| [software.dict.yaml](../../en_dicts/software.dict.yaml) | 猞猁拼音补充的软件、开发工具和实用程序名称。 | 保留文件内说明；不属于 SCOWL 导出数据。 |
 | [opencc/emoji.txt](../../opencc/emoji.txt) 和 [opencc/others.txt](../../opencc/others.txt) | [rime-ice](https://github.com/iDvel/rime-ice) 的 Emoji 和特殊词映射。Dvel 根据 [Unicode Emoji 数据](https://www.unicode.org/emoji/charts/index.html)整理[中文映射](https://github.com/iDvel/rime-ice/blob/main/others/emoji-map.txt)。 | Unicode 数据见 [Unicode License V3](licenses/Unicode-3.0.txt)。 |
 
-rime-ice 在[项目说明](https://github.com/iDvel/rime-ice#许可证)中声明 GPL-3.0-only，并在 `en.dict.yaml` 文件头保留上述两项数据来源；本仓库沿用这一处理方式。常用两万词来自 Google Web Trillion Word Corpus 的子集，由 Peter Norvig 提供子集，Josh Kaufman 整理。按[原始词表的许可说明](https://github.com/first20hours/google-10000-english/blob/master/LICENSE.md)，该数据可用于教育、个人和研究用途。原始词表维护者建议商用前先向 [Linguistic Data Consortium（LDC）](https://catalog.ldc.upenn.edu/LDC2006T13) 取得许可。Norvig 的 MIT 许可只适用于其贡献，rime-ice 的项目许可声明也不构成对更早来源权利的额外授权；原始数据的商用及公开再分发范围仍需依据其来源条款核实。
+历史版本的英语主词库由 rime-ice 整合 [Google/Norvig 常用词表](https://github.com/first20hours/google-10000-english)及约一千条 [rime-melt](https://github.com/tumuyan/rime-melt) 词汇。2026-12-19 起整份主词库改由固定 SCOWL 输出重建，没有拼回旧词条、权重或排序；原有贡献历史保留。旧 Google 词表的[来源许可说明](https://github.com/first20hours/google-10000-english/blob/master/LICENSE.md)和 melt 词库的 tanzi 署名不能由根项目许可替代。这次替换只解决英语主词库来源，未重新授权补充词库、混输表、方案、Lua 或其他资源，也不代表整个仓库或 APK 已完成发行许可审查。
 
 ## 词库构建工具
 
@@ -84,9 +86,9 @@ rime-ice 在[项目说明](https://github.com/iDvel/rime-ice#许可证)中声明
 - 九键原方案署名包括 [morse.hsiao](https://github.com/imfuxiao)。
 - 14 键逐位派生规则和九键适配参考 Cyletix/CyIME 的 [pinyin_14jian](https://github.com/Cyletix/CyIME/blob/6ed9d3bda951e6226933b1d933a03bc106e5c6d3/app/src/main/assets/rime_chinese/pinyin_14jian.schema.yaml) 和 [t9_pinyin](https://github.com/Cyletix/CyIME/blob/6ed9d3bda951e6226933b1d933a03bc106e5c6d3/app/src/main/assets/rime_chinese/t9_pinyin.schema.yaml)（GPL 第 3 版）。九键使用 Xime 的 librime-t9 组件。
 - [双拼键位映射](https://github.com/rime/rime-double-pinyin)（[GPL 第 3 版](https://github.com/rime/rime-double-pinyin/blob/master/LICENSE)），由雾凇拼音整合到各双拼方案。
-- [melt_eng](https://github.com/tumuyan/rime-melt)（@tumuyan | [Apache 2.0](https://github.com/tumuyan/rime-melt/blob/master/LICENSE)）：提供了小部分（约 1000 条）英文词汇以及原始英文方案参考
+- [melt_eng](https://github.com/tumuyan/rime-melt/tree/17fb3fa5e99a79daf8756b6daf78b65ecd1f3708)：保留原始英文方案参考及 Patrick、tumuyan 署名。上游[文件组成及授权](https://github.com/tumuyan/rime-melt/blob/17fb3fa5e99a79daf8756b6daf78b65ecd1f3708/README.md#文件组成及授权)说明该方案归属于 Patrick 的 Easy English，未提供原项目许可凭据；另一个 LGPLv3 分支不能自动代表本分支。其英文词库另署名 tanzi；曾整合的部分词汇已随旧主词库整体替换。现有方案的早期授权仍待核实，不再笼统标为 Apache 2.0。
 - [部件拆字方案](https://github.com/mirtlecn/rime-radical-pinyin)（@mirtlecn | [GPL 3.0](https://github.com/mirtlecn/rime-radical-pinyin/blob/master/LICENSE)）：提供的拆字反查和候选筛选插件
-- `lua/long_word_filter.lua` 的长词优先功能参考了 tumuyan 的 [rime-melt](https://github.com/tumuyan/rime-melt)（[Apache 2.0](licenses/Apache-2.0.txt)）。
+- `lua/long_word_filter.lua` 的长词优先功能参考了 tumuyan 的 [rime-melt](https://github.com/tumuyan/rime-melt)。保留该来源；当前文件未单独列明原实现作者与许可，上游 Apache 声明有上述范围限制，因此具体代码的许可对应关系仍待核实。
 - `lua/unicode.lua` 源自 Shewer Lu 的 [Unicode 插件](https://github.com/shewer/librime-lua-script/blob/main/lua/component/unicode.lua)（[MIT](licenses/MIT.txt)）。雾凇拼音调整了触发前缀和编码上限检查。
 - `lua/select_character.lua` 源自 BlindingDark 的[以词定字插件](https://github.com/BlindingDark/rime-lua-select-character)（[LGPL 第 3 版](https://github.com/BlindingDark/rime-lua-select-character/blob/master/LICENSE)）。雾凇拼音重写了取字逻辑，增加长句和光标位置处理，详见[修改记录](https://github.com/iDvel/rime-ice/commits/main/lua/select_character.lua)。
 - `lua/number_translator.lua` 源自 98 五笔的[数字、人民币大写插件](https://github.com/yanhuacuo/98wubi/blob/master/lua/number.lua)（[LGPL 第 3 版](https://github.com/yanhuacuo/98wubi/blob/master/LICENSE.txt)）。

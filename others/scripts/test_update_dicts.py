@@ -107,7 +107,7 @@ class DictionaryUpdateTests(unittest.TestCase):
     def test_publish_preserves_rime_ice_files_and_commits_each_updated_dictionary(self):
         for name in ("8105", "41448", "others"):
             self.dictionary(name, "原词\tyuan ci\t100\n原词\tyuan ci\t100\n")
-        for relative in ("en_dicts/en.dict.yaml", "en_dicts/cn_en.txt", "opencc/emoji.txt"):
+        for relative in ("en_dicts/scowl.dict.yaml", "en_dicts/cn_en.txt", "opencc/emoji.txt"):
             path = self.root / relative
             path.parent.mkdir(exist_ok=True)
             path.write_text("保留的 rime-ice 原始内容\n", encoding="utf-8")

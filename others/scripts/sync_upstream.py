@@ -10,7 +10,8 @@ from update_dicts import entries
 
 DATA_FILES = frozenset({
     *(f"cn_dicts/{name}.dict.yaml" for name in ("8105", "41448", "base", "ext", "others")),
-    "en_dicts/en.dict.yaml", "en_dicts/en_ext.dict.yaml",
+    # en.dict.yaml was replaced by scowl.dict.yaml; neither accepts upstream edits.
+    "en_dicts/en_ext.dict.yaml",
     *(f"en_dicts/{name}.txt" for name in (
         "cn_en", "cn_en_double_pinyin", "cn_en_flypy", "cn_en_mspy",
     )),

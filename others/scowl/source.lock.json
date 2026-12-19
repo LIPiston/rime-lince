@@ -1,0 +1,19 @@
+{
+  "repository": "https://github.com/en-wl/wordlist",
+  "revision": "92f7c7b7943e0f51d29a267cb5f402d5ed78f28b",
+  "export_args": [
+    "word-list",
+    "35",
+    "A",
+    "1",
+    "--deaccent"
+  ],
+  "export_sha256": "37f2b85490dc1c9fed2917241de77a0e069db5b14bf92a399b312ff3e6f874bb",
+  "canonical_sha256": "37f2b85490dc1c9fed2917241de77a0e069db5b14bf92a399b312ff3e6f874bb",
+  "words": 43735,
+  "apostrophe_words": 4815,
+  "ordering": "unique words sorted by ASCII bytes; case and apostrophes preserved",
+  "weight": 100,
+  "dictionary_version": "2026-12-19-scowl35",
+  "copyright_sha256": "9101b00a7d504f925073d1360c4745c58bd76329f163542ab01fb8de710ad96a"
+}

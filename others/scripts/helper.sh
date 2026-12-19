@@ -127,7 +127,7 @@ installable() {
   case "$1" in
     *.custom.yaml|*.gram|*.userdb/*) return 1 ;;
     cn_dicts/*|en_dicts/*|opencc/*|lua/*) return 0 ;;
-    LICENSE|others/docs/Credits.md|others/docs/licenses/*.txt) return 0 ;;
+    LICENSE|others/docs/Credits.md|others/docs/English-Dictionary.md|others/docs/licenses/*.txt) return 0 ;;
     custom_phrase.txt|others/version|others/scripts/helper.sh|others/scripts/helper.ps1) return 0 ;;
     */*|recipe.yaml|installation.yaml|user.yaml) return 1 ;;
     *.yaml) return 0 ;;
