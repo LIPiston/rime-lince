@@ -101,7 +101,9 @@ def pack(archive):
         "    schemas: [pinyin_14jian, double_pinyin_flypy_14jian, lince_14jian]\n",
     )
     for path in (ROOT / "LICENSE", ROOT / "others/docs/Credits.md",
-                 ROOT / "others/docs/English-Dictionary.md", *sorted(ROOT.glob("others/docs/licenses/*.txt"))):
+                 ROOT / "others/docs/English-Dictionary.md",
+                 ROOT / "others/docs/licenses/Language-Models-NOTICE.md",
+                 *sorted(ROOT.glob("others/docs/licenses/*.txt"))):
         data = path.read_bytes()
         if path.name == "Credits.md":
             # English dictionaries live outside lince/ in the CyIME archive.

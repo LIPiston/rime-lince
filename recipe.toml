@@ -8,6 +8,7 @@ source = [
   "others/docs/Credits.md",
   "others/docs/English-Dictionary.md",
   "others/docs/licenses/*.txt",
+  "others/docs/licenses/Language-Models-NOTICE.md",
   "cn_dicts/*.dict.yaml",
   "en_dicts/*.dict.yaml",
   "*.schema.yaml",

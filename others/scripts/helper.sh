@@ -31,6 +31,17 @@ download() {
   fi
 }
 
+verify_sha256() {
+  if command -v sha256sum >/dev/null 2>&1; then
+    actual=$(sha256sum < "$1") || fail '无法计算 SHA-256。'
+  elif command -v shasum >/dev/null 2>&1; then
+    actual=$(shasum -a 256 < "$1") || fail '无法计算 SHA-256。'
+  else
+    fail '需要 sha256sum 或 shasum 校验下载文件。'
+  fi
+  [ "${actual%% *}" = "$2" ] || fail '下载文件的 SHA-256 不匹配，未修改配置。'
+}
+
 valid_sha() { printf '%s\n' "$1" | LC_ALL=C grep -Eq '^[0-9a-f]{40}$'; }
 remote_revision() (
   revision=''
@@ -127,7 +138,7 @@ installable() {
   case "$1" in
     *.custom.yaml|*.gram|*.userdb/*) return 1 ;;
     cn_dicts/*|en_dicts/*|opencc/*|lua/*) return 0 ;;
-    LICENSE|others/docs/Credits.md|others/docs/English-Dictionary.md|others/docs/licenses/*.txt) return 0 ;;
+    LICENSE|others/docs/Credits.md|others/docs/English-Dictionary.md|others/docs/licenses/*.txt|others/docs/licenses/Language-Models-NOTICE.md) return 0 ;;
     custom_phrase.txt|others/version|others/scripts/helper.sh|others/scripts/helper.ps1) return 0 ;;
     */*|recipe.yaml|installation.yaml|user.yaml) return 1 ;;
     *.yaml) return 0 ;;
@@ -234,10 +245,46 @@ install_or_update() {
 }
 
 choose_model_source() {
-  MODEL_FILENAME='zh-hans-t-huayu-v7-bgw.gram'
-  MODEL_URL="https://github.com/boomker/rime-fast-xhup/releases/download/v1.0.0/$MODEL_FILENAME"
   cat <<'MENU'
-华宇长句模型（现代汉语常用语库）
+请选择长句模型：
+1. Qwen 蒸馏版（默认，20.45 MiB）
+2. 华宇标准版（196.84 MiB）
+3. 华宇 compact 版（39.03 MiB）
+MENU
+  model_choice=$(prompt '请输入数字 (1-3，默认 1): ' 1) || fail '未读取到模型选项。'
+  MODEL_GPL_URL=''
+  case "$model_choice" in
+    1)
+      MODEL_NAME='Qwen 蒸馏版'
+      MODEL_FILENAME='qwen-zh-hans.gram'
+      MODEL_ORIGIN='https://github.com/LufsX/rime/tree/01f2125a13f0d8feb22c2582d2e2582c133ba320'
+      MODEL_URL="https://raw.githubusercontent.com/LufsX/rime/01f2125a13f0d8feb22c2582d2e2582c133ba320/$MODEL_FILENAME"
+      MODEL_SHA256='a8f3b5ca80dd1754b103bb760b24472a022bf45bc6d2f5f3f9bd60c1726ab173'
+      MODEL_LICENSE='GPL 第 3 版（上游仓库声明）；教师模型与语料保留各自条款'
+      MODEL_LICENSE_URL='https://raw.githubusercontent.com/LufsX/rime/01f2125a13f0d8feb22c2582d2e2582c133ba320/LICENSE'
+      MODEL_LICENSE_SHA256='3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986'
+      ;;
+    2|3)
+      if [ "$model_choice" = 2 ]; then
+        MODEL_NAME='华宇标准版'
+        MODEL_FILENAME='zh-hans-t-essay-bgw.gram'
+        MODEL_SHA256='b91e4be2d9fee62bfda0aa0d87df94ef95c8d7ffd7302365b90a3e888dc60773'
+      else
+        MODEL_NAME='华宇 compact 版'
+        MODEL_FILENAME='zh-hans-t-essay-bgw-compact.gram'
+        MODEL_SHA256='d3cb2438c1fdcd6a855dd6ca8f5c1060a29273c6b64c2c2c69af67cd71b6aa7e'
+      fi
+      MODEL_ORIGIN='https://github.com/lotem/rime-octagram-data/releases/tag/20260712'
+      MODEL_URL="https://github.com/lotem/rime-octagram-data/releases/download/20260712/$MODEL_FILENAME"
+      MODEL_LICENSE='LGPL 第 3 版（另附其引用的 GPL 第 3 版全文）'
+      MODEL_LICENSE_URL='https://raw.githubusercontent.com/lotem/rime-octagram-data/8ceef1b42eb77e86501382a52e85c309c0f2f04c/LICENSE'
+      MODEL_LICENSE_SHA256='da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768'
+      MODEL_GPL_URL='https://www.gnu.org/licenses/gpl-3.0.txt'
+      ;;
+    *) fail '无效的模型选项。' ;;
+  esac
+  MODEL_ORIGINAL_URL=$MODEL_URL
+  cat <<'MENU'
 请选择下载源：
 1. GitHub 官方源（默认）
 2. 镜像加速源
@@ -245,7 +292,10 @@ MENU
   choice=$(prompt '请输入数字 (1-2，默认 1): ' 1) || fail '未读取到下载源选项。'
   case "$choice" in
     1) ;;
-    2) MODEL_URL="https://gh-proxy.org/$MODEL_URL" ;;
+    2)
+      MODEL_URL="https://gh-proxy.org/$MODEL_URL"
+      MODEL_LICENSE_URL="https://gh-proxy.org/$MODEL_LICENSE_URL"
+      ;;
     *) fail '无效的下载源选项。' ;;
   esac
 }
@@ -261,12 +311,27 @@ download_model() {
     n|N|no|NO|No) correction=false ;;
     *) fail '无效的纠错选项。' ;;
   esac
-  printf '将下载华宇长句模型，并备份、重新生成 %s.custom.yaml。\n' "$schema"
+  printf '将下载%s，并备份、重新生成 %s.custom.yaml。\n' "$MODEL_NAME" "$schema"
   prepare_work
   check_target "$MODEL_FILENAME"
+  check_target "$MODEL_FILENAME.LICENSE.txt"
   check_target "$schema.custom.yaml"
   download "$MODEL_URL" "$WORK/model.gram"
   [ -s "$WORK/model.gram" ] || fail '模型下载为空，未修改配置。'
+  verify_sha256 "$WORK/model.gram" "$MODEL_SHA256"
+  download "$MODEL_LICENSE_URL" "$WORK/upstream-license.txt"
+  verify_sha256 "$WORK/upstream-license.txt" "$MODEL_LICENSE_SHA256"
+  if [ -n "$MODEL_GPL_URL" ]; then
+    download "$MODEL_GPL_URL" "$WORK/gpl.txt"
+    verify_sha256 "$WORK/gpl.txt" '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986'
+  fi
+  {
+    printf '%s\n来源：%s\n原始下载：%s\nSHA-256：%s\n许可：%s\n' \
+      "$MODEL_NAME" "$MODEL_ORIGIN" "$MODEL_ORIGINAL_URL" "$MODEL_SHA256" "$MODEL_LICENSE"
+    printf '模型未修改；再分发须保留来源、许可及适用的对应源码。\n完整来源与许可边界：\nhttps://github.com/LIPiston/rime-lince/blob/main/others/docs/licenses/Language-Models-NOTICE.md\n\n'
+    cat "$WORK/upstream-license.txt"
+    if [ -n "$MODEL_GPL_URL" ]; then printf '\n\n'; cat "$WORK/gpl.txt"; fi
+  } > "$WORK/model.LICENSE.txt"
   {
     printf '# encoding: utf-8\n# 由 others/scripts/helper.sh 生成；原配置保存在 .rime-lince-backups/。\npatch:\n'
     if [ "$correction" = true ]; then printf '  "translator/enable_correction": true\n'; fi
@@ -287,6 +352,8 @@ YAML
   new_backup
   if [ -f "$RIME_DIR/$schema.custom.yaml" ]; then cp "$RIME_DIR/$schema.custom.yaml" "$BACKUP/$schema.custom.yaml"; fi
   if [ -f "$RIME_DIR/$MODEL_FILENAME" ]; then cp "$RIME_DIR/$MODEL_FILENAME" "$BACKUP/$MODEL_FILENAME"; fi
+  if [ -f "$RIME_DIR/$MODEL_FILENAME.LICENSE.txt" ]; then cp "$RIME_DIR/$MODEL_FILENAME.LICENSE.txt" "$BACKUP/$MODEL_FILENAME.LICENSE.txt"; fi
+  mv -f "$WORK/model.LICENSE.txt" "$RIME_DIR/$MODEL_FILENAME.LICENSE.txt"
   mv -f "$WORK/model.gram" "$RIME_DIR/$MODEL_FILENAME"
   mv -f "$WORK/model.custom.yaml" "$RIME_DIR/$schema.custom.yaml"
   printf '模型与配置已写入 %s，请重新部署 Rime。\n' "$RIME_DIR"

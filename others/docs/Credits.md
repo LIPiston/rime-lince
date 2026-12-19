@@ -22,6 +22,7 @@ CyIME 包内带 `lince_` 前缀的文件沿用对应源文件的许可。
 - [Apache License 2.0](licenses/Apache-2.0.txt)随包保留；rime-melt 将其适用范围限定于明确标注由 tumuyan 制作的文件，不能据此覆盖其全部方案和词库，具体见下文。
 - [LGPL 第 3 版](licenses/LGPL-3.0.txt) 与 [GPL 第 3 版](../../LICENSE) 一并阅读，涉及简化字八股文、以词定字和数字金额大写的原作。
 - [LufsX/rime 的 GPL 第 3 版全文](licenses/LufsX-rime-GPL-3.0.txt)及[来源与改写说明](licenses/LufsX-rime-NOTICE.txt)随配置提供，适用于下述联想历史适配的上游代码。
+- [可选长句模型来源与许可说明](licenses/Language-Models-NOTICE.md)记录 helper 的三份模型；[octagram-data 原始 LGPL 第 3 版](licenses/Octagram-LGPL-3.0.txt)原样保留。Qwen 模型的上游 GPL 全文与前述 LufsX 许可相同；模型下载还会随文件保存许可附件。
 - [香港天文台资料声明与非商业使用条件](licenses/HKO-Data.txt) 适用于农历数据库采用的天文台网站资料，包含知识产权公告、使用条件和指定免责声明。本仓库按非商业自用和免费分享条件使用；商业用途须按天文台商业条件事先取得书面授权。
 
 ## 字表和中文词库
@@ -67,6 +68,19 @@ CyIME 包内带 `lince_` 前缀的文件沿用对应源文件的许可。
 - [深蓝词库转换（studyzy/imewlconverter）](https://github.com/studyzy/imewlconverter)：将 Minecraft 词库转换为 Rime 格式。
 - [libime](https://github.com/fcitx/libime)：通过 `libime_pinyindict` 解码 Minecraft 的 Fcitx5 拼音词库。
 - [mw2fcitx](https://github.com/outloudvi/mw2fcitx)：提供萌娘百科 Rime 词库的构建与发布，也被 Minecraft 词库原项目作为基础。
+
+## 可选长句模型
+
+helper 默认选择 **Qwen 蒸馏版**，同时提供华宇标准版和 compact 版。模型按需从上游下载，仓库、Plum 配方和配置安装包不内置这些 `.gram`；配置包携带本节和 [NOTICE](licenses/Language-Models-NOTICE.md)。单独运行模型下载时，helper 仍会在模型旁保存 `<模型文件名>.LICENSE.txt`，包含固定出处、SHA-256 和许可全文。
+
+| 模型 | 作者与来源 | 许可依据与范围 |
+| --- | --- | --- |
+| `qwen-zh-hans.gram` | LufsX 及其贡献者，[固定提交 `01f2125…`](https://github.com/LufsX/rime/tree/01f2125a13f0d8feb22c2582d2e2582c133ba320)；[蒸馏及语料说明](https://github.com/LufsX/rime/blob/01f2125a13f0d8feb22c2582d2e2582c133ba320/tools/docs/gram-distillation.md)。 | 根 [LICENSE](https://github.com/LufsX/rime/blob/01f2125a13f0d8feb22c2582d2e2582c133ba320/LICENSE) 为 GNU GPL 第 3 版，未见单独模型许可；按此记录发布者的授权依据，不据此重新授权教师权重或训练语料。 |
+| `zh-hans-t-essay-bgw.gram`、`zh-hans-t-essay-bgw-compact.gram` | lotem 及 rime-octagram-data 贡献者，[`20260712` 发布](https://github.com/lotem/rime-octagram-data/releases/tag/20260712)，对应提交 `8ceef1b42eb77e86501382a52e85c309c0f2f04c`。 | 根 [LICENSE](https://github.com/lotem/rime-octagram-data/blob/8ceef1b42eb77e86501382a52e85c309c0f2f04c/LICENSE) 为 GNU LGPL 第 3 版；[README](https://github.com/lotem/rime-octagram-data/blob/8ceef1b42eb77e86501382a52e85c309c0f2f04c/README.md)明确将配方文件指向该许可。须与 GPL 第 3 版一并阅读。 |
+
+华宇是 helper 沿用的历史入口名称，当前两份文件实际为 Rime「八股文」简化字二元词模型；不把旧 `huayu-v7` 的名称、来源或授权自动套用到新文件。Qwen 为离线搭配表，教师及语料由上游说明列明，完整清单、许可缺项和再分发要求见 [NOTICE](licenses/Language-Models-NOTICE.md)。本次不改写模型，也不引入上游词库、预测数据库或整句 Lua 重排组件。
+
+再分发时保留作者、固定来源、许可全文、免责声明和适用的对应源码；仅有仓库根 GPL、教师模型名或构建脚本链接，不能替代所有训练输入的授权。上游公开的工具和资源账本没有包含全部概率缓存、冻结语料及逐项使用条件，本项目不宣称三份模型都已在本地独立重建，也不为未知的底层内容补授许可。
 
 ## 皮肤与配色
 

@@ -122,7 +122,7 @@ function Test-Installable {
     param([string]$Relative)
     if ($Relative -match '\.custom\.yaml$|\.gram$|\.userdb/') { return $false }
     if ($Relative -match '^(cn_dicts|en_dicts|opencc|lua)/') { return $true }
-    if ($Relative -match '^(LICENSE|others/docs/Credits\.md|others/docs/English-Dictionary\.md|others/docs/licenses/[^/]+\.txt)$') { return $true }
+    if ($Relative -match '^(LICENSE|others/docs/Credits\.md|others/docs/English-Dictionary\.md|others/docs/licenses/[^/]+\.txt|others/docs/licenses/Language-Models-NOTICE\.md)$') { return $true }
     if ($Relative -match '^(custom_phrase\.txt|others/version|others/scripts/helper\.(sh|ps1))$') { return $true }
     if ($Relative -match '/|^(recipe|installation|user)\.yaml$') { return $false }
     return $Relative -match '\.yaml$'
@@ -220,9 +220,45 @@ function Install-Or-Update {
 }
 
 function Get-ModelDownload {
-    $filename = "zh-hans-t-huayu-v7-bgw.gram"
-    $url = "https://github.com/boomker/rime-fast-xhup/releases/download/v1.0.0/$filename"
-    Write-Host "华宇长句模型（现代汉语常用语库）"
+    Write-Host "请选择长句模型："
+    Write-Host "1. Qwen 蒸馏版（默认，20.45 MiB）"
+    Write-Host "2. 华宇标准版（196.84 MiB）"
+    Write-Host "3. 华宇 compact 版（39.03 MiB）"
+    $modelChoice = Read-Host "请输入数字 (1-3，默认 1)"
+    if ([string]::IsNullOrWhiteSpace($modelChoice)) { $modelChoice = "1" }
+    $gplUrl = ""
+    switch ($modelChoice) {
+        "1" {
+            $name = "Qwen 蒸馏版"
+            $filename = "qwen-zh-hans.gram"
+            $origin = "https://github.com/LufsX/rime/tree/01f2125a13f0d8feb22c2582d2e2582c133ba320"
+            $url = "https://raw.githubusercontent.com/LufsX/rime/01f2125a13f0d8feb22c2582d2e2582c133ba320/$filename"
+            $sha256 = "a8f3b5ca80dd1754b103bb760b24472a022bf45bc6d2f5f3f9bd60c1726ab173"
+            $license = "GPL 第 3 版（上游仓库声明）；教师模型与语料保留各自条款"
+            $licenseUrl = "https://raw.githubusercontent.com/LufsX/rime/01f2125a13f0d8feb22c2582d2e2582c133ba320/LICENSE"
+            $licenseSha256 = "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        }
+        { $_ -in @("2", "3") } {
+            if ($modelChoice -eq "2") {
+                $name = "华宇标准版"
+                $filename = "zh-hans-t-essay-bgw.gram"
+                $sha256 = "b91e4be2d9fee62bfda0aa0d87df94ef95c8d7ffd7302365b90a3e888dc60773"
+            }
+            else {
+                $name = "华宇 compact 版"
+                $filename = "zh-hans-t-essay-bgw-compact.gram"
+                $sha256 = "d3cb2438c1fdcd6a855dd6ca8f5c1060a29273c6b64c2c2c69af67cd71b6aa7e"
+            }
+            $origin = "https://github.com/lotem/rime-octagram-data/releases/tag/20260712"
+            $url = "https://github.com/lotem/rime-octagram-data/releases/download/20260712/$filename"
+            $license = "LGPL 第 3 版（另附其引用的 GPL 第 3 版全文）"
+            $licenseUrl = "https://raw.githubusercontent.com/lotem/rime-octagram-data/8ceef1b42eb77e86501382a52e85c309c0f2f04c/LICENSE"
+            $licenseSha256 = "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768"
+            $gplUrl = "https://www.gnu.org/licenses/gpl-3.0.txt"
+        }
+        default { throw "无效的模型选项。" }
+    }
+    $originalUrl = $url
     Write-Host "请选择下载源："
     Write-Host "1. GitHub 官方源（默认）"
     Write-Host "2. 镜像加速源"
@@ -230,10 +266,24 @@ function Get-ModelDownload {
     if ([string]::IsNullOrWhiteSpace($choice)) { $choice = "1" }
     switch ($choice) {
         "1" { }
-        "2" { $url = "https://gh-proxy.org/$url" }
+        "2" {
+            $url = "https://gh-proxy.org/$url"
+            $licenseUrl = "https://gh-proxy.org/$licenseUrl"
+        }
         default { throw "无效的下载源选项。" }
     }
-    return [pscustomobject]@{ Url = $url; Filename = $filename }
+    return [pscustomobject]@{
+        Name = $name; Url = $url; Filename = $filename; Sha256 = $sha256
+        Origin = $origin; OriginalUrl = $originalUrl; License = $license
+        LicenseUrl = $licenseUrl; LicenseSha256 = $licenseSha256; GplUrl = $gplUrl
+    }
+}
+
+function Assert-Sha256 {
+    param([string]$Path, [string]$Expected)
+    if ((Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash -ne $Expected) {
+        throw "下载文件的 SHA-256 不匹配，未修改配置。"
+    }
 }
 
 function Download-Model {
@@ -245,14 +295,31 @@ function Download-Model {
     $correction = Read-Host "是否启用拼音纠错（ign → ing，Fcitx5-Android 建议开启）？[y/N]"
     if ([string]::IsNullOrWhiteSpace($correction)) { $correction = "N" }
     if ($correction -notmatch '^(y|yes|n|no)$') { throw "无效的纠错选项。" }
-    Write-Host "将下载华宇长句模型，并备份、重新生成 $targetSchema.custom.yaml。"
+    Write-Host "将下载$($model.Name)，并备份、重新生成 $targetSchema.custom.yaml。"
     $work = New-WorkDirectory
     try {
         Assert-Target $model.Filename
+        Assert-Target "$($model.Filename).LICENSE.txt"
         Assert-Target "$targetSchema.custom.yaml"
         $download = Join-Path $work "model.gram"
         Invoke-WebRequest -Uri $model.Url -OutFile $download -UseBasicParsing
         if ((Get-Item -LiteralPath $download).Length -eq 0) { throw "模型下载为空，未修改配置。" }
+        Assert-Sha256 $download $model.Sha256
+        $upstreamLicense = Join-Path $work "upstream-license.txt"
+        Invoke-WebRequest -Uri $model.LicenseUrl -OutFile $upstreamLicense -UseBasicParsing
+        Assert-Sha256 $upstreamLicense $model.LicenseSha256
+        $licenseText = "$($model.Name)`n来源：$($model.Origin)`n原始下载：$($model.OriginalUrl)`nSHA-256：$($model.Sha256)`n许可：$($model.License)`n"
+        $licenseText += "模型未修改；再分发须保留来源、许可及适用的对应源码。`n完整来源与许可边界：`nhttps://github.com/LIPiston/rime-lince/blob/main/others/docs/licenses/Language-Models-NOTICE.md`n`n"
+        $licenseText += [IO.File]::ReadAllText($upstreamLicense)
+        if ($model.GplUrl) {
+            $gpl = Join-Path $work "gpl.txt"
+            Invoke-WebRequest -Uri $model.GplUrl -OutFile $gpl -UseBasicParsing
+            Assert-Sha256 $gpl "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+            $licenseText += "`n`n" + [IO.File]::ReadAllText($gpl)
+        }
+        $licensePath = Join-Path $RimeDir "$($model.Filename).LICENSE.txt"
+        $newLicense = Join-Path $work "model.LICENSE.txt"
+        [IO.File]::WriteAllText($newLicense, $licenseText, $Utf8NoBom)
         $language = [IO.Path]::GetFileNameWithoutExtension($model.Filename)
         $lines = @("# encoding: utf-8", "# 由 others/scripts/helper.ps1 生成；原配置保存在 .rime-lince-backups/。", "patch:")
         if ($correction -match '^(y|yes)$') { $lines += '  "translator/enable_correction": true' }
@@ -268,6 +335,8 @@ function Download-Model {
         $backup = New-BackupDirectory
         if (Test-Path -LiteralPath $custom -PathType Leaf) { Copy-Item -LiteralPath $custom -Destination (Join-Path $backup "$targetSchema.custom.yaml") }
         if (Test-Path -LiteralPath $modelPath -PathType Leaf) { Copy-Item -LiteralPath $modelPath -Destination (Join-Path $backup $model.Filename) }
+        if (Test-Path -LiteralPath $licensePath -PathType Leaf) { Copy-Item -LiteralPath $licensePath -Destination (Join-Path $backup "$($model.Filename).LICENSE.txt") }
+        Move-Item -LiteralPath $newLicense -Destination $licensePath -Force
         Move-Item -LiteralPath $download -Destination $modelPath -Force
         Move-Item -LiteralPath $newCustom -Destination $custom -Force
         Write-Host "模型与配置已写入 $RimeDir，请重新部署 Rime。"

@@ -193,9 +193,21 @@ Invoke-WebRequest https://raw.githubusercontent.com/LIPiston/rime-lince/main/oth
 
 #### 语言模型
 
-在配置助手菜单选择「下载语言模型」，或使用上面的 `--grammar` / `-Action grammar` 命令。配置助手仅提供[现代汉语常用语库 / 华宇](https://github.com/boomker/rime-fast-xhup)长句模型：下载 `zh-hans-t-huayu-v7-bgw.gram`，使用 [v1.0.0 发布版本](https://github.com/boomker/rime-fast-xhup/releases/tag/v1.0.0)。本项目不再主动适配万象拼音模型。
+在配置助手菜单选择「下载语言模型」，或使用上面的 `--grammar` / `-Action grammar` 命令。输入方案 ID 后选择模型，直接回车默认使用 **Qwen 蒸馏版**：
 
-指定方案后，按提示选择 GitHub 官方源或镜像加速源（默认官方源），再选择是否启用拼音纠错。helper 会将已有的 `<方案名>.custom.yaml` 和同名模型文件备份到 `.rime-lince-backups/`，再重新生成语言模型补丁；原补丁不会自动合并，请按需从备份中合并其他自定义设置。完成后重新部署 Rime。
+| 选项 | 文件与下载体积 | 固定来源 | 许可依据 |
+| --- | --- | --- | --- |
+| 1. Qwen 蒸馏版（默认） | `qwen-zh-hans.gram`，20.45 MiB | [LufsX/rime `01f2125…`](https://github.com/LufsX/rime/tree/01f2125a13f0d8feb22c2582d2e2582c133ba320) | 上游仓库 GPL 第 3 版声明；教师模型与语料保留各自条款。 |
+| 2. 华宇标准版 | `zh-hans-t-essay-bgw.gram`，196.84 MiB | [lotem/rime-octagram-data `20260712`](https://github.com/lotem/rime-octagram-data/releases/tag/20260712) | LGPL 第 3 版。 |
+| 3. 华宇 compact 版 | `zh-hans-t-essay-bgw-compact.gram`，39.03 MiB | 同上 | LGPL 第 3 版。 |
+
+华宇选项沿用旧入口名称，当前实际下载 Rime octagram-data 的「八股文」简化字二元词模型；旧的 `zh-hans-t-huayu-v7-bgw.gram` 下载地址已失效。两个版本的来源与许可均按当前文件登记，不能从旧文件名推定。Qwen 选项只加载离线 `.gram`，不运行或下载教师大模型，也不自动安装上游的 `sentence_rank.bin`、Lua 重排器、词库或 `predict.db`。本项目不再主动适配万象拼音模型。
+
+[长句模型评估与验证](Language-Models-Evaluation.md)记录了 Qwen、华宇两版和万象的本地对比，以及自行蒸馏收益尚未验证的边界；测试样本来自 Qwen 模型上游，结果不代表独立通用排名。
+
+然后选择 GitHub 官方源或镜像加速源（默认官方源），再选择是否启用拼音纠错。helper 校验固定 SHA-256，并在模型旁写入 `<模型文件名>.LICENSE.txt`，包含来源、校验值及许可全文；华宇两版另附 LGPL 引用的 GPL 全文。镜像选项用于 GitHub 文件，补充的 GPL 全文从 GNU 网站取得。Shell 版校验需 `sha256sum` 或 `shasum`。模型或许可下载、校验失败时不替换已有模型与补丁。
+
+helper 会将已有的 `<方案名>.custom.yaml`、所选同名模型及其许可附件备份到 `.rime-lince-backups/`，再重新生成语言模型补丁；原补丁不会自动合并，请按需从备份中合并其他自定义设置。选择其他模型只切换补丁引用，已下载的其他版本仍保留。完成后重新部署 Rime。三种模型沿用猞猁 helper 现有的语法参数；默认推荐不代表移植了上游完整方案或复现其评测成绩。再分发模型时请一并保留许可附件，并核对[完整来源与许可边界](licenses/Language-Models-NOTICE.md)。
 
 ### 可选静态联想原型
 

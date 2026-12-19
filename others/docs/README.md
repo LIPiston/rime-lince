@@ -11,6 +11,7 @@
 ## 项目维护
 
 - [英语主词库](English-Dictionary.md)：固定 SCOWL size 35 的来源、原始许可、离线重建与验证范围。
+- [长句模型评估与验证](Language-Models-Evaluation.md)：Qwen、华宇两版与万象的本地对比、蒸馏收益边界及 helper 验证结果。
 - [联想词与自有长句模型方案](Prediction-Plan.md)：独立工作区的原型范围、资源预算与验证条件，尚未完成产品验收。
 - [联想覆盖与个人学习方案](Prediction-Learning-Plan.md)：扩充公共库、词尾回退、个人增量学习与菜单建议；静态覆盖已实现，个人学习仅为隔离实验，未日常启用。
 - [联想与长句资源契约](Prediction-Resources.md)：数据导入、原生构建、来源审计、独立评测及后续 `.gram` 契约。

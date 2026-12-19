@@ -11,7 +11,7 @@
 ## 内容维护
 
 - 双拼方案仅维护小鹤、微软、自然码；其他双拼方案及各自的中英混输码表均已移除，不再维护。增删方案时同步更新默认列表、英文派生和部件拆字配置、CyIME 方案包、安装和功能文档及上游同步规则。
-- 长句模型仅主动适配华宇模型（`zh-hans-t-huayu-v7-bgw.gram`），不再主动适配万象拼音模型。
+- 长句模型优先使用 Qwen 蒸馏版（`qwen-zh-hans.gram`），helper 同时保留华宇标准版（`zh-hans-t-essay-bgw.gram`）和 compact 版（`zh-hans-t-essay-bgw-compact.gram`）；更新时同步核对固定来源、SHA-256 与许可说明，不再主动适配万象拼音模型。
 - 除下列明确例外外，词库、中英混输数据和 OpenCC 映射跟随 rime-ice 上游；按[仓库文件说明](others/docs/Repository-Guide.md)检查文件用途，不单独生成或维护这些数据。
 - 搜狗「网络流行新词」词库已按维护者决定排除，不下载、生成、导入或通过上游同步恢复。
 - 英语主词库 `en_dicts/scowl.dict.yaml` 整体来自固定 SCOWL/ESDB size 35、美式拼写 A、变体级别 1、去重音的输出，由 `others/scripts/build_scowl.py` 重建；固定来源和复现要求见[英语主词库](others/docs/English-Dictionary.md)。不得混回旧 Google/Norvig 或 rime-melt 主词库、权重与排序；补充词库和混输表仍按各自来源维护。同步 rime-ice 触及英语主词库时必须人工适配。

@@ -23,7 +23,7 @@ jobs:
           # opencc_dict -i opencc/emoji.txt -o opencc/emoji.ocd2 -f text -t ocd2
 
           mkdir dist
-          notices=(LICENSE others/docs/Credits.md others/docs/English-Dictionary.md others/docs/licenses/*.txt)
+          notices=(LICENSE others/docs/Credits.md others/docs/English-Dictionary.md others/docs/licenses/*.txt others/docs/licenses/Language-Models-NOTICE.md)
           echo "Pack all ..."
           zip -r dist/full.zip *.schema.yaml *.dict.yaml default.yaml symbols*.yaml squirrel.yaml weasel.yaml custom_phrase.txt cn_dicts en_dicts lua opencc "${notices[@]}"
           python3 others/scripts/pack_cyime.py
