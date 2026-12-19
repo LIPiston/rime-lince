@@ -100,6 +100,8 @@ punctuator:
 key_binder:
   bindings:
     - { when: has_menu, accept: 1, send: apostrophe }
+    - { when: has_menu, accept: minus, send: Page_Up }
+    - { when: has_menu, accept: equal, send: Page_Down }
 
 speller:
   alphabet: zyxwvutsrqponmlkjihgfedcbaZYXWVUTSRQPONMLKJIHGFEDCBA9876543210=

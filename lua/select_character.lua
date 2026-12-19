@@ -3,6 +3,7 @@
 -- 原作由 BlindingDark 按 GNU LGPL v3 发布，见 others/docs/licenses/LGPL-3.0.txt。
 -- 下列取字和长句处理改动来自雾凇拼音 https://github.com/iDvel/rime-ice
 -- 2026-12-15 猞猁拼音补充许可和修改来源说明。
+-- 2026-12-19 猞猁拼音为可选联想发出独立的原文提交属性；不影响统计属性。
 -- 可在 default.yaml → key_binder 下配置快捷键，默认为左右中括号 [ ]
 -- 20230526195910 不再错误地获取commit_text，而是直接获取get_selected_candidate().text
 -- 20240128141207 重写：将读取设置移动到 init 方法中；简化中文取字方法；预先判断候选存在与否，无候选取 input
@@ -53,6 +54,13 @@ function select.func(key, env)
 
         engine:commit_text(part1)
         context:set_property("lince_stats_commit", part1)
+        local genuine = candidate:get_genuine().text
+        local original_char = (key:repr() == env.first_key)
+            and genuine:sub(1, utf8.offset(genuine, 2) - 1)
+            or genuine:sub(utf8.offset(genuine, -1))
+        -- For a multi-segment direct commit retain only the unambiguous selected
+        -- character for lookup; do not reverse-convert the whole display string.
+        context:set_property("lince_prediction_direct", original_char)
         context:clear()
         if caret_pos ~= #input then
             part2 = part2 .. input:sub(caret_pos + 1)

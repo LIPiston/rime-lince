@@ -4,7 +4,7 @@
 
 
 # 要比共享目录的同名文件的 config_version 大才可以生效
-config_version: '2026-12-15'
+config_version: '2026-12-19'
 
 
 # 方案列表
@@ -98,9 +98,26 @@ navigator:
     # 其他键 KP_Left KP_Right Home KP_Home End KP_End
 
 
-# 选字处理器，感觉这个没有自定义的必要
-# selector:
-#   bindings:
+# 直接绑定翻页动作，供方案选单使用（librime >= 1.16.0）。
+# 不通过 key_binder 合成 Page_Up/Down：方案选单不处理合成按键。
+# 普通方案的 key_binder 另保留 -/=，以先于标点处理。
+selector:
+  bindings:
+    minus: previous_page
+    equal: next_page
+  linear:
+    bindings:
+      minus: previous_page
+      equal: next_page
+  vertical:
+    bindings:
+      minus: previous_page
+      equal: next_page
+    linear:
+      bindings:
+        minus: previous_page
+        equal: next_page
+# 其他可选动作：
 #     Up: previous_candidate # 上一个
 #     Down: next_candidate   # 下一个
 #     Prior: previous_page   # 上一页
@@ -226,9 +243,7 @@ key_binder:
     # paging 在第一页时按下，会直接上屏并输出此符号。
     # has_menu 始终不会输出。
 
-    # 翻页 - =
-    - { when: has_menu, accept: minus, send: Page_Up }
-    - { when: has_menu, accept: equal, send: Page_Down }
+    # 翻页 - = 在上面的 selector 中直接绑定。
 
     # 翻页 , .
     # - { when: has_menu, accept: comma, send: Page_Up }

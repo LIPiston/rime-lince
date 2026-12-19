@@ -190,6 +190,9 @@ punctuator:
 
 key_binder:
   import_preset: default
+  bindings:  # 普通候选先于标点处理；方案选单使用 default:/selector。
+    - { when: has_menu, accept: minus, send: Page_Up }
+    - { when: has_menu, accept: equal, send: Page_Down }
 
 # 合并键使用大写编码，不能套用全拼的 Unicode 等大写前缀规则。
 recognizer:

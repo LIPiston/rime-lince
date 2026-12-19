@@ -75,10 +75,15 @@ CPD 每次下载完整的 Fcitx 上游词库，使用 `libime_pinyindict` 解码
 - `recipe.toml` 和 `recipe.yaml` 分别供 Plum 2 和旧版 Plum 完整安装。两份配方应包含相同的文件。Plum 2 将词库源文件放到 `source`，将 Lua、OpenCC、自定义短语和中英混输表放到 `assets`。
 - `symbols_v.yaml`、`symbols_caps_v.yaml` 等 `symbols*` 文件：控制 `v`/`V` 模式下的符号输入。
 - `custom_phrase.txt`：全拼自定义短语。
+- `lince_prediction.yaml`：全拼及七种双拼的可选静态联想补丁。基础方案不引用；需用户另行生成 `predict.db`、安装 predictor 并手动启用，见[联想原型](Prediction.md)。
 
 ## 扩展与维护工具
 
 - `lua/`：使用 `librime-lua` API 的扩展脚本。
+- `lua/lince_prediction.lua` 与 `lua/lince_prediction_filter.lua`：调用原生 predictor，适配连续选择、简繁查询、隐私开关及取消按键，最终限制四个中文接续；不把整库载入 Lua 表。
+- `others/prediction/`：原创联想功能夹具、来源注册、原生构建／测试薄驱动和后续 `.gram` manifest 契约；与上游主词库独立，不在词库更新工作流中生成。
+- `others/scripts/prediction.py`：显式 TSV 导入、来源及词典覆盖审计、确定性裁剪、原生构建／回读、hash 验证与独立评测入口。产物写入显式输出目录，本地 `dist/` 不纳入版本控制。
+- `others/scripts/prepare_prediction_native.py`：在显式临时目录下载固定 BSD 源码并构建 Linux 宿主测试工具，不安装系统插件；依赖、格式及许可见[资源契约](Prediction-Resources.md)。
 - `radical_pinyin.*.yaml` 和 `lua/search.lua`：与 [部件拆字方案上游](https://github.com/mirtlecn/rime-radical-pinyin) 关联。改动前先核对上游实现，并检查猞猁拼音所需的兼容适配。
 - [others/scripts/helper.sh](../scripts/helper.sh)、[helper.ps1](../scripts/helper.ps1)：安装、更新配置，下载语言模型和查看版本。
 - [pack_cyime.py](../scripts/pack_cyime.py) 用于构建 [CyIME 方案包](Installation.md#cyime)。在仓库根目录运行 `python3 others/scripts/pack_cyime.py` 生成 `dist/rime-lince-cyime.zip`，包含独立 ID 的九键、14 键方案和 `xime.custom.yaml` 键盘绑定，并适配全拼、双拼的半角斜杠。资源改名只作用于包内文件。
@@ -94,6 +99,8 @@ CPD 每次下载完整的 Fcitx 上游词库，使用 `libime_pinyindict` 解码
 词库更新脚本的去重、无变化跳过和分项提交验证可运行 `python3 -B others/scripts/test_update_dicts.py`。测试在临时目录生成小词库和 Git 仓库，不下载数据或修改当前词库。
 
 上游同步脚本的历史保留、文件规则、失败取消和仅记录祖先关系的合并验证可运行 `python3 -B others/scripts/test_sync_upstream.py`。测试使用临时 Git 仓库，不访问或推送远端。
+
+联想的数据管线测试为 `others/scripts/test_prediction.py`，真实 Rime 部署和连续选择测试为 `others/scripts/test_prediction_rime.py`；先准备固定原生工具，再按[验证记录](Prediction-Validation.md#复现命令)运行。它们使用临时用户目录，不操作正在使用的输入法配置；功能样本测试不能当作独立准确率或手机性能验收。
 
 ## 相关主题
 
