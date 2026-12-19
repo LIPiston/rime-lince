@@ -5,7 +5,3 @@ patch:
     # __include: radical_pinyin.schema.yaml:/algebra_double_pinyin  # 自然码双拼
     __include: radical_pinyin.schema.yaml:/algebra_double_pinyin_flypy            # 小鹤双拼
     # __include: radical_pinyin.schema.yaml:/algebra_double_pinyin_mspy           # 微软双拼
-    # __include: radical_pinyin.schema.yaml:/algebra_double_pinyin_sogou          # 搜狗双拼
-    # __include: radical_pinyin.schema.yaml:/algebra_double_pinyin_abc            # 智能ABC双拼
-    # __include: radical_pinyin.schema.yaml:/algebra_double_pinyin_ziguang        # 紫光双拼
-    # __include: radical_pinyin.schema.yaml:/algebra_double_pinyin_jiajia         # 拼音加加双拼

@@ -208,7 +208,7 @@ Invoke-WebRequest https://raw.githubusercontent.com/LIPiston/rime-lince/main/oth
 
 ### 东风破 Plum
 
-[东风破 Plum](https://github.com/rime/plum) 是 Rime 的配置管理工具。仓库提供一套完整安装配方，包含全拼、七种双拼、九键、14 键和配套词库。安装或更新前请备份 Rime 用户目录，尤其是 `custom_phrase.txt`，旧版 Plum 会覆盖同名文件。
+[东风破 Plum](https://github.com/rime/plum) 是 Rime 的配置管理工具。仓库提供一套完整安装配方，包含全拼、小鹤／微软／自然码三种双拼、九键、14 键和配套词库。其他双拼方案已移除，不再维护。安装或更新前请备份 Rime 用户目录，尤其是 `custom_phrase.txt`，旧版 Plum 会覆盖同名文件。
 
 **Plum 2** 使用 [recipe.toml](../../recipe.toml)。已有 `rime` 命令可跳过工具安装。Linux 请先安装 librime 和 Lua 插件。Linux 和 macOS 用户可在终端运行以下命令安装 Plum。
 
@@ -245,7 +245,7 @@ plum_legacy=1 bash rime-install LIPiston/rime-lince
 
 CyIME 1.16.11 导入后可能仍缓存旧的前端配置；已完成安装和部署却看不到新绑定时，重启 CyIME 再选择方案。
 
-从旧版更新时请重新导入 `rime-lince-cyime.zip`。全拼和七种双拼显示为「自定义编码 · 26键」，这样 CyIME 会把大写字母、数字和运算符交给 Rime 处理。原有拼写方式不变，但不能使用 CyIME 内置的拼音编辑条。
+从旧版更新时请重新导入 `rime-lince-cyime.zip`。全拼和三种保留的双拼显示为「自定义编码 · 26键」，这样 CyIME 会把大写字母、数字和运算符交给 Rime 处理。原有拼写方式不变，但不能使用 CyIME 内置的拼音编辑条。
 
 在中文 26 键键盘上输入 `uUshuishuishui` 可拆出「淼」，输入 `cC1+2` 可得到 `3`。请用数字行、角标或长按键输入数字和半角运算符。切到独立数字面板后，按键不会接入当前功能编码。专用包在全拼、双拼方案中保留半角 `/`，普通拼音后输入 `/` 会上屏首选词及斜杠，计算器中的除号也使用 `/`。
 

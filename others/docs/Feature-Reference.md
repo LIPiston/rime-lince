@@ -1,6 +1,6 @@
 # 功能输入与快捷键速查
 
-本文按当前仓库的方案配置、Lua 脚本和符号表整理。主要适用于「猞猁拼音」全拼和仓库内的七种双拼。[九键和 14 键](#九键与其他版本)另有说明。个人补丁可能改变触发词或快捷键，以实际部署的配置为准。
+本文按当前仓库的方案配置、Lua 脚本和符号表整理。主要适用于「猞猁拼音」全拼和仓库维护的小鹤、微软、自然码三种双拼。[九键和 14 键](#九键与其他版本)另有说明。个人补丁可能改变触发词或快捷键，以实际部署的配置为准。
 
 [文档中心](README.md) | [项目 README](../../README.md) | [安装指南](Installation.md) | [仓库文件说明](Repository-Guide.md) | [上游更新与适配](Upstream-Integration.md)
 
@@ -365,7 +365,7 @@ CyIME 中先在已安装方案启用对应的猞猁方案，再在键盘布局�
 
 ## 配置来源
 
-- [全拼方案](../../lince.schema.yaml)、[自然码双拼方案](../../double_pinyin.schema.yaml)及同目录其他双拼方案：触发词、翻译器、过滤器和模式。
+- [全拼方案](../../lince.schema.yaml)、[自然码双拼方案](../../double_pinyin.schema.yaml)、[小鹤双拼方案](../../double_pinyin_flypy.schema.yaml)和[微软双拼方案](../../double_pinyin_mspy.schema.yaml)：触发词、翻译器、过滤器和模式。
 - [全局配置](../../default.yaml)：方案选单、按键、标点。
 - [Lua 扩展](../../lua/)：日期、农历、计算器、数字金额、Unicode 等具体行为。
 - [全拼符号表](../../symbols_v.yaml)、[双拼符号表](../../symbols_caps_v.yaml)：所有符号输入编码与候选。

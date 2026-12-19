@@ -12,15 +12,18 @@ DATA_FILES = frozenset({
     *(f"cn_dicts/{name}.dict.yaml" for name in ("8105", "41448", "base", "ext", "others")),
     "en_dicts/en.dict.yaml", "en_dicts/en_ext.dict.yaml",
     *(f"en_dicts/{name}.txt" for name in (
-        "cn_en", "cn_en_abc", "cn_en_double_pinyin", "cn_en_flypy",
-        "cn_en_jiajia", "cn_en_mspy", "cn_en_sogou", "cn_en_ziguang",
+        "cn_en", "cn_en_double_pinyin", "cn_en_flypy", "cn_en_mspy",
     )),
     "opencc/emoji.json", "opencc/emoji.txt", "opencc/others.txt",
 })
-# 仅保留这两个具体文件的删除；同目录新增文件仍需人工审查。
+# 仅保留以下明确退出维护的文件删除；其他同目录新增文件仍需人工审查。
 RETIRED_FILES = {
     "cn_dicts/tencent.dict.yaml": "腾讯词库尚未启用，维持删除；未来启用须完整引入并验证排序和体积",
     "others/script/rime/错别字.txt": "上游构建检查素材，不是运行时词库，维持删除",
+    "en_dicts/cn_en_abc.txt": "智能 ABC 双拼已不再维护，维持删除",
+    "en_dicts/cn_en_jiajia.txt": "拼音加加双拼已不再维护，维持删除",
+    "en_dicts/cn_en_sogou.txt": "搜狗双拼已不再维护，维持删除",
+    "en_dicts/cn_en_ziguang.txt": "紫光双拼已不再维护，维持删除",
 }
 GUIDE = "https://github.com/LIPiston/rime-lince/blob/main/others/docs/Upstream-Integration.md"
 

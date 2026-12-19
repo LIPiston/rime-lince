@@ -76,7 +76,7 @@ rime-ice 在[项目说明](https://github.com/iDvel/rime-ice#许可证)中声明
 ## 方案和功能
 
 - `lua/input_statistics.lua` 的统计口径和换行保护参考 [万象拼音的输入统计脚本](https://github.com/amzxyz/rime-wanxiang/blob/fd18632ccd29d2356731aa7070169f08666f1c20/lua/wanxiang/input_statistics.lua)（amzxyz，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）。猞猁拼音版本由 LIPiston 独立实现，代码采用本项目的 GPL 第 3 版。
-- 拼音加加双拼原方案署名 Owen，九键原方案署名包括 [morse.hsiao](https://github.com/imfuxiao)。
+- 九键原方案署名包括 [morse.hsiao](https://github.com/imfuxiao)。
 - 14 键逐位派生规则和九键适配参考 Cyletix/CyIME 的 [pinyin_14jian](https://github.com/Cyletix/CyIME/blob/6ed9d3bda951e6226933b1d933a03bc106e5c6d3/app/src/main/assets/rime_chinese/pinyin_14jian.schema.yaml) 和 [t9_pinyin](https://github.com/Cyletix/CyIME/blob/6ed9d3bda951e6226933b1d933a03bc106e5c6d3/app/src/main/assets/rime_chinese/t9_pinyin.schema.yaml)（GPL 第 3 版）。九键使用 Xime 的 librime-t9 组件。
 - [双拼键位映射](https://github.com/rime/rime-double-pinyin)（[GPL 第 3 版](https://github.com/rime/rime-double-pinyin/blob/master/LICENSE)），由雾凇拼音整合到各双拼方案。
 - [melt_eng](https://github.com/tumuyan/rime-melt)（@tumuyan | [Apache 2.0](https://github.com/tumuyan/rime-melt/blob/master/LICENSE)）：提供了小部分（约 1000 条）英文词汇以及原始英文方案参考

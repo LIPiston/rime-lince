@@ -33,7 +33,7 @@ Git 远程约定如下：
 | 文件 | 自动处理方式 |
 | --- | --- |
 | `cn_dicts/` 下 `8105`、`41448`、`base`、`ext`、`others` 五份 `*.dict.yaml` | 接受现有文件的内容更新；上游增加、删除或改变文件类型时停止。 |
-| `en_dicts/en.dict.yaml`、`en_ext.dict.yaml` 及现有八个 `cn_en*.txt` | 同上，精确文件清单见脚本；不按通配符接收新文件。 |
+| `en_dicts/en.dict.yaml`、`en_ext.dict.yaml` 及现有四个中英混输码表 | 同上，精确文件清单见脚本；不按通配符接收新文件。智能 ABC、搜狗、紫光和拼音加加双拼的码表已退出维护；这四个明确文件的上游更新会保留本地删除。 |
 | `opencc/emoji.json`、`emoji.txt`、`others.txt` | 同上。 |
 | `cn_dicts/tencent.dict.yaml` | 本地仍不存在时维持删除。暂不启用；未来若决定启用，应完整引入并重新评估排序、体积和去重。 |
 | `others/script/rime/错别字.txt` | 本地仍不存在时维持删除。这是上游构建检查素材，并非 Rime 加载的词库。 |

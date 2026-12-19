@@ -150,6 +150,20 @@ class UpstreamSyncTests(unittest.TestCase):
         self.assert_stopped_cleanly()
         self.assertEqual((self.root / path).read_text(), "本地决定启用\n")
 
+    def test_retired_shuangpin_tables_stay_deleted_when_upstream_changes_them(self):
+        paths = (
+            "en_dicts/cn_en_abc.txt",
+            "en_dicts/cn_en_jiajia.txt",
+            "en_dicts/cn_en_sogou.txt",
+            "en_dicts/cn_en_ziguang.txt",
+        )
+        target = self.upstream({path: "上游更新的双拼码表\n" for path in paths})
+        self.sync()
+        self.assertEqual(self.git("merge-base", "HEAD", target), target)
+        for path in paths:
+            self.assertFalse((self.root / path).exists())
+            self.assertIn(sync_upstream.RETIRED_FILES[path], self.report.read_text())
+
     def test_only_excluded_changes_still_create_same_tree_merge(self):
         target = self.upstream({"others/script/rime/错别字.txt": "新检查材料\n"})
         self.sync()
