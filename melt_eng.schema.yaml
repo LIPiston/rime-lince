@@ -63,6 +63,9 @@ translator:
 
 key_binder:
   import_preset: default
+  bindings:  # 普通候选先于标点处理；方案选单使用 default:/selector。
+    - { when: has_menu, accept: minus, send: Page_Up }
+    - { when: has_menu, accept: equal, send: Page_Down }
 
 punctuator:
   import_preset: default

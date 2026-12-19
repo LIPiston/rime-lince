@@ -10,6 +10,7 @@
   - [helper 在线安装与更新](#helper-在线安装与更新)
     - [指定操作](#指定操作)
     - [语言模型](#语言模型)
+  - [可选静态联想原型](#可选静态联想原型)
   - [手动安装](#手动安装)
   - [东风破 Plum](#东风破-plum)
   - [CyIME](#cyime)
@@ -195,6 +196,12 @@ Invoke-WebRequest https://raw.githubusercontent.com/LIPiston/rime-lince/main/oth
 在配置助手菜单选择「下载语言模型」，或使用上面的 `--grammar` / `-Action grammar` 命令。配置助手仅提供[现代汉语常用语库 / 华宇](https://github.com/boomker/rime-fast-xhup)长句模型：下载 `zh-hans-t-huayu-v7-bgw.gram`，使用 [v1.0.0 发布版本](https://github.com/boomker/rime-fast-xhup/releases/tag/v1.0.0)。本项目不再主动适配万象拼音模型。
 
 指定方案后，按提示选择 GitHub 官方源或镜像加速源（默认官方源），再选择是否启用拼音纠错。helper 会将已有的 `<方案名>.custom.yaml` 和同名模型文件备份到 `.rime-lince-backups/`，再重新生成语言模型补丁；原补丁不会自动合并，请按需从备份中合并其他自定义设置。完成后重新部署 Rime。
+
+### 可选静态联想原型
+
+全拼和小鹤、微软、自然码三种双拼提供[静态联想可选入口](Prediction.md)，需要支持 `Component.Processor` 的 librime-lua、原生 predictor 插件及另行生成的 `predict.db`。普通安装会携带可选配置和 Lua，基础方案不引用它，不要求安装 predictor；CyIME 专用包暂不接入。当前提供原创功能夹具与来源冻结的公共统计试验库，尚无经过独立质量验收的正式预测库或猞猁 `.gram`。
+
+请按联想文档先在测试用户目录生成并验证样本，将 `lince_prediction:/patch` 合并到个人方案补丁，再部署并打开「联想开」。本原型不使用万象模型；上面的 helper 语言模型下载菜单是已有的独立功能，不会生成或启用本原型。后续使用 helper 重写语言模型补丁时，需从备份合并联想等自定义设置。
 
 ### 手动安装
 

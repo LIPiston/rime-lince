@@ -12,6 +12,7 @@ source = [
   "*.schema.yaml",
   "*.dict.yaml",
   "default.yaml",
+  "lince_prediction.yaml",
   "squirrel.yaml",
   "weasel.yaml",
   "symbols_v.yaml",

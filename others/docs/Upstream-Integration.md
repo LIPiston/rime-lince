@@ -79,6 +79,10 @@ Git 远程约定如下：
 
 猞猁拼音的全拼方案 ID、主词典名和 Plum 配方 ID 统一为 `lince`，对应 `lince.schema.yaml`、`lince.dict.yaml` 和 `lince.custom.yaml`。仓库和发行物仍使用 `rime-lince`。旧 ID 和 userdb 数据按[安装指南](Installation.md#从旧-id-迁移)迁移。移入上游变更时检查方案 ID、词典名、配置节点、安装路径和版本状态文件，避免重新引入上游标识；来源链接及兼容旧数据所需的标识应保留。
 
+### 可选联想与方案菜单
+
+同步默认配置和全拼／双拼方案时，保留 `lince_prediction.yaml` 的独立可选入口及 `lua/lince_prediction*.lua` 适配，基础方案不得直接依赖 predictor。只适配全拼、小鹤、微软、自然码，不恢复已移除方案。保留 `default.yaml` 的 selector 直接翻页、各方案先于标点执行的翻页绑定，以及“正常／单字”后的单项分隔占位；按[联想验证记录](Prediction-Validation.md#复现命令)检查基础模式及插件模式。
+
 ### 自动化工作流
 
 处理上游工作流时，逐项确认其触发条件、权限、目标仓库和输出目标。rime-ice 同步只按本页的精确文件规则自动处理；词库更新与 Nightly 发布继续按本仓库设置独立维护，不自动引入上游工作流。功能改动通过本地 Rime 客户端部署验证。
