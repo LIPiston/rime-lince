@@ -6,8 +6,12 @@
 # ------- 《通用规范汉字表》8105 字字表 -------
 #
 #
-# 使用的数据：https://zh.wiktionary.org/wiki/Appendix:%E6%B1%89%E8%AF%AD%E6%8B%BC%E9%9F%B3%E7%B4%A2%E5%BC%95/%E9%80%9A%E7%94%A8%E8%A7%84%E8%8C%83%E6%B1%89%E5%AD%97%E8%A1%A8
+# 使用的数据：https://zh.wiktionary.org/w/index.php?title=Appendix:%E6%B1%89%E8%AF%AD%E6%8B%BC%E9%9F%B3%E7%B4%A2%E5%BC%95/%E9%80%9A%E7%94%A8%E8%A7%84%E8%8C%83%E6%B1%89%E5%AD%97%E8%A1%A8&oldid=9937956
+# 贡献历史：https://zh.wiktionary.org/w/index.php?title=Appendix:%E6%B1%89%E8%AF%AD%E6%8B%BC%E9%9F%B3%E7%B4%A2%E5%BC%95/%E9%80%9A%E7%94%A8%E8%A7%84%E8%8C%83%E6%B1%89%E5%AD%97%E8%A1%A8&action=history
+# 页面许可：CC BY-SA 4.0；保留维基词典贡献者、来源、贡献历史、许可和修改说明。
+# 上述 oldid 是本轮记录的访问修订，不证明历史提取时使用的修订；早期抓取脚本和快照尚未恢复。
 # 使用的字频：[25亿字语料汉字字频表](https://faculty.blcu.edu.cn/xinghb/zh_CN/article/167473/content/1437.htm)
+# 字频页面标注“仅供研究者进行汉字及相关研究之用”；本文件不宣称该数据另有 CC 或 GPL 授权。
 #
 #
 # 这个数据、《现代汉语词典》、《现代汉语规范词典》之间的注音并不都相同，使用前请注意，参照《现汉》《新华字典》增加了一些原数据中没有的读音。

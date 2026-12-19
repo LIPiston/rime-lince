@@ -5,6 +5,10 @@
 #
 # 复制自 https://github.com/tumuyan/rime-melt，修改了拼写派生
 # 感谢 @[Mirtle](https://github.com/mirtlecn) 贡献的极其好用的拼写派生
+# rime-melt 文件组成及授权：https://github.com/tumuyan/rime-melt/blob/17fb3fa5e99a79daf8756b6daf78b65ecd1f3708/README.md
+# Easy English 可见历史含 LGPLv3 许可：https://github.com/BlindingDark/rime-easy-en/blob/bc695f079f6e891ca49e6250cd7d71dbd961b9c1/LICENSE
+# 首版方案保留 Patrick 署名：https://github.com/BlindingDark/rime-easy-en/blob/2eb2ef44e529bd811327c39fcb25765308bb0bd8/easy_en.schema.yaml
+# 上述依据支持共同的 Easy English 骨架；不能自动覆盖 rime-melt 分支的其他新增改动。
 # 全拼和各个双拼有部分拼写规则不通用，需要修改 speller/algebra 下的 __include: algebra_lince 为你所使用的方案
 
 schema:

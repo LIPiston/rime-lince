@@ -32,7 +32,7 @@ Copyright 2000–2026 Kevin Atkinson；其他贡献者和原始数据说明详�
 
 Nightly 各 ZIP、CyIME、Plum 两版配方及配置助手均携带本说明、致谢和许可原文。CyIME 将词典放在 `lince_en_dicts/scowl.dict.yaml`，本说明与原文位于 `lince/others/docs/` 及其 `licenses/` 子目录。单独复制词典分发时也须附上原始声明和来源说明。
 
-`en_ext.dict.yaml`、`software.dict.yaml`、`cn_en*.txt`、英文方案及 Lua 保持各自来源和许可，不因本次替换获得新授权。现有英文方案及长词脚本仍有早期许可证据缺口，详见[致谢与许可](Credits.md)。本次未对整个仓库或 APK 作发行许可结论。
+`en_ext.dict.yaml`、`software.dict.yaml`、`cn_en*.txt`、英文方案及 Lua 保持各自来源和许可，不因本次替换获得新授权。Easy English 可见历史已提供 LGPLv3 文本和 Patrick 署名的具体依据；`rime-melt` 分支的新增改动、旧主词库和长词 Lua 仍须按各自来源边界核对，详见[致谢与许可](Credits.md)。本次未对整个仓库或 APK 作发行许可结论。
 
 ## 重建与核对
 

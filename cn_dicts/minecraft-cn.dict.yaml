@@ -7,6 +7,10 @@
 # 原项目：https://github.com/oldherl/fcitx5-pinyin-minecraft
 # 数据许可：CC BY-NC-SA 3.0 https://creativecommons.org/licenses/by-nc-sa/3.0/
 # 修改：本仓库将 Fcitx5 词库解码并转换为 Rime 格式，补充来源和许可注释。
+# 本仓库按非商业自用和免费分享范围再分发，保留中文 Minecraft Wiki 贡献者署名，并注明名称清理、简繁转换、注音和格式转换等修改。
+# 附加条款：https://meta.weirdgloop.org/w/Licensing?oldid=1299
+# 代表页面链接（署名写法示例）：https://zh.minecraft.wiki/w/钻石；贡献历史：https://zh.minecraft.wiki/w/钻石?action=history
+# 示例只说明链接写法，不代表全词库已逐词匹配原页面；中文 Minecraft Wiki 与 Minecraft、Mojang、微软没有从属关系。
 # 完整来源及使用说明：others/docs/Credits.md
 #======================================
 

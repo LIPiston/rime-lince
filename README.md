@@ -15,7 +15,6 @@
 
 - 来自 [CPD](https://github.com/wuhgit/CustomPinyinDictionary) 的大词库
 - [萌娘百科词库](https://github.com/outloudvi/mw2fcitx)
-- 自动更新的[搜狗热词](https://pinyin.sogou.com/dict/detail/index/4)
 - 自动更新的 [Minecraft 词库](https://github.com/LIPiston/fcitx5-pinyin-minecraft)
 - 小狼毫配有 macOS、Windows 10/11 和微信键盘风格主题，来源与作者见[致谢与许可：皮肤与配色](others/docs/Credits.md#皮肤与配色)
 

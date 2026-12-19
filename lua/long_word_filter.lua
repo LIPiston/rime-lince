@@ -1,5 +1,8 @@
 -- 长词优先（提升「西安」「提案」「图案」「饥饿」等词汇的优先级）
 -- 感谢&参考于： https://github.com/tumuyan/rime-melt
+-- tumuyan 引入 long_word_filter 的固定提交：https://github.com/tumuyan/rime-melt/commit/8cfa2eb0bd768d5d1dd65646be7b3a78b0b3d5f0
+-- 该提交同期的 README 说明 Apache-2.0 归属于 tumuyan 制作的文件；雾凇拆分模块提交：https://github.com/iDvel/rime-ice/commit/a34c46ad34673d535dc1df4ef208ad4c7e3baf80
+-- 本文件含后续雾凇及猞猁修改，不能把 tumuyan 的 Apache-2.0 声明扩展为所有后改内容。
 -- 不提升包含英文、数字的候选项
 -- 不提升包含 emoji、假名的候选项（通过将此 Lua 放到 simplifier@emoji 前面来实现）
 

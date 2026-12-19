@@ -47,16 +47,6 @@ jobs:
           python3 others/scripts/update_dicts.py prepare moegirl \
             --source "$DICT_WORK_DIR/moegirl.source.yaml" --staging "$DICT_WORK_DIR/staged"
 
-      - name: Prepare Sogou hotwords dictionary
-        run: |
-          curl --fail --location --retry 3 \
-            'https://pinyin.sogou.com/d/dict/download_cell.php?id=4&name=%E7%BD%91%E7%BB%9C%E6%96%B0%E8%AF%8D' \
-            --output "$DICT_WORK_DIR/hotwords.scel"
-          dotnet "$DICT_WORK_DIR/publish/ImeWlConverterCmd.dll" \
-            -i:scel "$DICT_WORK_DIR/hotwords.scel" -os:linux -r:100 -o:rime "$DICT_WORK_DIR/hotwords.source.txt"
-          python3 others/scripts/update_dicts.py prepare hotwords \
-            --source "$DICT_WORK_DIR/hotwords.source.txt" --staging "$DICT_WORK_DIR/staged"
-
       - name: Prepare Minecraft dictionary
         run: |
           curl --fail --location --retry 3 \

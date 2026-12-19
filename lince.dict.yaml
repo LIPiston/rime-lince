@@ -13,7 +13,6 @@ import_tables:
   - cn_dicts/cpd  # 来自https://github.com/wuhgit/CustomPinyinDictionary的大词库，部署时间较长
   - cn_dicts/others   # 一些杂项
   # 建议把扩展词库放到下面，有重复词条时，最上面的权重生效
-  - cn_dicts/hotwords #搜狗新词词库
   - cn_dicts/moegirl  # 萌娘百科
   - cn_dicts/minecraft-cn  # Minecraft 中文 Wiki
   # - mydict1           # 挂载配置目录下的 mydict1.dict.yaml 词库文件

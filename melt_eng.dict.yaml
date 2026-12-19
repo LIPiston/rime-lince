@@ -2,6 +2,8 @@
 # encoding: utf-8
 #
 # 挂载英文输入方案的词库
+# 方案来源及 Patrick、tumuyan 署名见 melt_eng.schema.yaml 和 others/docs/Credits.md。
+# 本词库的 scowl 主词库来自固定 SCOWL；不恢复旧 Google/Norvig 或 rime-melt 主词库词条。
 #
 
 ---

@@ -7,6 +7,9 @@
 # 构建及补充词条来源：https://github.com/outloudvi/mw2fcitx/wiki/fcitx5-pinyin-moegirl
 # 站点文本许可：CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
 # 上游词库将数据标为 CC BY-NC-SA，未指定版本；MIT 仅适用于构建代码。
+# 本仓库按非商业自用和免费分享范围再分发，保留萌娘百科及其贡献者署名，并注明清理、简繁转换、注音和补充名称等修改。
+# 代表页面链接（署名写法示例）：https://zh.moegirl.org.cn/稗田阿求
+# 示例只说明链接写法，不代表全词库已逐词匹配原页面；词条主要是页面标题、模板链接名称和补充名称，不含正文或图片。
 # 猞猁拼音：收录上游 Rime 成品词库并整理来源与许可注释。
 # 完整来源及使用说明：others/docs/Credits.md
 ---

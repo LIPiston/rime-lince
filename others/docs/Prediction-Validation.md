@@ -156,7 +156,6 @@ python3 -B others/scripts/prediction.py build \
   --dictionary cn_dicts/ext.dict.yaml \
   --dictionary cn_dicts/cpd.dict.yaml \
   --dictionary cn_dicts/others.dict.yaml \
-  --dictionary cn_dicts/hotwords.dict.yaml \
   --dictionary cn_dicts/moegirl.dict.yaml \
   --dictionary cn_dicts/minecraft-cn.dict.yaml \
   --generic \

@@ -18,11 +18,6 @@ DICTIONARIES = {
         "https://github.com/outloudvi/mw2fcitx/releases/latest/download/moegirl.dict.yaml",
         "CC BY-NC-SA（上游数据未指定版本）；站点文本为 CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/",
     ),
-    "hotwords": (
-        "搜狗网络热词",
-        "https://pinyin.sogou.com/dict/detail/index/4",
-        "使用条件以搜狗来源网站声明为准。",
-    ),
     "minecraft-cn": (
         "Minecraft 中文 Wiki",
         "https://github.com/LIPiston/fcitx5-pinyin-minecraft/releases/download/nightly/minecraft-cn.dict",
@@ -106,12 +101,19 @@ def prepare(name, source, staging, root=ROOT):
                 "# 内容来源：萌娘百科及其贡献者 https://zh.moegirl.org.cn/\n"
                 "# 收录范围：页面标题、模板链接名称等，由上游清理并注音生成词条。\n"
                 "# 构建及补充词条来源：https://github.com/outloudvi/mw2fcitx/wiki/fcitx5-pinyin-moegirl\n"
+                "# 本仓库按非商业自用和免费分享范围再分发，保留署名并注明清理、简繁转换、注音和补充名称等修改。\n"
+                "# 代表页面链接（署名写法示例）：https://zh.moegirl.org.cn/稗田阿求\n"
+                "# 示例只说明链接写法，不代表全词库已逐词匹配原页面；不含百科正文或图片。\n"
             )
         elif name == "minecraft-cn":
             target.write(
                 "# 内容来源：中文 Minecraft Wiki 贡献者 https://zh.minecraft.wiki/\n"
                 "# 词库项目：https://github.com/LIPiston/fcitx5-pinyin-minecraft\n"
                 "# 原项目：https://github.com/oldherl/fcitx5-pinyin-minecraft\n"
+                "# 本仓库按非商业自用和免费分享范围再分发，保留署名并注明名称清理、简繁转换、注音和格式转换等修改。\n"
+                "# 附加条款：https://meta.weirdgloop.org/w/Licensing?oldid=1299\n"
+                "# 代表页面链接（署名写法示例）：https://zh.minecraft.wiki/w/钻石；贡献历史：https://zh.minecraft.wiki/w/钻石?action=history\n"
+                "# 示例只说明链接写法，不代表全词库已逐词匹配原页面；中文 Minecraft Wiki 与 Minecraft、Mojang、微软没有从属关系。\n"
             )
         if name in ("moegirl", "minecraft-cn"):
             target.write("# 完整来源及使用说明：others/docs/Credits.md\n")

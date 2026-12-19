@@ -32,7 +32,6 @@
 | `ext` | 扩展词库，包含需要注音的扩展词条。 |
 | `cpd` | 来自 CustomPinyinDictionary 的大词库；更新时移除被 `base/ext` 覆盖的同词同音记录。 |
 | `others` | 容错词、叠字等杂项。 |
-| `hotwords` | 从搜狗「网络流行新词」转换的热词库。 |
 | `moegirl` | mw2fcitx 发布的萌娘百科词库。 |
 | `minecraft-cn` | 从中文 Minecraft Wiki 页面标题生成的词库。 |
 
@@ -40,7 +39,7 @@
 
 ### 词库自动更新
 
-[Update-dicts](../../.github/workflows/Update-dicts.yml) 每周日运行，也可手动触发。工作流在一个任务中分别下载、转换萌娘百科、搜狗网络热词、Minecraft 中文 Wiki 和 CPD 四份词库；各来源全部准备成功后才替换仓库文件，并为有变化的词库各生成一个提交，最后统一推送。生成文件头统一写入 `# 自动构建于 YYYY-MM-DD`，使用北京时间的构建日期，与 `version` 一致。没有词条、拼音、词频或顺序变化时，不因日期变化产生提交。
+[Update-dicts](../../.github/workflows/Update-dicts.yml) 每周日运行，也可手动触发。工作流在一个任务中分别下载、转换萌娘百科、Minecraft 中文 Wiki 和 CPD 三份词库；搜狗网络热词按维护者决定排除，不再由工作流下载、转换或导入。各来源全部准备成功后才替换仓库文件，并为有变化的词库各生成一个提交，最后统一推送。生成文件头统一写入 `# 自动构建于 YYYY-MM-DD`，使用北京时间的构建日期，与 `version` 一致。没有词条、拼音、词频或顺序变化时，不因日期变化产生提交。
 
 CPD 每次下载完整的 Fcitx 上游词库，使用 `libime_pinyindict` 解码、深蓝词库转换生成 Rime 词条，继续使用词频 `1`，保留其低频补充词库的定位。随后仅移除符合以下全部条件的记录：
 
@@ -49,9 +48,11 @@ CPD 每次下载完整的 Fcitx 上游词库，使用 `libime_pinyindict` 解码
 
 保留不同读音、独有词和词频更高的 CPD 记录。同权重词条的原有顺序保留。去重仅作用于下载的 CPD 数据；`base/ext` 仅供只读比对，`8105/41448/base/ext/others`、英文补充词库、中英混输和 OpenCC 映射等保留的 rime-ice 数据均不清理、不改写，独立维护的 SCOWL 英语主词库也不参与该流程。每次从完整来源重建，可补回核心词库后来删除的词条。处理代码为 [update_dicts.py](../scripts/update_dicts.py)，提交正文记录来源、保留条数和 CPD 去重条数。
 
-提交标题分别为 `chore(dict(cn)): 更新萌娘百科词库`、`chore(dict(cn)): 更新搜狗网络热词词库`、`chore(dict(cn)): 更新 Minecraft 中文 Wiki 词库` 和 `chore(dict(cn)): 更新 CPD 词库并去重`；CPD 未移除记录时省略“并去重”。字表、`base/ext/others` 等雾凇数据不通过这个四来源更新工作流同步。
+提交标题分别为 `chore(dict(cn)): 更新萌娘百科词库`、`chore(dict(cn)): 更新 Minecraft 中文 Wiki 词库` 和 `chore(dict(cn)): 更新 CPD 词库并去重`；CPD 未移除记录时省略“并去重”。字表、`base/ext/others` 等雾凇数据不通过这个三来源更新工作流同步。
 
-[Sync rime-ice](../../.github/workflows/sync-upstream.yml) 每周三运行，也可手动触发，使用普通 merge 保留 rime-ice 原始提交历史。精确规则覆盖的成品数据更新自动推送 `main`；方案、Lua、未知文件或冲突需要人工适配时整轮失败，在最后一步日志和摘要链接到[人工／AI 合并指南](Upstream-Integration.md#action-失败后配合-ai-合并)。腾讯词库暂未启用，`others/script/rime/错别字.txt` 属于已移除的构建素材，两者维持删除。该流程不改写 CPD；CPD 在下一次四来源更新时按新的 `base/ext` 从完整来源重新去重。
+[Sync rime-ice](../../.github/workflows/sync-upstream.yml) 每周三运行，也可手动触发，使用普通 merge 保留 rime-ice 原始提交历史。精确规则覆盖的成品数据更新自动推送 `main`；方案、Lua、未知文件或冲突需要人工适配时整轮失败，在最后一步日志和摘要链接到[人工／AI 合并指南](Upstream-Integration.md#action-失败后配合-ai-合并)。腾讯词库暂未启用，`others/script/rime/错别字.txt` 属于已移除的构建素材，两者维持删除。该流程不改写 CPD；CPD 在下一次三来源更新时按新的 `base/ext` 从完整来源重新去重。
+
+`8105.dict.yaml` 的开头另保留了本仓库补充的来源和许可边界说明；上游同步若触及该文件会因本地差异停下，由维护者人工核对并保留这些声明。
 
 ### 英文及中英混合词库
 

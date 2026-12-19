@@ -80,15 +80,26 @@ class DictionaryUpdateTests(unittest.TestCase):
         self.assertFalse((self.staging / "moegirl.json").exists())
         self.assertFalse((self.staging / "moegirl.dict.yaml").exists())
 
+    def test_wiki_dictionary_headers_keep_source_scope_and_attribution_limits(self):
+        for name, expected in (
+            ("moegirl", "示例只说明链接写法，不代表全词库已逐词匹配原页面"),
+            ("minecraft-cn", "https://meta.weirdgloop.org/w/Licensing?oldid=1299"),
+        ):
+            with self.subTest(name=name):
+                self.prepare(name, self.source("新词\txin ci\n"))
+                header = (self.staging / f"{name}.dict.yaml").read_text(encoding="utf-8").split("...\n", 1)[0]
+                self.assertIn(expected, header)
+                self.assertIn("非商业自用和免费分享", header)
+
     def test_weight_and_tied_order_changes_are_real_updates(self):
-        self.dictionary("hotwords", "甲词\tjia ci\t100\n乙词\tyi ci\t100\n")
+        self.dictionary("minecraft-cn", "甲词\tjia ci\t100\n乙词\tyi ci\t100\n")
         for body in (
             "甲词\tjia ci\t101\n乙词\tyi ci\t100\n",
             "乙词\tyi ci\t100\n甲词\tjia ci\t100\n",
         ):
             with self.subTest(body=body):
-                self.prepare("hotwords", self.source(body))
-                self.assertTrue((self.staging / "hotwords.json").exists())
+                self.prepare("minecraft-cn", self.source(body))
+                self.assertTrue((self.staging / "minecraft-cn.json").exists())
 
     def test_invalid_downloads_do_not_modify_repository_or_remain_publishable(self):
         before = (self.root / "cn_dicts/moegirl.dict.yaml").read_bytes()
@@ -137,7 +148,7 @@ class DictionaryUpdateTests(unittest.TestCase):
             self.prepare(name, source)
         update_dicts.publish(self.staging, self.root)
         commits = self.git("rev-list", "--reverse", f"{baseline}..HEAD").splitlines()
-        self.assertEqual(len(commits), 4)
+        self.assertEqual(len(commits), 3)
         for revision, name in zip(commits, update_dicts.DICTIONARIES):
             with self.subTest(name=name):
                 self.assertEqual(self.git("diff-tree", "--no-commit-id", "--name-only", "-r", revision),
