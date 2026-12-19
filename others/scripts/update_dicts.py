@@ -97,7 +97,7 @@ def prepare(name, source, staging, root=ROOT):
     date = datetime.now(ZoneInfo("Asia/Shanghai")).date().isoformat()
     with output.open("w", encoding="utf-8", newline="\n") as target:
         target.write(
-            f"# Rime dictionary\n# encoding: utf-8\n# {label}\n"
+            f"# Rime dictionary\n# encoding: utf-8\n# 自动构建于 {date}\n# {label}\n"
             f"# 来源：{url}\n# 许可：{license_note}\n"
             "# 猞猁拼音：转换为 Rime 格式并整理文件头。\n"
         )
