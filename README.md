@@ -61,4 +61,4 @@ irm https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/scripts/he
 
 ### 语言模型 / 语法模型
 
-语法模型可以让长句候选更自然。配置助手支持下载万象或华宇语言模型，并为全拼、双拼方案写入配置，具体操作和备份说明见[安装指南：语言模型](others/docs/Installation.md#语言模型)。
+语法模型可以让长句候选更自然。本项目仅主动适配华宇长句模型，配置助手提供下载并为全拼、双拼方案写入配置，具体操作和备份说明见[安装指南：语言模型](others/docs/Installation.md#语言模型)。

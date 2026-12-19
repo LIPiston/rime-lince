@@ -233,39 +233,35 @@ install_or_update() {
   WORK=''
 }
 
-choose_model() {
+choose_model_source() {
+  MODEL_FILENAME='zh-hans-t-huayu-v7-bgw.gram'
+  MODEL_URL="https://github.com/boomker/rime-fast-xhup/releases/download/v1.0.0/$MODEL_FILENAME"
   cat <<'MENU'
-请选择语法模型：
-1. 万象通用版（GitHub 官方源，推荐）
-2. 现代汉语常用语库 / 华宇（GitHub 官方源）
-3. 万象通用版（镜像加速源）
-4. 现代汉语常用语库 / 华宇（镜像加速源）
+华宇长句模型（现代汉语常用语库）
+请选择下载源：
+1. GitHub 官方源（默认）
+2. 镜像加速源
 MENU
-  choice=$(prompt '请输入数字 (1-4，默认 1): ' 1) || fail '未读取到模型选项。'
+  choice=$(prompt '请输入数字 (1-2，默认 1): ' 1) || fail '未读取到下载源选项。'
   case "$choice" in
-    1|3)
-      MODEL_FILENAME='wanxiang-lts-zh-hans.gram'
-      MODEL_URL="https://github.com/amzxyz/RIME-LMDG/releases/download/LTS/$MODEL_FILENAME" ;;
-    2|4)
-      MODEL_FILENAME='zh-hans-t-huayu-v7-bgw.gram'
-      MODEL_URL="https://github.com/boomker/rime-fast-xhup/releases/download/v1.0.0/$MODEL_FILENAME" ;;
-    *) fail '无效的模型选项。' ;;
+    1) ;;
+    2) MODEL_URL="https://gh-proxy.org/$MODEL_URL" ;;
+    *) fail '无效的下载源选项。' ;;
   esac
-  case "$choice" in 3|4) MODEL_URL="https://gh-proxy.org/$MODEL_URL" ;; esac
 }
 
 download_model() {
   schema=${1:-}
   if [ -z "$schema" ]; then schema=$(prompt '方案名（默认 lince）: ' lince) || fail '未读取到方案名。'; fi
   case "$schema" in ''|*[!a-zA-Z0-9_-]*) fail '方案名只能包含字母、数字、下划线和短横线。' ;; esac
-  choose_model
+  choose_model_source
   correction=$(prompt '是否启用拼音纠错（ign → ing，Fcitx5-Android 建议开启）？[y/N]: ' N) || fail '未读取到纠错选项。'
   case "$correction" in
     y|Y|yes|YES|Yes) correction=true ;;
     n|N|no|NO|No) correction=false ;;
     *) fail '无效的纠错选项。' ;;
   esac
-  printf '将下载模型，并备份、重新生成 %s.custom.yaml。\n' "$schema"
+  printf '将下载华宇长句模型，并备份、重新生成 %s.custom.yaml。\n' "$schema"
   prepare_work
   check_target "$MODEL_FILENAME"
   check_target "$schema.custom.yaml"

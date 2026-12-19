@@ -192,12 +192,9 @@ Invoke-WebRequest https://raw.githubusercontent.com/LIPiston/rime-lince/main/oth
 
 #### 语言模型
 
-在配置助手菜单选择「下载语言模型」，或使用上面的 `--grammar` / `-Action grammar` 命令。模型选项来自：
+在配置助手菜单选择「下载语言模型」，或使用上面的 `--grammar` / `-Action grammar` 命令。配置助手仅提供[现代汉语常用语库 / 华宇](https://github.com/boomker/rime-fast-xhup)长句模型：下载 `zh-hans-t-huayu-v7-bgw.gram`，使用 [v1.0.0 发布版本](https://github.com/boomker/rime-fast-xhup/releases/tag/v1.0.0)。本项目不再主动适配万象拼音模型。
 
-- [万象语言模型（RIME-LMDG）](https://github.com/amzxyz/RIME-LMDG)：下载 `wanxiang-lts-zh-hans.gram`，使用 [LTS 发布版本](https://github.com/amzxyz/RIME-LMDG/releases/tag/LTS)。
-- [现代汉语常用语库 / 华宇](https://github.com/boomker/rime-fast-xhup)：下载 `zh-hans-t-huayu-v7-bgw.gram`，使用 [v1.0.0 发布版本](https://github.com/boomker/rime-fast-xhup/releases/tag/v1.0.0)。
-
-指定方案后仍需按提示选择模型和是否启用拼音纠错。helper 会将已有的 `<方案名>.custom.yaml` 和同名模型文件备份到 `.rime-lince-backups/`，再重新生成语言模型补丁；原补丁不会自动合并，请按需从备份中合并其他自定义设置。完成后重新部署 Rime。
+指定方案后，按提示选择 GitHub 官方源或镜像加速源（默认官方源），再选择是否启用拼音纠错。helper 会将已有的 `<方案名>.custom.yaml` 和同名模型文件备份到 `.rime-lince-backups/`，再重新生成语言模型补丁；原补丁不会自动合并，请按需从备份中合并其他自定义设置。完成后重新部署 Rime。
 
 ### 手动安装
 

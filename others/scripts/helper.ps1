@@ -219,26 +219,20 @@ function Install-Or-Update {
     }
 }
 
-function Get-ModelChoice {
-    Write-Host "请选择语法模型："
-    Write-Host "1. 万象通用版（GitHub 官方源，推荐）"
-    Write-Host "2. 现代汉语常用语库 / 华宇（GitHub 官方源）"
-    Write-Host "3. 万象通用版（镜像加速源）"
-    Write-Host "4. 现代汉语常用语库 / 华宇（镜像加速源）"
-    $choice = Read-Host "请输入数字 (1-4，默认 1)"
+function Get-ModelDownload {
+    $filename = "zh-hans-t-huayu-v7-bgw.gram"
+    $url = "https://github.com/boomker/rime-fast-xhup/releases/download/v1.0.0/$filename"
+    Write-Host "华宇长句模型（现代汉语常用语库）"
+    Write-Host "请选择下载源："
+    Write-Host "1. GitHub 官方源（默认）"
+    Write-Host "2. 镜像加速源"
+    $choice = Read-Host "请输入数字 (1-2，默认 1)"
     if ([string]::IsNullOrWhiteSpace($choice)) { $choice = "1" }
     switch ($choice) {
-        { $_ -in @("1", "3") } {
-            $filename = "wanxiang-lts-zh-hans.gram"
-            $url = "https://github.com/amzxyz/RIME-LMDG/releases/download/LTS/$filename"
-        }
-        { $_ -in @("2", "4") } {
-            $filename = "zh-hans-t-huayu-v7-bgw.gram"
-            $url = "https://github.com/boomker/rime-fast-xhup/releases/download/v1.0.0/$filename"
-        }
-        default { throw "无效的模型选项。" }
+        "1" { }
+        "2" { $url = "https://gh-proxy.org/$url" }
+        default { throw "无效的下载源选项。" }
     }
-    if ($choice -in @("3", "4")) { $url = "https://gh-proxy.org/$url" }
     return [pscustomobject]@{ Url = $url; Filename = $filename }
 }
 
@@ -247,11 +241,11 @@ function Download-Model {
     $targetSchema = if ($RequestedSchema) { $RequestedSchema } else { Read-Host "方案名（默认 lince）" }
     if ([string]::IsNullOrWhiteSpace($targetSchema)) { $targetSchema = "lince" }
     if ($targetSchema -notmatch '^[a-zA-Z0-9_-]+$') { throw "方案名只能包含字母、数字、下划线和短横线。" }
-    $model = Get-ModelChoice
+    $model = Get-ModelDownload
     $correction = Read-Host "是否启用拼音纠错（ign → ing，Fcitx5-Android 建议开启）？[y/N]"
     if ([string]::IsNullOrWhiteSpace($correction)) { $correction = "N" }
     if ($correction -notmatch '^(y|yes|n|no)$') { throw "无效的纠错选项。" }
-    Write-Host "将下载模型，并备份、重新生成 $targetSchema.custom.yaml。"
+    Write-Host "将下载华宇长句模型，并备份、重新生成 $targetSchema.custom.yaml。"
     $work = New-WorkDirectory
     try {
         Assert-Target $model.Filename
