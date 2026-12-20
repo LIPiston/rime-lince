@@ -8,7 +8,7 @@
 #
 ---
 name: software
-version: "2026-12-15"
+version: "2026-12-20"
 sort: by_weight
 ...
 
@@ -37,6 +37,8 @@ ONLYOFFICE	ONLYOFFICE	100
 PCSX2	PCSX2	100
 Proton VPN	ProtonVPN	100
 RetroArch	RetroArch	100
+rime	rime	100
+rime-lince	rime-lince	100
 Rufus	Rufus	100
 Ryujinx	Ryujinx	100
 Scribus	Scribus	100

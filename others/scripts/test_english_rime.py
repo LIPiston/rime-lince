@@ -59,7 +59,9 @@ def main():
             assert probe.send("schema:" + schema)["ok"], schema
             for option in ("ascii_mode", "emoji", "traditionalization"):
                 probe.send(f"option:{option}:0")
-            samples = [("hello", "hello"), ("world", "world"),
+            samples = [("hello", "hello"), ("world", "world"), ("rime", "rime"),
+                       ("rime", "rime-ice"), ("rime", "rime-lince"),
+                       ("rimelince", "rime-lince"),
                        ("English", "English"), ("english", "English"),
                        ("ENGLISH", "English" if schema == "melt_eng" else "ENGLISH"),
                        ("Christmas", "Christmas"),
@@ -78,6 +80,15 @@ def main():
                 a, b = lookup(probe, code, first), lookup(probe, code, second)
                 assert a["index"] < b["index"], (schema, a, b)
                 report["schemas"][schema].extend([a, b])
+            if schema in SCHEMAS:
+                probe.send("option:emoji:1")
+                report["schemas"][schema].extend(
+                    lookup(probe, "rime", word)
+                    for word in ("rime", "㞢", "rime-ice", "rime-lince"))
+                probe.send("option:emoji:0")
+            for sample in report["schemas"][schema]:
+                if sample["input"] == "rime":
+                    assert sample["page"] == 0, (schema, sample)
         report["compiled_english_bytes"] = {
             path.name: path.stat().st_size for path in sorted((user / "build").glob("melt_eng.*.bin"))}
         report["passed"] = True
