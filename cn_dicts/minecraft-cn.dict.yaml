@@ -1,25 +1,23 @@
-#======================================
-# Minecraft 简体中文词典 ...
-# 自动构建于 2026-12-13
-# 由深蓝词库转换
+# Rime dictionary
+# encoding: utf-8
+# 自动构建于 2026-12-20
+# Minecraft 中文 Wiki
+# 来源：https://github.com/LIPiston/fcitx5-pinyin-minecraft/releases/download/nightly/minecraft-cn.dict
+# 许可：CC BY-NC-SA 3.0 https://creativecommons.org/licenses/by-nc-sa/3.0/
+# 猞猁拼音：转换为 Rime 格式并整理文件头。
 # 内容来源：中文 Minecraft Wiki 贡献者 https://zh.minecraft.wiki/
-# 词库来源：https://github.com/LIPiston/fcitx5-pinyin-minecraft
+# 词库项目：https://github.com/LIPiston/fcitx5-pinyin-minecraft
 # 原项目：https://github.com/oldherl/fcitx5-pinyin-minecraft
-# 数据许可：CC BY-NC-SA 3.0 https://creativecommons.org/licenses/by-nc-sa/3.0/
-# 修改：本仓库将 Fcitx5 词库解码并转换为 Rime 格式，补充来源和许可注释。
-# 本仓库按非商业自用和免费分享范围再分发，保留中文 Minecraft Wiki 贡献者署名，并注明名称清理、简繁转换、注音和格式转换等修改。
+# 本仓库按非商业自用和免费分享范围再分发，保留署名并注明名称清理、简繁转换、注音和格式转换等修改。
 # 附加条款：https://meta.weirdgloop.org/w/Licensing?oldid=1299
 # 代表页面链接（署名写法示例）：https://zh.minecraft.wiki/w/钻石；贡献历史：https://zh.minecraft.wiki/w/钻石?action=history
 # 示例只说明链接写法，不代表全词库已逐词匹配原页面；中文 Minecraft Wiki 与 Minecraft、Mojang、微软没有从属关系。
 # 完整来源及使用说明：others/docs/Credits.md
-#======================================
-
 ---
 name: minecraft-cn
-version: "2026-12-13"
+version: "2026-12-20"
 sort: by_weight
 ...
-
 八音盒	ba yin he	100
 白猫	bai mao	100
 百猫全书	bai mao quan shu	100
@@ -243,7 +241,9 @@ sort: by_weight
 本地化键名	ben di hua jian ming	100
 本地局域网联机	ben di ju yu wang lian ji	100
 笨重的药水	ben zhong de yao shui	100
+本周方块	ben zhou fang kuai	100
 笨拙的药水	ben zhuo de yao shui	100
+本月方块	ben yue fang kuai	100
 揼到七彩	beng dao qi cai	100
 崩溃	beng kui	100
 崩溃报告文件	beng kui bao gao wen jian	100
@@ -3195,6 +3195,7 @@ sort: by_weight
 灌木丛地	guan mu cong di	100
 官方启动器	guan fang qi dong qi	100
 官方页面	guan fang ye mian	100
+官方网站	guan fang wang zhan	100
 管理者披风	guan li zhe pi feng	100
 管理员	guan li yuan	100
 管理员列表存储格式	guan li yuan lie biao cun chu ge shi	100
@@ -5434,6 +5435,7 @@ sort: by_weight
 新手	xin shou	100
 新手教程	xin shou jiao cheng	100
 新手手册	xin shou shou ce	100
+信任	xin ren	100
 信任符号链接列表文件格式	xin ren fu hao lian jie lie biao wen jian ge shi	100
 心碎纹样陶片	xin sui wen yang tao pian	100
 新月	xin yue	100
@@ -5607,6 +5609,7 @@ sort: by_weight
 循声守卫	xun sheng shou wei	100
 雪片	xue pian	100
 雪魔像	xue mo xiang	100
+雪魔像披风	xue mo xiang pi feng	100
 雪魔像刷怪蛋	xue mo xiang shua guai dan	100
 雪地	xue di	100
 雪地方块	xue di fang kuai	100
@@ -8678,6 +8681,7 @@ sort: by_weight
 涡流气泡柱	wo liu qi pao zhu	100
 涡流旗帜图案	wo liu qi zhi tu an	100
 涡流纹样陶片	wo liu wen yang tao pian	100
+握手游欢	wo shou you huan	100
 巫婆	wu po	100
 物品	wu pin	100
 物品标签	wu pin biao qian	100
@@ -8747,7 +8751,8 @@ sort: by_weight
 无限书盒	wu xian shu he	100
 无限水	wu xian shui	100
 无限水源	wu xian shui yuan	100
-无限熔岩源	wu xian rong yan yuan	100
+无限熔岩	wu xian rong yan	100
+无限岩浆	wu xian yan jiang	100
 无限维度	wu xian wei du	100
 舞者之剑	wu zhe zhi jian	100
 无钟钟架	wu zhong zhong jia	100
