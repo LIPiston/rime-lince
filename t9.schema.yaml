@@ -1,9 +1,8 @@
 # Rime schema
 # encoding: utf-8
 # 2026-12-14 猞猁拼音基于 iDvel/rime-ice 修改，调整九键方案说明，改用 lince 作为基础方案。
-# 2026-12-15 LIPiston 参考 Cyletix/CyIME 的 t9_pinyin 调整容错优先级和拼句选项。
 
-# 中文九键方案，使用数字键映射拼音。
+# 中文九键方案，适用于仓输入法、元书输入法，使用数字键映射拼音。
 # 英文翻译器默认未启用；如需启用，需要另行配置适合九键的英文拼写规则。
 
 __include: lince.schema.yaml:/
@@ -19,7 +18,7 @@ t9:
 schema:
   schema_id: t9
   name: 中文九键
-  version: "3.1.0"
+  version: "3.2.0"
   language: zh
   input_scheme: pinyin
   author: "LIPiston, Dvel, morse.hsiao (https://github.com/imfuxiao)"
@@ -72,10 +71,7 @@ recognizer:
 translator:
   dictionary: lince  # 供导入时未展开 __include 的客户端识别词库
   prism: t9
-  max_homophones: 32
-  max_sentences: 3
   spelling_hints: 100
-  always_show_comments: true
   comment_format: []
   # dictionary_exclude: [肏屄, 鸡巴]  # 如有屏蔽 NSFW 词汇需求 librime >= 1.14.0 等价于从 .dict.yaml 中删除对应词条，但不影响组句和用户词库。
 
@@ -106,18 +102,20 @@ key_binder:
 speller:
   alphabet: zyxwvutsrqponmlkjihgfedcbaZYXWVUTSRQPONMLKJIHGFEDCBA9876543210=
   initials: zyxwvutsrqponmlkjihgfedcbaZYXWVUTSRQPONMLKJIHGFEDCBA9876543210=
-  delimiter: " '"
   algebra:
     # ### 超级简拼
     - abbrev/^([a-z]).+$/$1/ # 超级简拼
     - abbrev/^([zcs]h).+$/$1/ # 超级简拼中，zh ch sh 视为整体（ch'sh → 城市），而不是像这样分开（c'h's'h → 吃好睡好）。
     - derive/^([nl])ve$/$1ue/
     - derive/^([jqxy])u/$1v/
-    # 多个字母共用一键，容错读法降权，避免换序读法挤掉打准的词。
-    - fuzz/un$/uen/
-    - fuzz/ui$/uei/
-    - fuzz/iu$/iou/
-    - fuzz/ong$/on/
+    - derive/un$/uen/
+    - derive/ui$/uei/
+    - derive/iu$/iou/
+    - derive/([aeiou])ng$/$1gn/
+    - derive/([dtngkhrzcs])o(u|ng)$/$1o/
+    - derive/ong$/on/
+    - derive/ao$/oa/
+    - derive/([iu])a(o|ng?)$/a$1$2/
     # ### 九宫格数字映射
     - derive/[abc]/2/
     - derive/[def]/3/

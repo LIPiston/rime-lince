@@ -77,7 +77,7 @@ Android 锁定 SDK 已含 Lua、octagram 和 `fxliang/librime-predict-leveldb`�
 
 先提供可选联想配置／补丁及明确的启用方式，在具备 predictor 的客户端启用。没有插件的普通用户仍能部署基础方案。不能只加一个默认关闭的开关，就假定引擎不会加载缺失组件。
 
-优先覆盖全拼 `lince` 和小鹤、微软、自然码三种双拼，共用一份静态资源与配置。检查本仓库的九键、14 键和 CyIME 打包是否受影响；没有相应能力时维持可部署并标明暂未覆盖。不要把普通词补全、`v` 模式和联想候选混为一类。
+优先覆盖全拼 `lince` 和小鹤、微软、自然码三种双拼，共用一份静态资源与配置。检查本仓库的九键方案是否受影响；没有相应能力时维持可部署并标明暂未覆盖。不要把普通词补全、`v` 模式和联想候选混为一类。
 
 如果接线需要 Lua，沿用已有 librime-lua；不得在 Lua／Java 中整库展开数十万个字符串对象作为默认实现。纯 Lua 回退只有在插件路线确实受阻且资源预算可接受时才评估，并记录选型原因。
 
@@ -103,7 +103,7 @@ Android 锁定 SDK 已含 Lua、octagram 和 `fxliang/librime-predict-leveldb`�
 
 ## 6. 后续自有长句模型路线
 
-目标是 Rime octagram 兼容的猞猁 `.gram`，沿用猞猁词典与原生整句解码；先不移植 CyIME 的自定义 `.lm` 或 ONNX 重排运行时。
+目标是 Rime octagram 兼容的猞猁 `.gram`，沿用猞猁词典与原生整句解码。
 
 建议第一档以 **20–40 MiB `.gram`** 为裁剪和评测目标，联想库 **2–8 MiB**，合计约 **22–48 MiB** 的额外文件预算。该数值是候选工程范围，不是从体积推导的准确率承诺，也不含应用、主词典与 prism。LufsX 的 20.45 + 2.38 MiB 仅为规模参考。
 
@@ -145,6 +145,5 @@ Android 锁定 SDK 已含 Lua、octagram 和 `fxliang/librime-predict-leveldb`�
 - [LufsX 长句构建工具](https://github.com/LufsX/rime/tree/01f2125a13f0d8feb22c2582d2e2582c133ba320/tools/gram)
 - [官方 librime-predict](https://github.com/rime/librime-predict)
 - [Android SDK 使用的 predictor 实现](https://github.com/fxliang/librime-predict-leveldb/tree/0c30981a7c178e62a94e02d611e866db66951bfe)
-- [CyIME 调研版本](https://github.com/Cyletix/CyIME/tree/0ff9003595212b67739f705707e5c8be073d3648)：只借鉴请求取消、词边界和资源布局等经验，不移植完整服务与神经推理链。
 
 本机 `/tmp/lufsx-rime-research`、`/tmp/fxliang-predict-research`、`/tmp/librime-predict-research` 有前序源码研究 Git 对象，可按上述固定提交 `git show` 读取；它们不是交付依赖，最终方案和工具必须可从公开来源复现。

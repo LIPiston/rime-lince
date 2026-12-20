@@ -26,7 +26,6 @@ jobs:
           notices=(LICENSE others/docs/Credits.md others/docs/English-Dictionary.md others/docs/licenses/*.txt others/docs/licenses/Language-Models-NOTICE.md)
           echo "Pack all ..."
           zip -r dist/full.zip *.schema.yaml *.dict.yaml default.yaml symbols*.yaml squirrel.yaml weasel.yaml custom_phrase.txt cn_dicts en_dicts lua opencc "${notices[@]}"
-          python3 others/scripts/pack_cyime.py
           echo "Pack dicts ..."
           zip -r dist/all_dicts.zip cn_dicts en_dicts opencc radical_pinyin.dict.yaml "${notices[@]}"
           echo "Pack cn_dicts ..."
@@ -56,14 +55,13 @@ jobs:
 
             - `README.md`：简易的使用说明
             - `full.zip` : 包含所有词典和方案文件
-            - `rime-lince-cyime.zip`：包含 14 键方案及键盘绑定，在 CyIME 的「语言与方案 → 导入方案」中一次导入
             - `cn_dicts.zip`：中文词库
             - `en_dicts.zip`：英文词库
             - `opencc.zip`：opencc 词库（emoji 等）
             - `all_dicts.zip`：以上四个词库的整合
             - `LICENSE.txt`：猞猁拼音主体的 GPL-3.0-only 许可
 
-            方案包和词库包均附有 `others/docs/Credits.md` 和许可及使用条件正文（CyIME 主包在 `lince/` 下）。部分词库限非商业性使用，农历数据库采用的香港天文台网站资料商用须事先取得书面授权，详见[致谢与许可](https://github.com/LIPiston/rime-lince/blob/${{ github.sha }}/others/docs/Credits.md)。
+            方案包和词库包均附有 `others/docs/Credits.md` 和许可及使用条件正文。部分词库限非商业性使用，农历数据库采用的香港天文台网站资料商用须事先取得书面授权，详见[致谢与许可](https://github.com/LIPiston/rime-lince/blob/${{ github.sha }}/others/docs/Credits.md)。
 
           tag_name: nightly
           name: "nightly build"

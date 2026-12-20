@@ -8,7 +8,7 @@
 
 使用 Rime 原生 `predict.db`，中文词上屏后最多显示 4 个中文接续，点选后继续联想，最多连续选择 4 次。整句拼音解码与下一词预测是两种能力；本原型不需要 `.gram`。
 
-支持全拼 `lince`，以及自然码 `double_pinyin`、小鹤 `double_pinyin_flypy`、微软 `double_pinyin_mspy` 三种双拼。九键、14 键和 CyIME 专用包暂不接入该可选补丁。
+支持全拼 `lince`，以及自然码 `double_pinyin`、小鹤 `double_pinyin_flypy`、微软 `double_pinyin_mspy` 三种双拼。九键暂不接入该可选补丁。
 
 客户端需要 `librime-lua` 的 `Component.Processor` 接口，以及官方 `librime-predict`，或支持静态 legacy 库的 fxliang fork。主机验证使用 librime 1.18.0；其他版本需实际部署确认。Android 固定 fork 的源码在 Linux 主机编译验证通过，尚未进行 Android SDK 二进制或手机验收。
 
@@ -43,7 +43,7 @@ patch:
   __include: lince_prediction:/patch
 ```
 
-已有 `patch`、`__include`、语言模型或键位设置时，应合并到原补丁，不要整文件覆盖。所有四个方案共用同一份数据库。普通 helper／Plum 安装会带上可选配置和 Lua，但不下载预测数据，也不替用户写入此补丁；CyIME 专用包暂不带此入口。
+已有 `patch`、`__include`、语言模型或键位设置时，应合并到原补丁，不要整文件覆盖。所有四个方案共用同一份数据库。普通 helper／Plum 安装会带上可选配置和 Lua，但不下载预测数据，也不替用户写入此补丁。
 
 进入方案选单打开联想。桌面默认选单保持折叠：第一项是当前方案，第二项是当前方案的设置，第三项起是其他方案。按 `F4`，选择第二项后，在二级菜单第一页选择「联想关 → 联想开」（默认第 3 项）；显示「联想开 → 联想关」时选择它即可关闭。联想开关排在中英文开关之后，不展开或替换一级菜单。二级第一页第 6 项保留 Emoji；不再提供「持续联想／关联优先」开关，开启联想后统一按最多四次连续选择运行。个人 `page_size`／开关数量可能影响位置；此开关默认关闭，切换方案后重置关闭。
 

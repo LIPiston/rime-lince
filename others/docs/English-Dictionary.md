@@ -30,7 +30,7 @@ Copyright 2000–2026 Kevin Atkinson；其他贡献者和原始数据说明详�
 
 原始声明允许使用、复制、修改、分发和销售 ESDB 或其生成词表，须在副本及配套文档保留指定的版权和许可声明。这是 SCOWL/ESDB 的原始宽松条款，不简化标为 MIT。原文说明，未含澳式英语的普通生成词表仅需首个 `===` 之前的声明；本仓库仍附上完整原文。这里仅使用美式普通词表，不分发数据库、澳式词表、affix 文件或 WordNet 词性数据。原文亦说明其 COCA 数据处理不要求另购 COCA 许可，相关声明继续完整保留。
 
-Nightly 各 ZIP、CyIME、Plum 两版配方及配置助手均携带本说明、致谢和许可原文。CyIME 将词典放在 `lince_en_dicts/scowl.dict.yaml`，本说明与原文位于 `lince/others/docs/` 及其 `licenses/` 子目录。单独复制词典分发时也须附上原始声明和来源说明。
+Nightly 各 ZIP、Plum 两版配方及配置助手均携带本说明、致谢和许可原文。单独复制词典分发时也须附上原始声明和来源说明。
 
 `en_ext.dict.yaml`、`software.dict.yaml`、`cn_en*.txt`、英文方案及 Lua 保持各自来源和许可，不因本次替换获得新授权。Easy English 可见历史已提供 LGPLv3 文本和 Patrick 署名的具体依据；`rime-melt` 分支的新增改动、旧主词库和长词 Lua 仍须按各自来源边界核对，详见[致谢与许可](Credits.md)。本次未对整个仓库或 APK 作发行许可结论。
 

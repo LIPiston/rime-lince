@@ -69,7 +69,7 @@ CPD 每次下载完整的 Fcitx 上游词库，使用 `libime_pinyindict` 解码
 ## 输入方案与配置
 
 - `*.schema.yaml`：输入方案，定义拼写规则、翻译器、过滤器和词库引用。
-- 默认维护全拼、自然码双拼、小鹤双拼、微软双拼、九键和 14 键方案。智能 ABC、搜狗、紫光和拼音加加双拼以及各自的中英混输码表已移除，不再维护；上游同步也会保留这些码表的删除。
+- 默认维护全拼、自然码双拼、小鹤双拼、微软双拼和九键方案。智能 ABC、搜狗、紫光和拼音加加双拼以及各自的中英混输码表已移除，不再维护；上游同步也会保留这些码表的删除。
 - `*.dict.yaml`：方案引用的主词典文件，通常在文件头列出词库源文件。格式遵循仓库既有写法，与标准 YAML 略有不同。
 - `default.yaml`：全局默认设置，包括启用方案和通用行为。
 - `weasel.yaml`：小狼毫配置。
@@ -89,7 +89,6 @@ CPD 每次下载完整的 Fcitx 上游词库，使用 `libime_pinyindict` 解码
 - `others/scripts/prepare_prediction_native.py`：在显式临时目录下载固定 BSD 源码并构建 Linux 宿主测试工具，不安装系统插件；依赖、格式及许可见[资源契约](Prediction-Resources.md)。
 - `radical_pinyin.*.yaml` 和 `lua/search.lua`：与 [部件拆字方案上游](https://github.com/mirtlecn/rime-radical-pinyin) 关联。改动前先核对上游实现，并检查猞猁拼音所需的兼容适配。
 - [others/scripts/helper.sh](../scripts/helper.sh)、[helper.ps1](../scripts/helper.ps1)：安装、更新配置，下载语言模型和查看版本。
-- [pack_cyime.py](../scripts/pack_cyime.py) 用于构建 [CyIME 方案包](Installation.md#cyime)。在仓库根目录运行 `python3 others/scripts/pack_cyime.py` 生成 `dist/rime-lince-cyime.zip`，包含独立 ID 的九键、14 键方案和 `xime.custom.yaml` 键盘绑定，并适配全拼、双拼的半角斜杠。资源改名只作用于包内文件。
 
 ## 本地验证
 

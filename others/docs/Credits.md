@@ -12,8 +12,6 @@
 
 猞猁拼音主体及对雾凇拼音的修改采用 [GNU GPL 第 3 版（GPL-3.0-only）](../../LICENSE)。第三方方案、词库、映射和脚本保留各自的版权和许可。合并打包不改变这些条款。分包用户可按实际包含的文件查阅下文。
 
-CyIME 包内带 `lince_` 前缀的文件沿用对应源文件的许可。
-
 下列许可与使用条件正文随包提供，知识共享（CC）条款见各内容的许可链接。
 
 - [MIT](licenses/MIT.txt) 包含 THUOCL、pinyin-data 和 Shewer Lu 的版权声明。
@@ -103,7 +101,6 @@ helper 默认选择 **Qwen 蒸馏版**，同时提供华宇标准版和 compact 
 - 联想和长句资源布局参考 [LufsX/rime `01f2125…`](https://github.com/LufsX/rime/tree/01f2125a13f0d8feb22c2582d2e2582c133ba320) 的设计与规模。公共统计试验库采用其 `overrides.tsv` 手工日常子集，原表、固定链接、GPL 与构建源码一并保留；未引入其生成快照、构建工具代码、`predict.db` 或 `.gram`；根代码许可不能替代生成数据／教师模型的来源授权。联想原型未引入万象模型。
 - `lua/input_statistics.lua` 的统计口径和换行保护参考 [万象拼音的输入统计脚本](https://github.com/amzxyz/rime-wanxiang/blob/fd18632ccd29d2356731aa7070169f08666f1c20/lua/wanxiang/input_statistics.lua)（amzxyz，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）。猞猁拼音版本由 LIPiston 独立实现，代码采用本项目的 GPL 第 3 版。
 - 九键原方案署名包括 [morse.hsiao](https://github.com/imfuxiao)。
-- 14 键逐位派生规则和九键适配参考 Cyletix/CyIME 的 [pinyin_14jian](https://github.com/Cyletix/CyIME/blob/6ed9d3bda951e6226933b1d933a03bc106e5c6d3/app/src/main/assets/rime_chinese/pinyin_14jian.schema.yaml) 和 [t9_pinyin](https://github.com/Cyletix/CyIME/blob/6ed9d3bda951e6226933b1d933a03bc106e5c6d3/app/src/main/assets/rime_chinese/t9_pinyin.schema.yaml)（GPL 第 3 版）。九键使用 Xime 的 librime-t9 组件。
 - [双拼键位映射](https://github.com/rime/rime-double-pinyin)（[GPL 第 3 版](https://github.com/rime/rime-double-pinyin/blob/master/LICENSE)），由雾凇拼音整合到各双拼方案。
 - [melt_eng](https://github.com/tumuyan/rime-melt/tree/17fb3fa5e99a79daf8756b6daf78b65ecd1f3708)：保留原始英文方案参考及 Patrick、tumuyan 署名。上游[文件组成及授权](https://github.com/tumuyan/rime-melt/blob/17fb3fa5e99a79daf8756b6daf78b65ecd1f3708/README.md#文件组成及授权)说明该方案归属于 Patrick 的 Easy English，且 Apache-2.0 仅适用于明确由 tumuyan 制作的文件。可见的 [Easy English 初始 LGPLv3 许可](https://github.com/BlindingDark/rime-easy-en/blob/bc695f079f6e891ca49e6250cd7d71dbd961b9c1/LICENSE)、[首版方案 Patrick 署名](https://github.com/BlindingDark/rime-easy-en/blob/2eb2ef44e529bd811327c39fcb25765308bb0bd8/easy_en.schema.yaml)和 [README 对 Patricivs 的致谢](https://github.com/BlindingDark/rime-easy-en/blob/54a4a07289412efc54134092c0d945f895a71ed3/README.md)为共同 Easy English 骨架提供了具体依据；该分支的 LGPL 不能自动覆盖 rime-melt 的全部新增改动。旧英文词库另署名 tanzi，其合并内容已随旧主词库整体替换。仍须按具体文件核对，不把整个方案笼统标为 Apache 2.0。
 - [部件拆字方案](https://github.com/mirtlecn/rime-radical-pinyin)（@mirtlecn | [GPL 3.0](https://github.com/mirtlecn/rime-radical-pinyin/blob/master/LICENSE)）：提供的拆字反查和候选筛选插件
@@ -111,7 +108,7 @@ helper 默认选择 **Qwen 蒸馏版**，同时提供华宇标准版和 compact 
 - `lua/unicode.lua` 源自 Shewer Lu 的 [Unicode 插件](https://github.com/shewer/librime-lua-script/blob/main/lua/component/unicode.lua)（[MIT](licenses/MIT.txt)）。雾凇拼音调整了触发前缀和编码上限检查。
 - `lua/select_character.lua` 源自 BlindingDark 的[以词定字插件](https://github.com/BlindingDark/rime-lua-select-character)（[LGPL 第 3 版](https://github.com/BlindingDark/rime-lua-select-character/blob/master/LICENSE)）。雾凇拼音重写了取字逻辑，增加长句和光标位置处理，详见[修改记录](https://github.com/iDvel/rime-ice/commits/main/lua/select_character.lua)。
 - `lua/number_translator.lua` 源自 98 五笔的[数字、人民币大写插件](https://github.com/yanhuacuo/98wubi/blob/master/lua/number.lua)（[LGPL 第 3 版](https://github.com/yanhuacuo/98wubi/blob/master/LICENSE.txt)）。
-- `lua/lunar.lua` 和 `lua/lunar.db` 直接同步雾凇拼音的农历实现。按脚本中的来源说明，数据库资料来自香港特别行政区政府拥有知识产权、由香港天文台出版的网站中的[公历与农历日期对照表](https://www.hko.gov.hk/tc/gts/time/conversion1_text.htm)；上游注明修正了 2051 年星期偏移和农历年份偏移。脚本代码沿用项目许可，网站资料另见[天文台知识产权公告](https://www.hko.gov.hk/tc/readme/readme.htm)及随包提供的[非商业使用条件和免责声明](licenses/HKO-Data.txt)。网站资料的商用须按其[商业使用条件](https://www.hko.gov.hk/tc/appweb/commercial.htm)事先取得天文台书面授权。CyIME 包内的 `lua/lince_lunar.db` 为同一数据库的重命名副本。
+- `lua/lunar.lua` 和 `lua/lunar.db` 直接同步雾凇拼音的农历实现。按脚本中的来源说明，数据库资料来自香港特别行政区政府拥有知识产权、由香港天文台出版的网站中的[公历与农历日期对照表](https://www.hko.gov.hk/tc/gts/time/conversion1_text.htm)；上游注明修正了 2051 年星期偏移和农历年份偏移。脚本代码沿用项目许可，网站资料另见[天文台知识产权公告](https://www.hko.gov.hk/tc/readme/readme.htm)及随包提供的[非商业使用条件和免责声明](licenses/HKO-Data.txt)。网站资料的商用须按其[商业使用条件](https://www.hko.gov.hk/tc/appweb/commercial.htm)事先取得天文台书面授权。
 - `lua/convert_ar_num_to_zh.lua` 直接沿用雾凇拼音的数字转换实现，沿用 rime-ice 的 GPL-3.0-only 项目许可声明，并保留早期来源及其许可信息。Dvel 在[农历脚本](https://github.com/iDvel/rime-ice/blob/659f132fbca90c1b937f17ab1ed6427a40b08148/lua/lunar.lua)中注明了 [CSDN 转载页](https://blog.csdn.net/lp12345678910/article/details/121396243)，Karlbaey [将转换逻辑拆为独立模块](https://github.com/iDvel/rime-ice/pull/1485)。转载页指向 [ArisKing 的原文](https://blog.csdn.net/arisking/article/details/99209292)，原文声明采用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。[CC 官方兼容说明](https://creativecommons.org/share-your-work/licensing-considerations/compatible-licenses/)允许按其条件将 BY-SA 4.0 内容的改编贡献以 GPLv3 授权；原作者署名、出处和原始许可信息仍予保留。
 
 部分引用的脚本作者、协议标注在本库源码中。

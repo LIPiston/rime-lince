@@ -5,16 +5,11 @@ local M = {}
 
 function M.init(env)
     local config = env.engine.schema.config
-    local inline = config:get_bool("usage_help/inline_description")
     env.entries = {}
 
     local function add(text, description)
         if text and text ~= "" then
-            local comment = "〔" .. description .. "〕"
-            if inline then
-                text, comment = text .. comment, ""
-            end
-            env.entries[#env.entries + 1] = { text, comment }
+            env.entries[#env.entries + 1] = { text, "〔" .. description .. "〕" }
         end
     end
 

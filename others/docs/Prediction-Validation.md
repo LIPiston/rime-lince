@@ -19,7 +19,7 @@
 
 报告与逐命令记录位于本地忽略目录 `dist/prediction-main-merged/`，新构建产物位于 `dist/prediction-main-fixture/` 和 `dist/prediction-main-public/`。公共库仍为 314,296 字节，键索引 71,244 字节。未出现 Rime ERROR 或个人预测库；包含现有输入统计的隐私边界观察，不代表 Android 真机或编辑器删除验收。
 
-数据管线 7 项测试通过，CyIME 方案包构建和输入统计回归通过。合入前的 `dist/prediction*` 产物已移至主仓库 `dist/` 保留；源码工作区清理不删除这些历史证据。
+数据管线 7 项测试和输入统计回归通过。合入前的 `dist/prediction*` 产物已移至主仓库 `dist/` 保留；源码工作区清理不删除这些历史证据。
 
 ## 环境与证据
 
@@ -70,7 +70,7 @@
 
 当前真实部署未出现 Rime ERROR 或 Lua notifier 异常。OpenCC 对既有映射配置输出 schema 警告，未影响以上简繁／Emoji 断言；本轮未改写映射。
 
-首轮另在不加载 predictor 的临时目录部署 14 键，`BUGAO` 可选「你好」并正常上屏。`pack_cyime.py` 成功生成 `dist/rime-lince-cyime.zip`，其方案依赖发现不包含可选联想入口。九键和 14 键没有接入联想；本次只在它们的方案内保留原有 `-`／`=` 翻页绑定。宿主缺少 `t9_processor`，本轮未声称完成九键运行或 CyIME 应用导入验收。
+九键没有接入联想，方案内保留原有 `-`／`=` 翻页绑定。宿主缺少 `t9_processor`，本轮未完成九键运行验收。
 
 ## 最新反引号、四轮与菜单翻页回归
 
@@ -170,7 +170,6 @@ python3 -B others/scripts/test_prediction_rime.py \
   --native /tmp/lince-prediction-tools \
   --bundle dist/prediction-fixture \
   --public-bundle dist/prediction-public/bundle
-python3 -B others/scripts/pack_cyime.py
 ```
 
 集成脚本默认 shared 目录 `/usr/share/rime-data`、Lua 插件 `/usr/lib/rime-plugins/librime-lua.so`；其他安装位置使用 `--shared`／`--lua` 指定。可选 `--cache-user` 只复制先前的词典编译缓存，部署仍在新目录进行，功能代码仍取当前工作区；本次完整测试复用了字典缓存。输出包含 `report.json`、各模式 `transcript.json`、stderr 及 Rime 日志。
