@@ -31,6 +31,7 @@
 | `base` | 核心词库，收录两字词和常用词。 |
 | `ext` | 扩展词库，包含需要注音的扩展词条。 |
 | `cpd` | 来自 CustomPinyinDictionary 的大词库；更新时移除被 `base/ext` 覆盖的同词同音记录。 |
+| `medical` | 从 2025 年国家医保药品目录提取的药品名称和中药饮片名称。 |
 | `others` | 容错词、叠字等杂项。 |
 | `moegirl` | mw2fcitx 发布的萌娘百科词库。 |
 | `minecraft-cn` | 从中文 Minecraft Wiki 页面标题生成的词库。 |
