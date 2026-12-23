@@ -1,0 +1,35 @@
+pkgname=rime-lince-data
+pkgver=2026.12.23
+pkgrel=1
+pkgdesc='Rime Lince input method configuration and data'
+arch=('any')
+url='https://github.com/LIPiston/rime-lince'
+license=('GPL-3.0-only')
+provides=('rime-data' 'librime-data')
+conflicts=(
+  'rime-data'
+  'librime-data'
+  'brise'
+  'rime-prelude'
+  'rime-essay'
+  'rime-luna-pinyin'
+  'rime-bopomofo'
+  'rime-cangjie'
+  'rime-stroke'
+  'rime-terra-pinyin'
+  'rime-ice-data'
+)
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
+sha256sums=('SKIP')
+
+package() {
+  local datadir="${srcdir}/rime-lince-${pkgver}"
+
+  install -dm755 "${pkgdir}/usr/share/rime-data"
+  install -dm755 "${pkgdir}/usr/share/licenses/${pkgname}"
+  cp -r --no-preserve=ownership "${datadir}/". "${pkgdir}/usr/share/rime-data/"
+  install -m644 "${datadir}/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+
+  rm -rf "${pkgdir}/usr/share/rime-data/.github"
+  rm -f "${pkgdir}/usr/share/rime-data/.gitignore"
+}

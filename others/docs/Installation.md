@@ -218,6 +218,8 @@ helper 会将已有的 `<方案名>.custom.yaml`、所选同名模型及其许�
 
 ### 手动安装
 
+Arch Linux 用户可在猞猁拼音 [Release](https://github.com/LIPiston/rime-lince/releases) 下载 `rime-lince-data-*.pkg.tar.zst`，使用 `sudo pacman -U ./rime-lince-data-*.pkg.tar.zst` 安装。配置文件会放入 `/usr/share/rime-data`；系统已有其他提供 Rime 数据的包时，pacman 会按包冲突提示处理。安装后在 Rime 用户目录重新部署。
+
 将仓库打包下载，或者前往 [Release](https://github.com/LIPiston/rime-lince/releases) 界面下载 full.zip，将所有文件复制粘贴到 Rime 前端的配置目录，重新部署即可。
 
 只需要使用或者更新词库的话，可以手动粘贴覆盖 `cn_dicts` `en_dicts` `opencc` 三个文件夹。

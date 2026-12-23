@@ -89,6 +89,7 @@ CPD 每次下载完整的 Fcitx 上游词库，使用 `libime_pinyindict` 解码
 - `others/scripts/prepare_prediction_native.py`：在显式临时目录下载固定 BSD 源码并构建 Linux 宿主测试工具，不安装系统插件；依赖、格式及许可见[资源契约](Prediction-Resources.md)。
 - `radical_pinyin.*.yaml` 和 `lua/search.lua`：与 [部件拆字方案上游](https://github.com/mirtlecn/rime-radical-pinyin) 关联。改动前先核对上游实现，并检查猞猁拼音所需的兼容适配。
 - [others/scripts/helper.sh](../scripts/helper.sh)、[helper.ps1](../scripts/helper.ps1)：安装、更新配置，下载语言模型和查看版本。
+- `packaging/arch/PKGBUILD`：构建安装到 `/usr/share/rime-data` 的 Arch Linux 数据包；正式版本发布时由 Release 工作流构建 `.pkg.tar.zst`。
 
 ## 本地验证
 

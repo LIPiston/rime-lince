@@ -4,11 +4,14 @@ on:
   schedule:
     - cron: '0 0 * * 1'  # 每周一 00:00 UTC 执行
   workflow_dispatch:
+  push:
+    tags:
+      - '[0-9]*.[0-9]*.[0-9]*'
 
 jobs:
   Release:
     runs-on: ubuntu-latest
-    if: github.repository == 'LIPiston/rime-lince' && github.ref == 'refs/heads/main'
+    if: github.repository == 'LIPiston/rime-lince' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/'))
     permissions:
       contents: write
 
@@ -38,6 +41,17 @@ jobs:
           cp LICENSE dist/LICENSE.txt
           cp README.md dist/README.md
 
+      - name: Build Arch package
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          sed -i "s/^pkgver=.*/pkgver=${GITHUB_REF_NAME}/" packaging/arch/PKGBUILD
+          docker run --rm -e PKGDEST=/work/dist -v "$PWD:/work" -w /work archlinux:base-devel bash -euxo pipefail -c '
+            pacman -Syu --noconfirm
+            useradd -m builder
+            chown -R builder:builder /work
+            su builder -c "cd /work/packaging/arch && PKGDEST=/work/dist makepkg --cleanbuild --force --noconfirm --nodeps"
+          '
+
       - name: Get current time (UTC+8)
         id: time
         run: |
@@ -45,6 +59,7 @@ jobs:
           echo "time=$(date +'%Y-%m-%d %H:%M:%S UTC+8')" >> $GITHUB_OUTPUT
 
       - name: Create or update nightly release
+        if: github.ref == 'refs/heads/main'
         uses: "softprops/action-gh-release@v2"
         with:
           body: |
@@ -65,6 +80,15 @@ jobs:
 
           tag_name: nightly
           name: "nightly build"
+          make_latest: true
+          files: |
+            dist/*
+
+      - name: Create stable release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          draft: true
           make_latest: true
           files: |
             dist/*
