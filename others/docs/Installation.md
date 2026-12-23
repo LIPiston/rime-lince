@@ -51,7 +51,9 @@
 
 将旧 `rime_ice.custom.yaml` 中的补丁迁入 `lince.custom.yaml`，并将自定义 `schema_list`、词典引用和算法节点按表更新。若曾在旧主词典中添加 `import_tables`，请合并到新版 `lince.dict.yaml`。旧用户词库应按下方同步数据迁移方法合并到 `lince.userdb`；不要同时保留多个旧名称，否则同步时会把它们当成不同词典。
 
-双拼和九宫格方案 ID 保持不变，但新版均使用 `lince` 主词典；请检查自定义配置中的词典引用。
+保留的自然码、小鹤和九宫格方案 ID 保持不变，新版均使用 `lince` 主词典；请检查自定义配置中的词典引用。
+
+2026-12-23 起不再提供微软双拼。升级前先备份用户目录，并将当前方案切换为全拼、自然码或小鹤；在个人 `default.custom.yaml` 的 `schema_list` 中移除 `double_pinyin_mspy`，将英文及部件拆字补丁改为保留方案的 algebra，再重新部署。覆盖安装不会自动清理旧方案和个人补丁，确认新方案可输入后可将旧微软方案文件及专属混输表移到备份。保留共用的 `lince.userdb`，无需删除用户学习数据。
 
 补丁格式可参考 [Rime 定制指南](https://github.com/rime/home/wiki/CustomizationGuide)。
 
@@ -210,7 +212,7 @@ helper 会将已有的 `<方案名>.custom.yaml`、所选同名模型及其许�
 
 ### 可选静态联想原型
 
-全拼和小鹤、微软、自然码三种双拼提供[静态联想可选入口](Prediction.md)，需要支持 `Component.Processor` 的 librime-lua、原生 predictor 插件及另行生成的 `predict.db`。普通安装会携带可选配置和 Lua，基础方案不引用它，不要求安装 predictor。当前提供原创功能夹具与来源冻结的公共统计试验库，尚无经过独立质量验收的正式预测库或猞猁 `.gram`。
+全拼和小鹤、自然码两种双拼提供[静态联想可选入口](Prediction.md)，需要支持 `Component.Processor` 的 librime-lua、原生 predictor 插件及另行生成的 `predict.db`。普通安装会携带可选配置和 Lua，基础方案不引用它，不要求安装 predictor。当前提供原创功能夹具与来源冻结的公共统计试验库，尚无经过独立质量验收的正式预测库或猞猁 `.gram`。
 
 请按联想文档先在测试用户目录生成并验证样本，将 `lince_prediction:/patch` 合并到个人方案补丁，再部署并打开「联想开」。本原型不使用万象模型；上面的 helper 语言模型下载菜单是已有的独立功能，不会生成或启用本原型。后续使用 helper 重写语言模型补丁时，需从备份合并联想等自定义设置。
 
@@ -226,7 +228,7 @@ helper 会将已有的 `<方案名>.custom.yaml`、所选同名模型及其许�
 
 ### 东风破 Plum
 
-[东风破 Plum](https://github.com/rime/plum) 是 Rime 的配置管理工具。仓库提供一套完整安装配方，包含全拼、小鹤／微软／自然码三种双拼、九键和配套词库。其他双拼方案已移除，不再维护。安装或更新前请备份 Rime 用户目录，尤其是 `custom_phrase.txt`，旧版 Plum 会覆盖同名文件。
+[东风破 Plum](https://github.com/rime/plum) 是 Rime 的配置管理工具。仓库提供一套完整安装配方，包含全拼、小鹤／自然码两种双拼、九键和配套词库。微软及其他双拼方案已移除，不再维护。安装或更新前请备份 Rime 用户目录，尤其是 `custom_phrase.txt`，旧版 Plum 会覆盖同名文件。
 
 **Plum 2** 使用 [recipe.toml](../../recipe.toml)。已有 `rime` 命令可跳过工具安装。Linux 请先安装 librime 和 Lua 插件。Linux 和 macOS 用户可在终端运行以下命令安装 Plum。
 

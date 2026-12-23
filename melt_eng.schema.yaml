@@ -58,7 +58,6 @@ speller:
     __include: algebra_lince                       # 全拼
     # __include: algebra_double_pinyin                # 自然码双拼
     # __include: algebra_double_pinyin_flypy          # 小鹤双拼
-    # __include: algebra_double_pinyin_mspy           # 微软双拼
 
 
 translator:
@@ -242,29 +241,3 @@ algebra_double_pinyin_flypy:
     - derive/9/jq/
     - derive/\+/jx/
     - derive/#/jk/
-# 微软双拼
-algebra_double_pinyin_mspy:
-  __include: algebra_common
-  __append:
-    - derive/(?<!\d)1([1-9])(?!\d)/ui$1/
-    - derive/([1-9])0000(?!0)/$1wj/
-    - derive/([1-9])000(?!0)/$1qm/
-    - derive/([1-9])00(?!0)/$1bl/
-    - derive/([2-9])0(?!0)/$1ui/
-    - derive/(?<!\d)([2-9])([1-9])(?!\d)/$1ui$2/
-    - derive/\./dm/
-    - derive/10/ui/
-    - derive/0/l;/
-    - derive/1/yi/
-    - derive/2/er/
-    - derive/2/or/
-    - derive/2/ld/
-    - derive/3/sj/
-    - derive/4/si/
-    - derive/5/wu/
-    - derive/6/lq/
-    - derive/7/qi/
-    - derive/8/ba/
-    - derive/9/jq/
-    - derive/\+/jw/
-    - derive/#/j;/

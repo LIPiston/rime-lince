@@ -3,7 +3,7 @@
 recipe:
   Rx: lince
   description: >-
-    猞猁拼音（全拼、双拼、九键）
+    猞猁拼音（全拼、自然码／小鹤双拼、九键）
 install_files: >-
   LICENSE
   others/docs/Credits.md

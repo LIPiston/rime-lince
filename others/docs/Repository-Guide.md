@@ -69,7 +69,7 @@ CPD 每次下载完整的 Fcitx 上游词库，使用 `libime_pinyindict` 解码
 ## 输入方案与配置
 
 - `*.schema.yaml`：输入方案，定义拼写规则、翻译器、过滤器和词库引用。
-- 默认维护全拼、自然码双拼、小鹤双拼、微软双拼和九键方案。智能 ABC、搜狗、紫光和拼音加加双拼以及各自的中英混输码表已移除，不再维护；上游同步也会保留这些码表的删除。
+- 默认维护全拼、自然码双拼、小鹤双拼和九键方案。微软、智能 ABC、搜狗、紫光和拼音加加双拼以及各自的中英混输码表已移除，不再维护；上游同步也会保留这些码表的删除。
 - `*.dict.yaml`：方案引用的主词典文件，通常在文件头列出词库源文件。格式遵循仓库既有写法，与标准 YAML 略有不同。
 - `default.yaml`：全局默认设置，包括启用方案和通用行为。
 - `weasel.yaml`：小狼毫配置。
@@ -77,7 +77,7 @@ CPD 每次下载完整的 Fcitx 上游词库，使用 `libime_pinyindict` 解码
 - `recipe.toml` 和 `recipe.yaml` 分别供 Plum 2 和旧版 Plum 完整安装。两份配方应包含相同的文件。Plum 2 将词库源文件放到 `source`，将 Lua、OpenCC、自定义短语和中英混输表放到 `assets`。
 - `symbols_v.yaml`、`symbols_caps_v.yaml` 等 `symbols*` 文件：控制 `v`/`V` 模式下的符号输入。
 - `custom_phrase.txt`：全拼自定义短语。
-- `lince_prediction.yaml`：全拼及小鹤、微软、自然码三种双拼的可选静态联想补丁。基础方案不引用；需用户另行生成 `predict.db`、安装 predictor 并手动启用，见[联想原型](Prediction.md)。
+- `lince_prediction.yaml`：全拼及小鹤、自然码两种双拼的可选静态联想补丁。基础方案不引用；需用户另行生成 `predict.db`、安装 predictor 并手动启用，见[联想原型](Prediction.md)。
 
 ## 扩展与维护工具
 

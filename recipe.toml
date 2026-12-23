@@ -1,6 +1,6 @@
 [recipe]
 id = "lince"
-name = "猞猁拼音（全拼、双拼、九键）"
+name = "猞猁拼音（全拼、自然码／小鹤双拼、九键）"
 
 [install]
 source = [

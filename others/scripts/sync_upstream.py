@@ -13,7 +13,7 @@ DATA_FILES = frozenset({
     # en.dict.yaml was replaced by scowl.dict.yaml; neither accepts upstream edits.
     "en_dicts/en_ext.dict.yaml",
     *(f"en_dicts/{name}.txt" for name in (
-        "cn_en", "cn_en_double_pinyin", "cn_en_flypy", "cn_en_mspy",
+        "cn_en", "cn_en_double_pinyin", "cn_en_flypy",
     )),
     "opencc/emoji.json", "opencc/emoji.txt", "opencc/others.txt",
 })
@@ -25,6 +25,7 @@ RETIRED_FILES = {
     "en_dicts/cn_en_jiajia.txt": "拼音加加双拼已不再维护，维持删除",
     "en_dicts/cn_en_sogou.txt": "搜狗双拼已不再维护，维持删除",
     "en_dicts/cn_en_ziguang.txt": "紫光双拼已不再维护，维持删除",
+    "en_dicts/cn_en_mspy.txt": "微软双拼已不再维护，维持删除",
 }
 GUIDE = "https://github.com/LIPiston/rime-lince/blob/main/others/docs/Upstream-Integration.md"
 

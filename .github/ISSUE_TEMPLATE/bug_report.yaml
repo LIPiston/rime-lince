@@ -71,7 +71,6 @@ body:
         - '-- 请选择 --'
         - 猞猁拼音 全拼 lince
         - 小鹤双拼 double_pinyin_flypy
-        - 微软双拼 double_pinyin_mspy
         - 自然码 double_pinyin
         - 仓·九宫格 t9
         - 所有方案

@@ -192,6 +192,7 @@ class UpstreamSyncTests(unittest.TestCase):
         paths = (
             "en_dicts/cn_en_abc.txt",
             "en_dicts/cn_en_jiajia.txt",
+            "en_dicts/cn_en_mspy.txt",
             "en_dicts/cn_en_sogou.txt",
             "en_dicts/cn_en_ziguang.txt",
         )

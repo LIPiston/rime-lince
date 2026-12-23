@@ -33,7 +33,7 @@ Git 远程约定如下：
 | 文件 | 自动处理方式 |
 | --- | --- |
 | `cn_dicts/` 下 `8105`、`41448`、`base`、`ext`、`others` 五份 `*.dict.yaml` | 接受现有文件的内容更新；上游增加、删除或改变文件类型时停止。 |
-| `en_dicts/en_ext.dict.yaml` 及现有四个中英混输码表 | 同上，精确文件清单见脚本；不按通配符接收新文件。智能 ABC、搜狗、紫光和拼音加加双拼的码表已退出维护；这四个明确文件的上游更新会保留本地删除。搜狗网络热词词库也已按维护者决定从资源仓库排除，不由上游同步或更新工作流恢复。 |
+| `en_dicts/en_ext.dict.yaml` 及现有三个中英混输码表 | 同上，精确文件清单见脚本；不按通配符接收新文件。微软、智能 ABC、搜狗、紫光和拼音加加双拼的码表已退出维护；这些明确文件的上游更新会保留本地删除。搜狗网络热词词库也已按维护者决定从资源仓库排除，不由上游同步或更新工作流恢复。 |
 | `en_dicts/en.dict.yaml`、`en_dicts/scowl.dict.yaml` | 旧 `en` 已删除，英文方案改用本地固定 SCOWL/ESDB 的 `scowl`。上游触及任一文件时，即使无文本冲突，也停止整轮同步并要求人工适配，不自动恢复旧库或覆盖新库。来源与重建规则见[英语主词库](English-Dictionary.md)。 |
 | `opencc/emoji.json`、`emoji.txt`、`others.txt` | 同上。 |
 | `cn_dicts/tencent.dict.yaml` | 本地仍不存在时维持删除。暂不启用；未来若决定启用，应完整引入并重新评估排序、体积和去重。 |
@@ -82,7 +82,7 @@ Git 远程约定如下：
 
 ### 可选联想与方案菜单
 
-同步默认配置和全拼／双拼方案时，保留 `lince_prediction.yaml` 的独立可选入口及 `lua/lince_prediction*.lua` 适配，基础方案不得直接依赖 predictor。只适配全拼、小鹤、微软、自然码，不恢复已移除方案。保留 `default.yaml` 的 selector 直接翻页、各方案先于标点执行的翻页绑定，以及“正常／单字”后的单项分隔占位；按[联想验证记录](Prediction-Validation.md#复现命令)检查基础模式及插件模式。
+同步默认配置和全拼／双拼方案时，保留 `lince_prediction.yaml` 的独立可选入口及 `lua/lince_prediction*.lua` 适配，基础方案不得直接依赖 predictor。只适配全拼、小鹤、自然码，不恢复已移除方案。保留 `default.yaml` 的 selector 直接翻页、各方案先于标点执行的翻页绑定，以及“正常／单字”后的单项分隔占位；按[联想验证记录](Prediction-Validation.md#复现命令)检查基础模式及插件模式。
 
 ### 自动化工作流
 

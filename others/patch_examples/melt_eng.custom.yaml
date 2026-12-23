@@ -4,4 +4,3 @@ patch:
     # __include: melt_eng.schema.yaml:/algebra_lince       # 全拼
     # __include: melt_eng.schema.yaml:/algebra_double_pinyin  # 自然码双拼
     __include: melt_eng.schema.yaml:/algebra_double_pinyin_flypy            # 小鹤双拼
-    # __include: melt_eng.schema.yaml:/algebra_double_pinyin_mspy           # 微软双拼

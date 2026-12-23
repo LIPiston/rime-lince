@@ -16,7 +16,7 @@ import statistics
 
 ROOT = Path(__file__).resolve().parents[2]
 SCHEMAS = {"lince": "nihao", "double_pinyin": "nihk",
-           "double_pinyin_flypy": "nihc", "double_pinyin_mspy": "nihk"}
+           "double_pinyin_flypy": "nihc"}
 
 
 class Probe:
