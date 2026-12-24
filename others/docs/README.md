@@ -6,16 +6,14 @@
 
 - [安装指南](Installation.md)：安装要求、配置助手、手动安装及各平台安装方式。
 - [功能输入与快捷键速查](Feature-Reference.md)：输入触发词、快捷键、方案差异和帮助入口。
-- [可选静态联想原型](Prediction.md)：启用方式、连续选择和取消规则；含功能样本与公共统计试验库。
 
 ## 项目维护
 
 - [英语主词库](English-Dictionary.md)：固定 SCOWL size 35 的来源、原始许可、离线重建与验证范围。
 - [长句模型评估与验证](Language-Models-Evaluation.md)：Qwen、华宇两版与万象的本地对比、蒸馏收益边界及 helper 验证结果。
-- [联想词与自有长句模型方案](Prediction-Plan.md)：独立工作区的原型范围、资源预算与验证条件，尚未完成产品验收。
-- [联想覆盖与个人学习方案](Prediction-Learning-Plan.md)：扩充公共库、词尾回退、个人增量学习与菜单建议；静态覆盖已实现，个人学习仅为隔离实验，未日常启用。
-- [联想与长句资源契约](Prediction-Resources.md)：数据导入、原生构建、来源审计、独立评测及后续 `.gram` 契约。
-- [联想原型验证记录](Prediction-Validation.md)：真实 Rime 部署结果、原版／fork 差异、复现命令和未验证范围。
+- [自有长句模型方案](Prediction-Plan.md)：octagram 模型的构建路线、资源预算与验证条件。
+- [长句模型资源契约](Prediction-Resources.md)：`.gram` 格式、来源审计、构建参数和独立评测契约。
+- [长句模型验证要求](Prediction-Validation.md)：现有模型验证入口、自有模型的证据要求和未验证范围。
 - [仓库文件说明](Repository-Guide.md)：目录布局、文件用途及上游数据关系。
 - [上游更新与适配](Upstream-Integration.md)：雾凇同步 Action 的处理边界、失败后的人工／AI 合并指南和猞猁拼音适配规则。
 - [仓库协作指南](../../AGENTS.md)：上游关系、开发流程、提交约定和验证方式。

@@ -20,23 +20,19 @@ static std::string quote(const char* value) {
 }
 
 int main(int argc, char** argv) {
-  if (argc != 5) return 2; // shared user lua-plugin predictor-plugin-or-none
-  for (int i = 3; i < argc; ++i) {
-    if (std::string(argv[i]) == "none") continue;
-    if (!dlopen(argv[i], RTLD_NOW | RTLD_GLOBAL)) {
-      std::cerr << dlerror() << '\n'; return 2;
-    }
+  if (argc != 4) return 2; // shared user lua-plugin
+  if (!dlopen(argv[3], RTLD_NOW | RTLD_GLOBAL)) {
+    std::cerr << dlerror() << '\n'; return 2;
   }
   auto api = rime_get_api();
   const char* base_modules[] = {"default", "lua", nullptr};
-  const char* predict_modules[] = {"default", "lua", "predict", nullptr};
   RIME_STRUCT(RimeTraits, traits);
   traits.shared_data_dir = argv[1]; traits.user_data_dir = argv[2];
-  traits.app_name = "rime.lince_prediction_test";
-  traits.modules = std::string(argv[4]) == "none" ? base_modules : predict_modules;
+  traits.app_name = "rime.lince_test";
+  traits.modules = base_modules;
   traits.log_dir = argv[2]; traits.min_log_level = 0;
   api->setup(&traits); api->initialize(&traits);
-  if (!api->find_module("lua") || (std::string(argv[4]) != "none" && !api->find_module("predict"))) return 3;
+  if (!api->find_module("lua")) return 3;
   if (api->start_maintenance(True)) api->join_maintenance_thread();
   auto session = api->create_session();
   std::string line;
@@ -82,11 +78,6 @@ int main(int argc, char** argv) {
       std::cout << ']';
       api->free_context(&context);
     } else std::cout << "],\"preedit\":\"\"";
-    for (const char* name : {"lince_prediction_source", "lince_prediction_query", "lince_prediction_event"}) {
-      char buffer[2048] = {};
-      api->get_property(session, name, buffer, sizeof buffer);
-      std::cout << ',' << quote(name) << ':' << quote(buffer);
-    }
     std::cout << "}" << std::endl;
   }
   api->destroy_session(session); api->finalize();

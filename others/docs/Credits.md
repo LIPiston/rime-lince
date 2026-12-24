@@ -19,7 +19,7 @@
 - [SCOWL/ESDB 原始版权与许可](licenses/SCOWL-Copyright.txt)适用于英语主词库，允许按声明条件复制、修改、分发和销售生成词表。
 - [Apache License 2.0](licenses/Apache-2.0.txt)随包保留；rime-melt 将其适用范围限定于明确标注由 tumuyan 制作的文件，不能据此覆盖其全部方案和词库，具体见下文。
 - [LGPL 第 3 版](licenses/LGPL-3.0.txt) 与 [GPL 第 3 版](../../LICENSE) 一并阅读，涉及简化字八股文、以词定字和数字金额大写的原作。
-- [LufsX/rime 的 GPL 第 3 版全文](licenses/LufsX-rime-GPL-3.0.txt)及[来源与改写说明](licenses/LufsX-rime-NOTICE.txt)随配置提供，适用于下述联想历史适配的上游代码。
+- [LufsX/rime 的 GPL 第 3 版全文](licenses/LufsX-rime-GPL-3.0.txt)随配置提供，作为下述 Qwen 蒸馏长句模型的上游许可依据。
 - [可选长句模型来源与许可说明](licenses/Language-Models-NOTICE.md)记录 helper 的三份模型；[octagram-data 原始 LGPL 第 3 版](licenses/Octagram-LGPL-3.0.txt)原样保留。Qwen 模型的上游 GPL 全文与前述 LufsX 许可相同；模型下载还会随文件保存许可附件。
 - [香港天文台资料声明与非商业使用条件](licenses/HKO-Data.txt) 适用于农历数据库采用的天文台网站资料，包含知识产权公告、使用条件和指定免责声明。本仓库按非商业自用和免费分享条件使用；商业用途须按天文台商业条件事先取得书面授权。
 
@@ -96,10 +96,7 @@ helper 默认选择 **Qwen 蒸馏版**，同时提供华宇标准版和 compact 
 
 ## 方案和功能
 
-- 可选静态联想的 Python 管线、薄 C++ 驱动、候选过滤器和 `others/prediction/fixture.tsv` 为本次原型原创，采用本项目 GPL-3.0-only；词对及人为权重仅为功能夹具，不含第三方预测库或用户文本。
-- [`lua/lince_prediction.lua`](../../lua/lince_prediction.lua) 的原文恢复遍历和查询前后临时替换 `commit_history` 的适配，参考并改写自 LufsX 及其贡献者的 [`lua/predict_history.lua`](https://github.com/LufsX/rime/blob/01f2125a13f0d8feb22c2582d2e2582c133ba320/lua/predict_history.lua)。该固定版本根 [LICENSE](https://github.com/LufsX/rime/blob/01f2125a13f0d8feb22c2582d2e2582c133ba320/LICENSE) 为 GNU GPL 第 3 版，脚本未单独声明许可；[完整许可](licenses/LufsX-rime-GPL-3.0.txt)与[归属说明](licenses/LufsX-rime-NOTICE.txt)原样随包保留。LIPiston 于 2026-12-19 改写原生回调顺序与本次提交查询，增加四次上限、重置、隐私抑制、取消按键和 `Alt+1`～`Alt+4` 选择，改写后的源码按本项目 GPL-3.0-only 提供；再分发须保留来源、修改说明、许可及相应源码。
-- 原生静态数据库使用 [rime/librime-predict `920bd41…`](https://github.com/rime/librime-predict/tree/920bd41ebf6f9bf6855d14fbe80212e54e749791) 的未修改 `PredictDb`，并与 [fxliang/librime-predict-leveldb `0c30981…`](https://github.com/fxliang/librime-predict-leveldb/tree/0c30981a7c178e62a94e02d611e866db66951bfe) 的 legacy 模式验证兼容；两者为 BSD-3-Clause。准备工具下载固定归档并保留各自 LICENSE，同时保留 librime 1.18.0 和 darts-clone 的原许可；本仓库不内置这些插件二进制。精确归档 hash 和构建步骤见[资源契约](Prediction-Resources.md)。
-- 联想和长句资源布局参考 [LufsX/rime `01f2125…`](https://github.com/LufsX/rime/tree/01f2125a13f0d8feb22c2582d2e2582c133ba320) 的设计与规模。公共统计试验库采用其 `overrides.tsv` 手工日常子集，原表、固定链接、GPL 与构建源码一并保留；未引入其生成快照、构建工具代码、`predict.db` 或 `.gram`；根代码许可不能替代生成数据／教师模型的来源授权。联想原型未引入万象模型。
+- 通用 Rime C API 测试驱动 `others/scripts/rime_probe.cc` 与隔离部署 helper 为本项目原创，采用 GPL-3.0-only。
 - `lua/input_statistics.lua` 的统计口径和换行保护参考 [万象拼音的输入统计脚本](https://github.com/amzxyz/rime-wanxiang/blob/fd18632ccd29d2356731aa7070169f08666f1c20/lua/wanxiang/input_statistics.lua)（amzxyz，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）。猞猁拼音版本由 LIPiston 独立实现，代码采用本项目的 GPL 第 3 版。
 - 九键原方案署名包括 [morse.hsiao](https://github.com/imfuxiao)。
 - [双拼键位映射](https://github.com/rime/rime-double-pinyin)（[GPL 第 3 版](https://github.com/rime/rime-double-pinyin/blob/master/LICENSE)），由雾凇拼音整合；当前保留自然码和小鹤方案的来源与许可。
@@ -113,5 +110,3 @@ helper 默认选择 **Qwen 蒸馏版**，同时提供华宇标准版和 compact 
 - `lua/convert_ar_num_to_zh.lua` 直接沿用雾凇拼音的数字转换实现，沿用 rime-ice 的 GPL-3.0-only 项目许可声明，并保留早期来源及其许可信息。Dvel 在[农历脚本](https://github.com/iDvel/rime-ice/blob/659f132fbca90c1b937f17ab1ed6427a40b08148/lua/lunar.lua)中注明了 [CSDN 转载页](https://blog.csdn.net/lp12345678910/article/details/121396243)，Karlbaey [将转换逻辑拆为独立模块](https://github.com/iDvel/rime-ice/pull/1485)。转载页指向 [ArisKing 的原文](https://blog.csdn.net/arisking/article/details/99209292)，原文声明采用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。[CC 官方兼容说明](https://creativecommons.org/share-your-work/licensing-considerations/compatible-licenses/)允许按其条件将 BY-SA 4.0 内容的改编贡献以 GPLv3 授权；原作者署名、出处和原始许可信息仍予保留。
 
 部分引用的脚本作者、协议标注在本库源码中。
-
-- 公共统计试验库另使用冻结的 Tatoeba 中文句子（[CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/)）；作者、句子链接与修改说明随 `attribution.tsv.bz2` 和 [Tatoeba NOTICE](licenses/Tatoeba-NOTICE.txt)提供。数据许可与工具代码许可分开保留。

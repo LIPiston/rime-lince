@@ -17,7 +17,6 @@ install_files: >-
   lua/*.*
   lua/cold_word_drop/*.*
   default.yaml
-  lince_prediction.yaml
   squirrel.yaml
   weasel.yaml
   *.schema.yaml

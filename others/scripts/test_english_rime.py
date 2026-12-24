@@ -8,7 +8,7 @@ import argparse
 import json
 from pathlib import Path
 
-from test_prediction_rime import Probe, SCHEMAS, stage
+from rime_test_helpers import Probe, SCHEMAS, stage
 
 
 def check_initials(probe, schema):
@@ -60,7 +60,7 @@ def main():
     args.work = args.work.resolve()
     args.work.mkdir(parents=True, exist_ok=False)
     user = args.work / "user"
-    stage(user, None, False, args.cache_user)
+    stage(user, args.cache_user)
     for pattern in ("melt_eng.*", "en.*", "scowl.*", "en_dicts/*", "en_dicts_en*"):
         for path in (user / "build").glob(pattern):
             if path.is_file():
@@ -70,7 +70,7 @@ def main():
         "".join(f"    - schema: {schema}\n" for schema in schemas), encoding="utf-8")
     transcript = []
     report = {"schemas": {}, "initials": {}, "english_cache_reused": False}
-    probe = Probe(args, user, "none", transcript)
+    probe = Probe(args, user, transcript)
     try:
         for schema in schemas:
             assert probe.send("schema:" + schema)["ok"], schema

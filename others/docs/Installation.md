@@ -10,7 +10,6 @@
   - [helper 在线安装与更新](#helper-在线安装与更新)
     - [指定操作](#指定操作)
     - [语言模型](#语言模型)
-  - [可选静态联想原型](#可选静态联想原型)
   - [手动安装](#手动安装)
   - [东风破 Plum](#东风破-plum)
   - [Git 安装](#git-安装)
@@ -209,12 +208,6 @@ Invoke-WebRequest https://raw.githubusercontent.com/LIPiston/rime-lince/main/oth
 然后选择 GitHub 官方源或镜像加速源（默认官方源），再选择是否启用拼音纠错。helper 校验固定 SHA-256，并在模型旁写入 `<模型文件名>.LICENSE.txt`，包含来源、校验值及许可全文；华宇两版另附 LGPL 引用的 GPL 全文。镜像选项用于 GitHub 文件，补充的 GPL 全文从 GNU 网站取得。Shell 版校验需 `sha256sum` 或 `shasum`。模型或许可下载、校验失败时不替换已有模型与补丁。
 
 helper 会将已有的 `<方案名>.custom.yaml`、所选同名模型及其许可附件备份到 `.rime-lince-backups/`，再重新生成语言模型补丁；原补丁不会自动合并，请按需从备份中合并其他自定义设置。选择其他模型只切换补丁引用，已下载的其他版本仍保留。完成后重新部署 Rime。三种模型沿用猞猁 helper 现有的语法参数；默认推荐不代表移植了上游完整方案或复现其评测成绩。再分发模型时请一并保留许可附件，并核对[完整来源与许可边界](licenses/Language-Models-NOTICE.md)。
-
-### 可选静态联想原型
-
-全拼和小鹤、自然码两种双拼提供[静态联想可选入口](Prediction.md)，需要支持 `Component.Processor` 的 librime-lua、原生 predictor 插件及另行生成的 `predict.db`。普通安装会携带可选配置和 Lua，基础方案不引用它，不要求安装 predictor。当前提供原创功能夹具与来源冻结的公共统计试验库，尚无经过独立质量验收的正式预测库或猞猁 `.gram`。
-
-请按联想文档先在测试用户目录生成并验证样本，将 `lince_prediction:/patch` 合并到个人方案补丁，再部署并打开「联想开」。本原型不使用万象模型；上面的 helper 语言模型下载菜单是已有的独立功能，不会生成或启用本原型。后续使用 helper 重写语言模型补丁时，需从备份合并联想等自定义设置。
 
 ### 手动安装
 

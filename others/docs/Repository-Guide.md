@@ -80,16 +80,13 @@ CPD 每次下载完整的 Fcitx 上游词库，使用 `libime_pinyindict` 解码
 - `recipe.toml` 和 `recipe.yaml` 分别供 Plum 2 和旧版 Plum 完整安装。两份配方应包含相同的文件。Plum 2 将词库源文件放到 `source`，将 Lua、OpenCC、自定义短语和中英混输表放到 `assets`。
 - `symbols_v.yaml`、`symbols_caps_v.yaml` 等 `symbols*` 文件：控制 `v`/`V` 模式下的符号输入。
 - `custom_phrase.txt`：全拼自定义短语。
-- `lince_prediction.yaml`：全拼及小鹤、自然码两种双拼的可选静态联想补丁。基础方案不引用；需用户另行生成 `predict.db`、安装 predictor 并手动启用，见[联想原型](Prediction.md)。
 
 ## 扩展与维护工具
 
 - `lua/`：使用 `librime-lua` API 的扩展脚本。
 - `others/scowl/source.lock.json`：英语主词库固定来源、参数、词形数和摘要；[build_scowl.py](../scripts/build_scowl.py)在显式源码目录离线重建，完整替换生成文件，普通部署不需该工具或 SCOWL 数据库。
-- `lua/lince_prediction.lua` 与 `lua/lince_prediction_filter.lua`：调用原生 predictor，适配连续选择、简繁查询、隐私开关及取消按键，最终限制四个中文接续；不把整库载入 Lua 表。
-- `others/prediction/`：原创联想功能夹具、来源注册、原生构建／测试薄驱动和后续 `.gram` manifest 契约；与上游主词库独立，不在词库更新工作流中生成。
-- `others/scripts/prediction.py`：显式 TSV 导入、来源及词典覆盖审计、确定性裁剪、原生构建／回读、hash 验证与独立评测入口。产物写入显式输出目录，本地 `dist/` 不纳入版本控制。
-- `others/scripts/prepare_prediction_native.py`：在显式临时目录下载固定 BSD 源码并构建 Linux 宿主测试工具，不安装系统插件；依赖、格式及许可见[资源契约](Prediction-Resources.md)。
+- `others/prediction/gram-contract.schema.json`：自有长句 `.gram` 模型的 manifest 契约；格式、构建来源和评测要求见[长句模型资源契约](Prediction-Resources.md)。
+- `others/scripts/rime_test_helpers.py` 与 `rime_probe.cc`：共享的隔离 Rime 部署 helper 和 C API 测试驱动，使用当前方案与词库，不操作日常用户目录。
 - `radical_pinyin.*.yaml` 和 `lua/search.lua`：与 [部件拆字方案上游](https://github.com/mirtlecn/rime-radical-pinyin) 关联。改动前先核对上游实现，并检查猞猁拼音所需的兼容适配。
 - [others/scripts/helper.sh](../scripts/helper.sh)、[helper.ps1](../scripts/helper.ps1)：安装、更新配置，下载语言模型和查看版本。
 - `packaging/arch/PKGBUILD`：构建安装到 `/usr/share/rime-data` 的 Arch Linux 数据包；正式版本发布时由 Release 工作流构建 `.pkg.tar.zst`。
@@ -106,7 +103,7 @@ CPD 每次下载完整的 Fcitx 上游词库，使用 `libime_pinyindict` 解码
 
 上游同步脚本的历史保留、文件规则、失败取消和仅记录祖先关系的合并验证可运行 `python3 -B others/scripts/test_sync_upstream.py`。测试使用临时 Git 仓库，不访问或推送远端。
 
-联想的数据管线测试为 `others/scripts/test_prediction.py`，真实 Rime 部署和连续选择测试为 `others/scripts/test_prediction_rime.py`；先准备固定原生工具，再按[验证记录](Prediction-Validation.md#复现命令)运行。它们使用临时用户目录，不操作正在使用的输入法配置；功能样本测试不能当作独立准确率或手机性能验收。
+英语词库和单字母中文候选的真实 Rime 回归入口为 `others/scripts/test_english_rime.py`；先编译通用 `others/scripts/rime_probe.cc`，再按[英语词库验证说明](English-Dictionary.md#验证)在新的隔离用户目录部署运行。长句模型的加载、质量和设备验证要求见[长句模型验证要求](Prediction-Validation.md)。
 
 ## 相关主题
 

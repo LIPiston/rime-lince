@@ -61,7 +61,7 @@ python3 -B others/scripts/build_scowl.py --source /path/to/scowl-source --check
 
 ```sh
 mkdir -p /path/to/native-tools
-g++ -std=c++17 -O2 others/prediction/rime_probe.cc -lrime -ldl -o /path/to/native-tools/rime_probe
+g++ -std=c++17 -O2 others/scripts/rime_probe.cc -lrime -ldl -o /path/to/native-tools/rime_probe
 python3 -B others/scripts/test_english_rime.py --work /path/to/new-rime-test \
   --native /path/to/native-tools --lua /path/to/librime-lua.so
 python3 -B others/scripts/test_sync_upstream.py
