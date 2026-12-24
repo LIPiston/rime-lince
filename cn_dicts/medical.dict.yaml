@@ -4,9 +4,10 @@
 # 原文：https://news.cctv.cn/2025/12/07/ARTITxWRNFJiElAFGeIvixMN251207.shtml
 # PDF：https://r.img.cntv.cn/photoAlbum/page/20251207/2025120713083087256.pdf?spm=C73544894212.P59511941341.0.0&file=2025120713083087256.pdf
 # 猞猁拼音：提取药品名称及中药饮片名称，按名称去重；统一词频 100。
+# 名称中的拉丁字母编码统一大写，沿用主词典的大写字母造词，避免占用中文声母简拼。
 ---
 name: medical
-version: "2026-12-23"
+version: "2026-12-24"
 sort: by_weight
 ...
 复方硼砂	fu fang peng sha	100
@@ -132,18 +133,18 @@ sort: by_weight
 精蛋白人胰岛素(精蛋白重组人胰岛素)	jing dan bai ren yi dao su jing dan bai chong zu ren yi dao su	100
 德谷门冬双胰岛素注射液	de gu men dong shuang yi dao su zhu she ye	100
 精蛋白生物合成人胰岛素	jing dan bai sheng wu he cheng ren yi dao su	100
-精蛋白锌胰岛素(30R)	jing dan bai xin yi dao su san ling r	100
-精蛋白人胰岛素混合(30R)(30/70混合重组人胰岛素)	jing dan bai ren yi dao su hun he san ling r san ling qi ling hun he chong zu ren yi dao su	100
-精蛋白人胰岛素混合(50R)(50/50混合重组人胰岛素)	jing dan bai ren yi dao su hun he wu ling r wu ling wu ling hun he chong zu ren yi dao su	100
-精蛋白人胰岛素混合(30R)[精蛋白重组人胰岛素混合(30R)]	jing dan bai ren yi dao su hun he san ling r jing dan bai chong zu ren yi dao su hun he san ling r	100
-精蛋白人胰岛素混合(50R)[精蛋白重组人胰岛素混合(50R)]	jing dan bai ren yi dao su hun he wu ling r jing dan bai chong zu ren yi dao su hun he wu ling r	100
-精蛋白人胰岛素混合(30R)[精蛋白重组人胰岛素(预混30/70)]	jing dan bai ren yi dao su hun he san ling r jing dan bai chong zu ren yi dao su yu hun san ling qi ling	100
-精蛋白人胰岛素混合(30R)[精蛋白重组人胰岛素混合(30/70)]	jing dan bai ren yi dao su hun he san ling r jing dan bai chong zu ren yi dao su hun he san ling qi ling	100
-精蛋白人胰岛素混合(50R)[精蛋白重组人胰岛素混合(50/50)]	jing dan bai ren yi dao su hun he wu ling r jing dan bai chong zu ren yi dao su hun he wu ling wu ling	100
-精蛋白人胰岛素混合(30R)(精蛋白锌重组人胰岛素混合)	jing dan bai ren yi dao su hun he san ling r jing dan bai xin chong zu ren yi dao su hun he	100
+精蛋白锌胰岛素(30R)	jing dan bai xin yi dao su san ling R	100
+精蛋白人胰岛素混合(30R)(30/70混合重组人胰岛素)	jing dan bai ren yi dao su hun he san ling R san ling qi ling hun he chong zu ren yi dao su	100
+精蛋白人胰岛素混合(50R)(50/50混合重组人胰岛素)	jing dan bai ren yi dao su hun he wu ling R wu ling wu ling hun he chong zu ren yi dao su	100
+精蛋白人胰岛素混合(30R)[精蛋白重组人胰岛素混合(30R)]	jing dan bai ren yi dao su hun he san ling R jing dan bai chong zu ren yi dao su hun he san ling R	100
+精蛋白人胰岛素混合(50R)[精蛋白重组人胰岛素混合(50R)]	jing dan bai ren yi dao su hun he wu ling R jing dan bai chong zu ren yi dao su hun he wu ling R	100
+精蛋白人胰岛素混合(30R)[精蛋白重组人胰岛素(预混30/70)]	jing dan bai ren yi dao su hun he san ling R jing dan bai chong zu ren yi dao su yu hun san ling qi ling	100
+精蛋白人胰岛素混合(30R)[精蛋白重组人胰岛素混合(30/70)]	jing dan bai ren yi dao su hun he san ling R jing dan bai chong zu ren yi dao su hun he san ling qi ling	100
+精蛋白人胰岛素混合(50R)[精蛋白重组人胰岛素混合(50/50)]	jing dan bai ren yi dao su hun he wu ling R jing dan bai chong zu ren yi dao su hun he wu ling wu ling	100
+精蛋白人胰岛素混合(30R)(精蛋白锌重组人胰岛素混合)	jing dan bai ren yi dao su hun he san ling R jing dan bai xin chong zu ren yi dao su hun he	100
 精蛋白重组人胰岛素混合(40/60)	jing dan bai chong zu ren yi dao su hun he si ling liu ling	100
-精蛋白锌重组赖脯胰岛素混合(50R)	jing dan bai xin chong zu lai pu yi dao su hun he wu ling r	100
-精蛋白锌重组赖脯胰岛素混合(25R)	jing dan bai xin chong zu lai pu yi dao su hun he er wu r	100
+精蛋白锌重组赖脯胰岛素混合(50R)	jing dan bai xin chong zu lai pu yi dao su hun he wu ling R	100
+精蛋白锌重组赖脯胰岛素混合(25R)	jing dan bai xin chong zu lai pu yi dao su hun he er wu R	100
 门冬胰岛素30	men dong yi dao su san ling	100
 门冬胰岛素50	men dong yi dao su wu ling	100
 精蛋白锌胰岛素	jing dan bai xin yi dao su	100
@@ -199,23 +200,23 @@ sort: by_weight
 瑞格列奈	rui ge lie nai	100
 依帕司他	yi pa si ta	100
 硫辛酸	liu xin suan	100
-维生素B1	wei sheng su b yi	100
-维生素B2	wei sheng su b er	100
-维生素B6	wei sheng su b liu	100
-维生素C	wei sheng su c	100
-维生素D2	wei sheng su d er	100
-维生素D3	wei sheng su d san	100
+维生素B1	wei sheng su B yi	100
+维生素B2	wei sheng su B er	100
+维生素B6	wei sheng su B liu	100
+维生素C	wei sheng su C	100
+维生素D2	wei sheng su D er	100
+维生素D3	wei sheng su D san	100
 阿法骨化醇	a fa gu hua chun	100
-复合维生素B	fu he wei sheng su b	100
+复合维生素B	fu he wei sheng su B	100
 骨化三醇	gu hua san chun	100
 骨化三醇口服溶液	gu hua san chun kou fu rong ye	100
 水溶性维生素	shui rong xing wei sheng su	100
-碳酸钙D3Ⅰ(碳酸钙D3)	tan suan gai d san yi tan suan gai d san	100
-碳酸钙D3Ⅱ(碳酸钙D3)	tan suan gai d san er tan suan gai d san	100
-维生素A	wei sheng su a	100
-维生素AD	wei sheng su a d	100
+碳酸钙D3Ⅰ(碳酸钙D3)	tan suan gai D san yi tan suan gai D san	100
+碳酸钙D3Ⅱ(碳酸钙D3)	tan suan gai D san er tan suan gai D san	100
+维生素A	wei sheng su A	100
+维生素AD	wei sheng su A D	100
 硒酵母	xi jiao mu	100
-小儿碳酸钙D3	xiao er tan suan gai d san	100
+小儿碳酸钙D3	xiao er tan suan gai D san	100
 烟酰胺	yan xian an	100
 脂溶性维生素Ⅰ	zhi rong xing wei sheng su yi	100
 脂溶性维生素Ⅱ	zhi rong xing wei sheng su er	100
@@ -233,7 +234,7 @@ sort: by_weight
 葡萄糖酸钙氯化钠注射液	pu tao tang suan gai lv hua na zhu she ye	100
 碳酸钙	tan suan gai	100
 司坦唑醇	si tan zuo chun	100
-缓解消化道不适症状的复方OTC制剂	huan jie xiao hua dao bu shi zheng zhuang de fu fang o t c zhi ji	100
+缓解消化道不适症状的复方OTC制剂	huan jie xiao hua dao bu shi zheng zhuang de fu fang O T C zhi ji	100
 加贝酯	jia bei zhi	100
 尼替西农胶囊	ni ti xi nong jiao nang	100
 乌司他丁	wu si ta ding	100
@@ -287,7 +288,7 @@ sort: by_weight
 甲萘氢醌	jia nai qing kun	100
 凝血酶	ning xue mei	100
 人凝血因子Ⅷ	ren ning xue yin zi ba	100
-维生素K1	wei sheng su k yi	100
+维生素K1	wei sheng su K yi	100
 亚硫酸氢钠甲萘醌	ya liu suan qing na jia nai kun	100
 艾曲泊帕乙醇胺片	ai qu po pa yi chun an pian	100
 白眉蛇毒血凝酶	bai mei she du xue ning mei	100
@@ -301,7 +302,7 @@ sort: by_weight
 人凝血酶原复合物	ren ning xue mei yuan fu he wu	100
 人纤维蛋白原	ren xian wei dan bai yuan	100
 蛇毒血凝酶	she du xue ning mei	100
-注射用重组人凝血因子Ⅶa	zhu she yong chong zu ren ning xue yin zi qi a	100
+注射用重组人凝血因子Ⅶa	zhu she yong chong zu ren ning xue yin zi qi A	100
 重组人凝血因子Ⅷ	chong zu ren ning xue yin zi ba	100
 重组人凝血因子Ⅸ	chong zu ren ning xue yin zi jiu	100
 人凝血因子Ⅸ	ren ning xue yin zi jiu	100
@@ -312,45 +313,45 @@ sort: by_weight
 富马酸亚铁	fu ma suan ya tie	100
 葡萄糖酸亚铁	pu tao tang suan ya tie	100
 蔗糖铁	zhe tang tie	100
-维生素B12	wei sheng su b yi er	100
+维生素B12	wei sheng su B yi er	100
 叶酸	ye suan	100
 腺苷钴胺	xian gan gu an	100
 甲钴胺	jia gu an	100
 利可君	li ke jun	100
-人促红素[重组人促红素(CHO细胞)]	ren cu hong su chong zu ren cu hong su c h o xi bao	100
-重组人促红素-β(CHO细胞)	chong zu ren cu hong su bei ta c h o xi bao	100
+人促红素[重组人促红素(CHO细胞)]	ren cu hong su chong zu ren cu hong su C H O xi bao	100
+重组人促红素-β(CHO细胞)	chong zu ren cu hong su bei ta C H O xi bao	100
 罗沙司他胶囊	luo sha si ta jiao nang	100
 琥珀酰明胶	hu po xian ming jiao	100
 羟乙基淀粉(200/0.5)氯化钠	qiang yi ji dian fen er ling ling ling wu lv hua na	100
 羟乙基淀粉(130/0.4)氯化钠	qiang yi ji dian fen yi san ling ling si lv hua na	100
 人血白蛋白	ren xue bai dan bai	100
 羟乙基淀粉130/0.4电解质	qiang yi ji dian fen yi san ling ling si dian jie zhi	100
-复方氨基酸(18AA)	fu fang an ji suan yi ba a a	100
-复方氨基酸(18AA-Ⅰ)	fu fang an ji suan yi ba a a yi	100
-复方氨基酸(18AA-Ⅱ)	fu fang an ji suan yi ba a a er	100
-复方氨基酸(18AA-Ⅲ)	fu fang an ji suan yi ba a a san	100
-复方氨基酸(18AA-Ⅴ)	fu fang an ji suan yi ba a a wu	100
-小儿复方氨基酸(18AA-Ⅰ)	xiao er fu fang an ji suan yi ba a a yi	100
-小儿复方氨基酸(18AA-Ⅱ)	xiao er fu fang an ji suan yi ba a a er	100
-复方氨基酸注射液(14AA-SF)	fu fang an ji suan zhu she ye yi si a a s f	100
-复方氨基酸(15AA)	fu fang an ji suan yi wu a a	100
-复方氨基酸(15AA-Ⅱ)/葡萄糖(10%)电解质注射液	fu fang an ji suan yi wu a a er pu tao tang yi ling dian jie zhi zhu she ye	100
-复方氨基酸(16AA)/葡萄糖(12.6%)电解质注射液	fu fang an ji suan yi liu a a pu tao tang yi er liu dian jie zhi zhu she ye	100
-复方氨基酸(18AA-Ⅶ)	fu fang an ji suan yi ba a a qi	100
-复方氨基酸注射液(18AA-Ⅴ-SF)	fu fang an ji suan zhu she ye yi ba a a wu s f	100
+复方氨基酸(18AA)	fu fang an ji suan yi ba A A	100
+复方氨基酸(18AA-Ⅰ)	fu fang an ji suan yi ba A A yi	100
+复方氨基酸(18AA-Ⅱ)	fu fang an ji suan yi ba A A er	100
+复方氨基酸(18AA-Ⅲ)	fu fang an ji suan yi ba A A san	100
+复方氨基酸(18AA-Ⅴ)	fu fang an ji suan yi ba A A wu	100
+小儿复方氨基酸(18AA-Ⅰ)	xiao er fu fang an ji suan yi ba A A yi	100
+小儿复方氨基酸(18AA-Ⅱ)	xiao er fu fang an ji suan yi ba A A er	100
+复方氨基酸注射液(14AA-SF)	fu fang an ji suan zhu she ye yi si A A S F	100
+复方氨基酸(15AA)	fu fang an ji suan yi wu A A	100
+复方氨基酸(15AA-Ⅱ)/葡萄糖(10%)电解质注射液	fu fang an ji suan yi wu A A er pu tao tang yi ling dian jie zhi zhu she ye	100
+复方氨基酸(16AA)/葡萄糖(12.6%)电解质注射液	fu fang an ji suan yi liu A A pu tao tang yi er liu dian jie zhi zhu she ye	100
+复方氨基酸(18AA-Ⅶ)	fu fang an ji suan yi ba A A qi	100
+复方氨基酸注射液(18AA-Ⅴ-SF)	fu fang an ji suan zhu she ye yi ba A A wu S F	100
 复方氨基酸	fu fang an ji suan	100
-复方氨基酸(20AA)	fu fang an ji suan er ling a a	100
-复方氨基酸(6AA)	fu fang an ji suan liu a a	100
-复方氨基酸(9AA)	fu fang an ji suan jiu a a	100
-小儿复方氨基酸(19AA-Ⅰ)	xiao er fu fang an ji suan yi jiu a a yi	100
-脂肪乳(C14-24)[指大豆油]	zhi fang ru c yi si er si zhi da dou you	100
+复方氨基酸(20AA)	fu fang an ji suan er ling A A	100
+复方氨基酸(6AA)	fu fang an ji suan liu A A	100
+复方氨基酸(9AA)	fu fang an ji suan jiu A A	100
+小儿复方氨基酸(19AA-Ⅰ)	xiao er fu fang an ji suan yi jiu A A yi	100
+脂肪乳(C14-24)[指大豆油]	zhi fang ru C yi si er si zhi da dou you	100
 ω-3鱼油脂肪乳	ou mi ga san yu you zhi fang ru	100
-中/长链脂肪乳[中/长链脂肪乳(C6-24)]	zhong zhang lian zhi fang ru zhong zhang lian zhi fang ru c liu er si	100
+中/长链脂肪乳[中/长链脂肪乳(C6-24)]	zhong zhang lian zhi fang ru zhong zhang lian zhi fang ru C liu er si	100
 ω-3鱼油中/长链脂肪乳注射液	ou mi ga san yu you zhong zhang lian zhi fang ru zhu she ye	100
 中/长链脂肪乳	zhong zhang lian zhi fang ru	100
-中/长链脂肪乳(C8-24)	zhong zhang lian zhi fang ru c ba er si	100
-中/长链脂肪乳(C8-24Ve)	zhong zhang lian zhi fang ru c ba er si v e	100
-结构脂肪乳(C6-24)	jie gou zhi fang ru c liu er si	100
+中/长链脂肪乳(C8-24)	zhong zhang lian zhi fang ru C ba er si	100
+中/长链脂肪乳(C8-24Ve)	zhong zhang lian zhi fang ru C ba er si V E	100
+结构脂肪乳(C6-24)	jie gou zhi fang ru C liu er si	100
 脂肪乳氨基酸葡萄糖	zhi fang ru an ji suan pu tao tang	100
 复方氯化钠	fu fang lv hua na	100
 葡萄糖	pu tao tang	100
@@ -381,7 +382,7 @@ sort: by_weight
 血液滤过置换液	xue ye lv guo zhi huan ye	100
 醋酸艾替班特注射液	cu suan ai ti ban te zhu she ye	100
 地高辛	di gao xin	100
-毒毛花苷K	du mao hua gan k	100
+毒毛花苷K	du mao hua gan K	100
 去乙酰毛花苷	qu yi xian mao hua gan	100
 胺碘酮	an dian tong	100
 奎尼丁	kui ni ding	100
@@ -572,11 +573,11 @@ sort: by_weight
 氧化锌	yang hua xin	100
 牛碱性成纤维细胞生长因子(重组牛碱性成纤维细胞生长因子)	niu jian xing cheng xian wei xi bao sheng zhang yin zi chong zu niu jian xing cheng xian wei xi bao sheng zhang yin zi	100
 人表皮生长因子(重组人表皮生长因子)	ren biao pi sheng zhang yin zi chong zu ren biao pi sheng zhang yin zi	100
-人表皮生长因子(LR截短型)[人表皮生长因子/重组人表皮生长因子(酵母)]	ren biao pi sheng zhang yin zi l r jie duan xing ren biao pi sheng zhang yin zi chong zu ren biao pi sheng zhang yin zi jiao mu	100
-人表皮生长因子(ARI加长型)[人表皮生长因子(Ⅰ)/重组人表皮生长因子Ⅰ]	ren biao pi sheng zhang yin zi a r i jia zhang xing ren biao pi sheng zhang yin zi yi chong zu ren biao pi sheng zhang yin zi yi	100
+人表皮生长因子(LR截短型)[人表皮生长因子/重组人表皮生长因子(酵母)]	ren biao pi sheng zhang yin zi L R jie duan xing ren biao pi sheng zhang yin zi chong zu ren biao pi sheng zhang yin zi jiao mu	100
+人表皮生长因子(ARI加长型)[人表皮生长因子(Ⅰ)/重组人表皮生长因子Ⅰ]	ren biao pi sheng zhang yin zi A R I jia zhang xing ren biao pi sheng zhang yin zi yi chong zu ren biao pi sheng zhang yin zi yi	100
 重组人碱性成纤维细胞生长因子	chong zu ren jian xing cheng xian wei xi bao sheng zhang yin zi	100
 重组人酸性成纤维细胞生长因子	chong zu ren suan xing cheng xian wei xi bao sheng zhang yin zi	100
-阿维A	a wei a	100
+阿维A	a wei A	100
 本维莫德乳膏	ben wei mo de ru gao	100
 地蒽酚	di en fen	100
 甲氧沙林	jia yang sha lin	100
@@ -590,7 +591,7 @@ sort: by_weight
 环丙沙星	huan bing sha xing	100
 夫西地酸	fu xi di suan	100
 氟尿嘧啶	fu niao mi ding	100
-复方多粘菌素B	fu fang duo zhan jun su b	100
+复方多粘菌素B	fu fang duo zhan jun su B	100
 复方磺胺嘧啶锌	fu fang huang an mi ding xin	100
 鬼臼毒素	gui jiu du su	100
 磺胺嘧啶锌	huang an mi ding xin	100
@@ -616,12 +617,12 @@ sort: by_weight
 硼酸	peng suan	100
 依沙吖啶	yi sha a ding	100
 红霉素	hong mei su	100
-维A酸	wei a suan	100
+维A酸	wei A suan	100
 阿达帕林	a da pa lin	100
 过氧苯甲酰	guo yang ben jia xian	100
 克林霉素	ke lin mei su	100
 硫软膏	liu ruan gao	100
-异维A酸	yi wei a suan	100
+异维A酸	yi wei A suan	100
 炉甘石	lu gan shi	100
 鱼石脂	yu shi zhi	100
 吡美莫司	bi mei mo si	100
@@ -737,7 +738,7 @@ sort: by_weight
 美洛西林	mei luo xi lin	100
 苄星青霉素	bian xing qing mei su	100
 青霉素	qing mei su	100
-青霉素V	qing mei su v	100
+青霉素V	qing mei su V	100
 普鲁卡因青霉素	pu lu ka yin qing mei su	100
 苯唑西林	ben zuo xi lin	100
 氯唑西林	lv zuo xi lin	100
@@ -820,8 +821,8 @@ sort: by_weight
 去甲万古霉素	qu jia wan gu mei su	100
 替考拉宁	ti kao la ning	100
 万古霉素	wan gu mei su	100
-多粘菌素B(多粘菌素)	duo zhan jun su b duo zhan jun su	100
-注射用多黏菌素E甲磺酸钠	zhu she yong duo nian jun su e jia huang suan na	100
+多粘菌素B(多粘菌素)	duo zhan jun su B duo zhan jun su	100
+注射用多黏菌素E甲磺酸钠	zhu she yong duo nian jun su E jia huang suan na	100
 奥硝唑	ao xiao zuo	100
 奥硝唑氯化钠	ao xiao zuo lv hua na	100
 奥硝唑葡萄糖	ao xiao zuo pu tao tang	100
@@ -846,7 +847,7 @@ sort: by_weight
 黏菌素	nian jun su	100
 青霉素皮试剂	qing mei su pi shi ji	100
 注射用磷酸特地唑胺	zhu she yong lin suan te di zuo an	100
-两性霉素B	liang xing mei su b	100
+两性霉素B	liang xing mei su B	100
 氟康唑	fu kang zuo	100
 伏立康唑	fu li kang zuo	100
 氟康唑氯化钠	fu kang zuo lv hua na	100
@@ -924,14 +925,14 @@ sort: by_weight
 抗银环蛇毒血清	kang yin huan she du xue qing	100
 破伤风抗毒素	po shang feng kang du su	100
 肉毒抗毒素	rou du kang du su	100
-A型肉毒毒素	a xing rou du du su	100
-静注人免疫球蛋白[静注人免疫球蛋白(pH4)]	jing zhu ren mian yi qiu dan bai jing zhu ren mian yi qiu dan bai p h si	100
+A型肉毒毒素	A xing rou du du su	100
+静注人免疫球蛋白[静注人免疫球蛋白(pH4)]	jing zhu ren mian yi qiu dan bai jing zhu ren mian yi qiu dan bai P H si	100
 人免疫球蛋白	ren mian yi qiu dan bai	100
 破伤风人免疫球蛋白	po shang feng ren mian yi qiu dan bai	100
 马破伤风免疫球蛋白	ma po shang feng mian yi qiu dan bai	100
 人狂犬病免疫球蛋白	ren kuang quan bing mian yi qiu dan bai	100
 抗炭疽血清	kang tan ju xue qing	100
-人用狂犬病疫苗(Vero细胞)	ren yong kuang quan bing yi miao v e r o xi bao	100
+人用狂犬病疫苗(Vero细胞)	ren yong kuang quan bing yi miao V E R O xi bao	100
 人用狂犬病疫苗(地鼠肾细胞)	ren yong kuang quan bing yi miao di shu shen xi bao	100
 人用狂犬病疫苗(鸡胚细胞)	ren yong kuang quan bing yi miao ji pei xi bao	100
 人用狂犬病疫苗(人二倍体细胞)	ren yong kuang quan bing yi miao ren er bei ti xi bao	100
@@ -984,11 +985,11 @@ A型肉毒毒素	a xing rou du du su	100
 伊立替康	yi li ti kang	100
 高三尖杉酯碱	gao san jian shan zhi jian	100
 羟喜树碱	qiang xi shu jian	100
-斑蝥酸钠维生素B6	ban mao suan na wei sheng su b liu	100
+斑蝥酸钠维生素B6	ban mao suan na wei sheng su B liu	100
 榄香烯	lan xiang xi	100
 羟基喜树碱氯化钠	qiang ji xi shu jian lv hua na	100
 三尖杉酯碱	san jian shan zhi jian	100
-放线菌素D	fang xian jun su d	100
+放线菌素D	fang xian jun su D	100
 多柔比星	duo rou bi xing	100
 柔红霉素	rou hong mei su	100
 阿柔比星	a rou bi xing	100
@@ -1066,32 +1067,32 @@ A型肉毒毒素	a xing rou du du su	100
 恩扎卢胺软胶囊	en zha lu an ruan jiao nang	100
 聚乙二醇化人粒细胞刺激因子(聚乙二醇化重组人粒细胞刺激因子)	ju yi er chun hua ren li xi bao ci ji yin zi ju yi er chun hua chong zu ren li xi bao ci ji yin zi	100
 人粒细胞刺激因子(重组人粒细胞刺激因子)	ren li xi bao ci ji yin zi chong zu ren li xi bao ci ji yin zi	100
-重组人粒细胞刺激因子(CHO细胞)	chong zu ren li xi bao ci ji yin zi c h o xi bao	100
+重组人粒细胞刺激因子(CHO细胞)	chong zu ren li xi bao ci ji yin zi C H O xi bao	100
 人粒细胞巨噬细胞刺激因子(重组人粒细胞巨噬细胞刺激因子)	ren li xi bao ju shi xi bao ci ji yin zi chong zu ren li xi bao ju shi xi bao ci ji yin zi	100
-聚乙二醇干扰素α-2a	ju yi er chun gan rao su a er fa er a	100
-聚乙二醇干扰素α-2b	ju yi er chun gan rao su a er fa er b	100
-人干扰素α1b(重组人干扰素α-1b)	ren gan rao su a er fa yi b chong zu ren gan rao su a er fa yi b	100
-人干扰素α2a(重组人干扰素α-2a)	ren gan rao su a er fa er a chong zu ren gan rao su a er fa er a	100
-人干扰素α2b(重组人干扰素α-2b)	ren gan rao su a er fa er b chong zu ren gan rao su a er fa er b	100
-人干扰素α2b[重组人干扰素α-2b(假单胞菌)]	ren gan rao su a er fa er b chong zu ren gan rao su a er fa er b jia dan bao jun	100
+聚乙二醇干扰素α-2a	ju yi er chun gan rao su a er fa er A	100
+聚乙二醇干扰素α-2b	ju yi er chun gan rao su a er fa er B	100
+人干扰素α1b(重组人干扰素α-1b)	ren gan rao su a er fa yi B chong zu ren gan rao su a er fa yi B	100
+人干扰素α2a(重组人干扰素α-2a)	ren gan rao su a er fa er A chong zu ren gan rao su a er fa er A	100
+人干扰素α2b(重组人干扰素α-2b)	ren gan rao su a er fa er B chong zu ren gan rao su a er fa er B	100
+人干扰素α2b[重组人干扰素α-2b(假单胞菌)]	ren gan rao su a er fa er B chong zu ren gan rao su a er fa er B jia dan bao jun	100
 人白介素-11(重组人白介素-11)	ren bai jie su yi yi chong zu ren bai jie su yi yi	100
 重组人白介素-11(Ⅰ)	chong zu ren bai jie su yi yi yi	100
 人白介素-11[重组人白介素-11(酵母)]	ren bai jie su yi yi chong zu ren bai jie su yi yi jiao mu	100
 人白介素-2(重组人白介素-2)	ren bai jie su er chong zu ren bai jie su er	100
 人白介素-2(Ⅰ)[重组人白介素-2(Ⅰ)]	ren bai jie su er yi chong zu ren bai jie su er yi	100
-重组人白介素-2(125Ala)[人白介素-2(125Ala)]	chong zu ren bai jie su er yi er wu a l a ren bai jie su er yi er wu a l a	100
-重组人白介素-2(125Ser)	chong zu ren bai jie su er yi er wu s e r	100
+重组人白介素-2(125Ala)[人白介素-2(125Ala)]	chong zu ren bai jie su er yi er wu A L A ren bai jie su er yi er wu A L A	100
+重组人白介素-2(125Ser)	chong zu ren bai jie su er yi er wu S E R	100
 肌苷	ji gan	100
 氨肽素	an tai su	100
-草分枝杆菌F.U.36	cao fen zhi gan jun f u san liu	100
+草分枝杆菌F.U.36	cao fen zhi gan jun F U san liu	100
 鲨肝醇	sha gan chun	100
-腺嘌呤(维生素B4)	xian piao ling wei sheng su b si	100
+腺嘌呤(维生素B4)	xian piao ling wei sheng su B si	100
 胸腺法新	xiong xian fa xin	100
 吗替麦考酚酯	ma ti mai kao fen zhi	100
 麦考酚钠	mai kao fen na	100
-抗人T细胞兔免疫球蛋白	kang ren t xi bao tu mian yi qiu dan bai	100
+抗人T细胞兔免疫球蛋白	kang ren T xi bao tu mian yi qiu dan bai	100
 兔抗人胸腺细胞免疫球蛋白	tu kang ren xiong xian xi bao mian yi qiu dan bai	100
-抗人T细胞猪免疫球蛋白	kang ren t xi bao zhu mian yi qiu dan bai	100
+抗人T细胞猪免疫球蛋白	kang ren T xi bao zhu mian yi qiu dan bai	100
 阿普米司特片	a pu mi si te pian	100
 重组人Ⅱ型肿瘤坏死因子受体-抗体融合蛋白	chong zu ren er xing zhong liu huai si yin zi shou ti kang ti rong he dan bai	100
 戈利木单抗	ge li mu dan kang	100
@@ -1447,7 +1448,7 @@ A型肉毒毒素	a xing rou du du su	100
 二氧丙嗪	er yang bing qin	100
 右美沙芬	you mei sha fen	100
 复方甘草	fu fang gan cao	100
-缓解感冒症状的复方OTC制剂	huan jie gan mao zheng zhuang de fu fang o t c zhi ji	100
+缓解感冒症状的复方OTC制剂	huan jie gan mao zheng zhuang de fu fang O T C zhi ji	100
 苯海拉明	ben hai la ming	100
 氯苯那敏	lv ben na min	100
 氯雷他定	lv lei ta ding	100
@@ -1509,30 +1510,30 @@ A型肉毒毒素	a xing rou du du su	100
 雷珠单抗注射液	lei zhu dan kang zhu she ye	100
 普罗碘铵	pu luo dian an	100
 羟苯磺酸	qiang ben huang suan	100
-维生素A棕榈酸酯	wei sheng su a zong lv suan zhi	100
+维生素A棕榈酸酯	wei sheng su A zong lv suan zhi	100
 重组牛碱性成纤维细胞生长因子	chong zu niu jian xing cheng xian wei xi bao sheng zhang yin zi	100
 洛美沙星	luo mei sha xing	100
-肠内营养剂(SP)	chang nei ying yang ji s p	100
-肠内营养剂(TP)	chang nei ying yang ji t p	100
-肠内营养剂(TPF)	chang nei ying yang ji t p f	100
-肠内营养剂(TPF-D)	chang nei ying yang ji t p f d	100
-肠内营养剂(TPF-DM)	chang nei ying yang ji t p f d m	100
-肠内营养剂(TPF-FOS)	chang nei ying yang ji t p f f o s	100
-肠内营养剂(TPF-T)	chang nei ying yang ji t p f t	100
-肠内营养剂(TP-HE)	chang nei ying yang ji t p h e	100
-肠内营养剂(TP-MCT)	chang nei ying yang ji t p m c t	100
-肠内营养剂(TPSPA)	chang nei ying yang ji t p s p a	100
-肠内营养剂Ⅱ(TP)	chang nei ying yang ji er t p	100
-肠内营养粉(AA)	chang nei ying yang fen a a	100
+肠内营养剂(SP)	chang nei ying yang ji S P	100
+肠内营养剂(TP)	chang nei ying yang ji T P	100
+肠内营养剂(TPF)	chang nei ying yang ji T P F	100
+肠内营养剂(TPF-D)	chang nei ying yang ji T P F D	100
+肠内营养剂(TPF-DM)	chang nei ying yang ji T P F D M	100
+肠内营养剂(TPF-FOS)	chang nei ying yang ji T P F F O S	100
+肠内营养剂(TPF-T)	chang nei ying yang ji T P F T	100
+肠内营养剂(TP-HE)	chang nei ying yang ji T P H E	100
+肠内营养剂(TP-MCT)	chang nei ying yang ji T P M C T	100
+肠内营养剂(TPSPA)	chang nei ying yang ji T P S P A	100
+肠内营养剂Ⅱ(TP)	chang nei ying yang ji er T P	100
+肠内营养粉(AA)	chang nei ying yang fen A A	100
 短肽型肠内营养剂	duan tai xing chang nei ying yang ji	100
 整蛋白型肠内营养剂	zheng dan bai xing chang nei ying yang ji	100
-肠内营养粉(AA-PA)	chang nei ying yang fen a a p a	100
+肠内营养粉(AA-PA)	chang nei ying yang fen A A P A	100
 多种微量元素	duo zhong wei liang yuan su	100
 多种微量元素Ⅰ	duo zhong wei liang yuan su yi	100
 多种微量元素Ⅱ	duo zhong wei liang yuan su er	100
 多种微量元素注射液(Ⅲ)	duo zhong wei liang yuan su zhu she ye san	100
-辅酶A	fu mei a	100
-辅酶Q10	fu mei q yi ling	100
+辅酶A	fu mei A	100
+辅酶Q10	fu mei Q yi ling	100
 复方α-酮酸	fu fang a er fa tong suan	100
 环磷腺苷	huan lin xian gan	100
 三磷酸腺苷	san lin suan xian gan	100
@@ -1588,15 +1589,15 @@ A型肉毒毒素	a xing rou du du su	100
 钆布醇注射液	ga bu chun zhu she ye	100
 六氟化硫微泡	liu fu hua liu wei pao	100
 双重造影产气	shuang chong zao ying chan qi	100
-锝[99mTc]二巯丁二酸盐	de jiu jiu m t c er qiu ding er suan yan	100
-锝[99mTc]聚合白蛋白	de jiu jiu m t c ju he bai dan bai	100
-锝[99mTc]喷替酸盐	de jiu jiu m t c pen ti suan yan	100
-锝[99mTc]双半胱氨酸	de jiu jiu m t c shuang ban guang an suan	100
-锝[99mTc]亚甲基二膦酸盐	de jiu jiu m t c ya jia ji er lin suan yan	100
-锝[99mTc]依替菲宁	de jiu jiu m t c yi ti fei ning	100
-碘[125I]密封籽源	dian yi er wu i mi feng zi yuan	100
-碘[131I]化钠	dian yi san yi i hua na	100
-氯化锶[89Sr]	lv hua si ba jiu s r	100
+锝[99mTc]二巯丁二酸盐	de jiu jiu M T C er qiu ding er suan yan	100
+锝[99mTc]聚合白蛋白	de jiu jiu M T C ju he bai dan bai	100
+锝[99mTc]喷替酸盐	de jiu jiu M T C pen ti suan yan	100
+锝[99mTc]双半胱氨酸	de jiu jiu M T C shuang ban guang an suan	100
+锝[99mTc]亚甲基二膦酸盐	de jiu jiu M T C ya jia ji er lin suan yan	100
+锝[99mTc]依替菲宁	de jiu jiu M T C yi ti fei ning	100
+碘[125I]密封籽源	dian yi er wu I mi feng zi yuan	100
+碘[131I]化钠	dian yi san yi I hua na	100
+氯化锶[89Sr]	lv hua si ba jiu S R	100
 九味羌活丸(颗粒)	jiu wei qiang huo wan ke li	100
 正柴胡饮颗粒	zheng chai hu yin ke li	100
 小儿清热感冒片	xiao er qing re gan mao pian	100
@@ -1647,7 +1648,7 @@ A型肉毒毒素	a xing rou du du su	100
 桑菊感冒颗粒	sang ju gan mao ke li	100
 双黄连注射液	shuang huang lian zhu she ye	100
 注射用双黄连(冻干)	zhu she yong shuang huang lian dong gan	100
-维C银翘片(颗粒)	wei c yin qiao pian ke li	100
+维C银翘片(颗粒)	wei C yin qiao pian ke li	100
 五粒回春丸	wu li hui chun wan	100
 小儿感冒舒颗粒	xiao er gan mao shu ke li	100
 小儿感冒颗粒	xiao er gan mao ke li	100
@@ -3598,7 +3599,7 @@ A型肉毒毒素	a xing rou du du su	100
 贝米肝素钠注射液	bei mi gan su na zhu she ye	100
 贝前列素钠缓释片	bei qian lie su na huan shi pian	100
 注射用阿替普酶	zhu she yong a ti pu mei	100
-注射用重组人TNK组织型纤溶酶原激活剂	zhu she yong chong zu ren t n k zu zhi xing xian rong mei yuan ji huo ji	100
+注射用重组人TNK组织型纤溶酶原激活剂	zhu she yong chong zu ren T N K zu zhi xing xian rong mei yuan ji huo ji	100
 注射用替奈普酶	zhu she yong ti nai pu mei	100
 注射用甲磺酸萘莫司他	zhu she yong jia huang suan nai mo si ta	100
 重组人血小板生成素注射液	chong zu ren xue xiao ban sheng cheng su zhu she ye	100
@@ -3615,7 +3616,7 @@ A型肉毒毒素	a xing rou du du su	100
 恩那度司他片	en na du si ta pian	100
 培莫沙肽注射液	pei mo sha tai zhu she ye	100
 琥珀酰明胶电解质醋酸钠注射液	hu po xian ming jiao dian jie zhi cu suan na zhu she ye	100
-多种油脂肪乳注射液(C6～24)	duo zhong you zhi fang ru zhu she ye c liu er si	100
+多种油脂肪乳注射液(C6～24)	duo zhong you zhi fang ru zhu she ye C liu er si	100
 中长链脂肪乳/氨基酸(16)/葡萄糖(36%)注射液	zhong chang lian zhi fang ru an ji suan yi liu pu tao tang san liu zhu she ye	100
 结构脂肪乳(20%)/氨基酸(16)/葡萄糖(13%)注射液	jie gou zhi fang ru er ling an ji suan yi liu pu tao tang yi san zhu she ye	100
 小儿多种维生素注射液(13)	xiao er duo zhong wei sheng su zhu she ye yi san	100
@@ -3628,7 +3629,7 @@ A型肉毒毒素	a xing rou du du su	100
 磷/碳酸氢钠血滤置换液	lin tan suan qing na xue lv zhi huan ye	100
 拉那利尤单抗注射液	la na li you dan kang zhu she ye	100
 维立西呱片	wei li xi gu pian	100
-丹参酮ⅡA磺酸钠注射液	dan shen tong er a huang suan na zhu she ye	100
+丹参酮ⅡA磺酸钠注射液	dan shen tong er A huang suan na zhu she ye	100
 玛伐凯泰胶囊	ma fa kai tai jiao nang	100
 非奈利酮片	fei nai li tong pian	100
 依普利酮片	yi pu li tong pian	100
@@ -3676,7 +3677,7 @@ A型肉毒毒素	a xing rou du du su	100
 康替唑胺片	kang ti zuo an pian	100
 醋酸来法莫林注射用浓溶液	cu suan lai fa mo lin zhu she yong nong rong ye	100
 醋酸来法莫林片	cu suan lai fa mo lin pian	100
-注射用两性霉素B胆固醇硫酸酯复合物	zhu she yong liang xing mei su b dan gu chun liu suan zhi fu he wu	100
+注射用两性霉素B胆固醇硫酸酯复合物	zhu she yong liang xing mei su B dan gu chun liu suan zhi fu he wu	100
 硫酸艾沙康唑胶囊	liu suan ai sha kang zuo jiao nang	100
 奥特康唑胶囊	ao te kang zuo jiao nang	100
 对氨基水杨酸肠溶颗粒	dui an ji shui yang suan chang rong ke li	100
@@ -3786,7 +3787,7 @@ A型肉毒毒素	a xing rou du du su	100
 注射用瑞康曲妥珠单抗	zhu she yong rui kang qu tuo zhu dan kang	100
 西妥昔单抗注射液	xi tuo xi dan kang zhu she ye	100
 西妥昔单抗β注射液	xi tuo xi dan kang bei ta zhu she ye	100
-西妥昔单抗N01注射液	xi tuo xi dan kang n ling yi zhu she ye	100
+西妥昔单抗N01注射液	xi tuo xi dan kang N ling yi zhu she ye	100
 替雷利珠单抗注射液	ti lei li zhu dan kang zhu she ye	100
 特瑞普利单抗注射液	te rui pu li dan kang zhu she ye	100
 信迪利单抗注射液	xin di li dan kang zhu she ye	100
@@ -3861,7 +3862,7 @@ A型肉毒毒素	a xing rou du du su	100
 注射用贝利尤单抗	zhu she yong bei li you dan kang	100
 伊奈利珠单抗注射液	yi nai li zhu dan kang zhu she ye	100
 注射用维得利珠单抗	zhu she yong wei de li zhu dan kang	100
-替妥尤单抗N01注射液	ti tuo you dan kang n ling yi zhu she ye	100
+替妥尤单抗N01注射液	ti tuo you dan kang N ling yi zhu she ye	100
 奥瑞利珠单抗注射液	ao rui li zhu dan kang zhu she ye	100
 依库珠单抗注射液	yi ku zhu dan kang zhu she ye	100
 盐酸伊普可泮胶囊	yan suan yi pu ke pan jiao nang	100
@@ -3891,9 +3892,9 @@ A型肉毒毒素	a xing rou du du su	100
 氨磺必利口崩片	an huang bi li kou beng pian	100
 注射用利培酮微球(Ⅱ)	zhu she yong li pei tong wei qiu er	100
 氘丁苯那嗪片	dao ding ben na qin pian	100
-棕榈帕利哌酮酯注射液(3M)	zong lv pa li pai tong zhi zhu she ye san m	100
+棕榈帕利哌酮酯注射液(3M)	zong lv pa li pai tong zhi zhu she ye san M	100
 注射用阿立哌唑	zhu she yong a li pai zuo	100
-棕榈帕利哌酮酯注射液(6M)	zong lv pa li pai tong zhi zhu she ye liu m	100
+棕榈帕利哌酮酯注射液(6M)	zong lv pa li pai tong zhi zhu she ye liu M	100
 棕榈酸帕利哌酮注射液(Ⅱ)	zong lv suan pa li pai tong zhu she ye er	100
 注射用阿立哌唑微球	zhu she yong a li pai zuo wei qiu	100
 注射用甲苯磺酸瑞马唑仑	zhu she yong jia ben huang suan rui ma zuo lun	100
@@ -3942,18 +3943,18 @@ A型肉毒毒素	a xing rou du du su	100
 环孢素滴眼液(Ⅱ)	huan bao su di yan ye er	100
 复方电解质眼内冲洗液	fu fang dian jie zhi yan nei chong xi ye	100
 全氟己基辛烷滴眼液	quan fu ji ji xin wan di yan ye	100
-肠内营养乳剂(SP)	chang nei ying yang ru ji s p	100
+肠内营养乳剂(SP)	chang nei ying yang ru ji S P	100
 地拉罗司颗粒	di la luo si ke li	100
 去铁酮片	qu tie tong pian	100
 环硅酸锆钠散	huan gui suan gao na san	100
 蔗糖羟基氧化铁咀嚼片	zhe tang qiang ji yang hua tie ju jue pian	100
 注射用盐酸曲拉西利	zhu she yong yan suan qu la xi li	100
 盐酸纳呋拉啡口崩片	yan suan na fu la fei kou beng pian	100
-重组结核杆菌融合蛋白(EC)	chong zu jie he gan jun rong he dan bai e c	100
+重组结核杆菌融合蛋白(EC)	chong zu jie he gan jun rong he dan bai E C	100
 注射用全氟丙烷人血白蛋白微球	zhu she yong quan fu bing wan ren xue bai dan bai wei qiu	100
 注射用全氟丁烷微球	zhu she yong quan fu ding wan wei qiu	100
-治疗用碘[131I]化钠胶囊	zhi liao yong dian yi san yi i hua na jiao nang	100
-锝[99mTc]替曲膦注射液	de jiu jiu m t c ti qu lin zhu she ye	100
+治疗用碘[131I]化钠胶囊	zhi liao yong dian yi san yi I hua na jiao nang	100
+锝[99mTc]替曲膦注射液	de jiu jiu M T C ti qu lin zhu she ye	100
 牛黄清感胶囊	niu huang qing gan jiao nang	100
 银翘清热片	yin qiao qing re pian	100
 小儿豉翘清热糖浆	xiao er shi qiao qing re tang jiang	100

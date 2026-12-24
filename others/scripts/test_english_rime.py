@@ -11,6 +11,23 @@ from pathlib import Path
 from test_prediction_rime import Probe, SCHEMAS, stage
 
 
+def check_initials(probe, schema):
+    """Catch complete Latin syllables suppressing Chinese initials on a cold start."""
+    result = {}
+    for code in "abcdefghijklmnopqrstuvwxyz":
+        probe.send("clear:")
+        state = probe.send("keys:" + code)
+        candidates = state["candidates"]
+        result[code] = candidates
+        if schema == "lince" and code == "v":
+            continue  # Full pinyin reserves v for symbols.
+        assert candidates and "\u3400" <= candidates[0][0] <= "\u9fff", (schema, code, state)
+        if code == "l":
+            assert {"来", "了"}.issubset(candidates), (schema, state)
+    probe.send("clear:")
+    return result
+
+
 def lookup(probe, code, expected):
     probe.send("clear:")
     state = probe.send("keys:" + code)
@@ -52,13 +69,15 @@ def main():
     (user / "default.custom.yaml").write_text("patch:\n  schema_list:\n" +
         "".join(f"    - schema: {schema}\n" for schema in schemas), encoding="utf-8")
     transcript = []
-    report = {"schemas": {}, "english_cache_reused": False}
+    report = {"schemas": {}, "initials": {}, "english_cache_reused": False}
     probe = Probe(args, user, "none", transcript)
     try:
         for schema in schemas:
             assert probe.send("schema:" + schema)["ok"], schema
             for option in ("ascii_mode", "emoji", "traditionalization"):
                 probe.send(f"option:{option}:0")
+            if schema in SCHEMAS:
+                report["initials"][schema] = check_initials(probe, schema)
             samples = [("hello", "hello"), ("world", "world"), ("rime", "rime"),
                        ("rime", "rime-ice"), ("rime", "rime-lince"),
                        ("rimelince", "rime-lince"),
@@ -71,6 +90,15 @@ def main():
                        ("obsstudio", "OBS Studio"), ("iphone", "iPhone")]
             if schema in SCHEMAS:
                 samples.append((SCHEMAS[schema], "你好"))
+                # Exact mixed codes must remain usable after fixing short prefixes.
+                samples.extend([
+                    ("lanbuff" if schema == "lince" else "ljbuff", "蓝Buff"),
+                    ("laobaby" if schema == "lince" else
+                     "lkbaby" if schema == "double_pinyin" else "lcbaby", "老Baby"),
+                    ("lambdayansuan" if schema == "lince" else "lambdayjsr", "lambda演算"),
+                    ("weishengsuByi" if schema == "lince" else
+                     "wzugsuByi" if schema == "double_pinyin" else "wwugsuByi", "维生素B1"),
+                ])
             report["schemas"][schema] = [lookup(probe, code, word) for code, word in samples]
             # These overlapping supplemental entries intentionally have weights 2/1.
             # Main-dictionary weight 100 must not override their established order.
