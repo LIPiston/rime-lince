@@ -311,6 +311,12 @@ download_model() {
     n|N|no|NO|No) correction=false ;;
     *) fail '无效的纠错选项。' ;;
   esac
+  contextual=$(prompt '是否启用上下文搭配建议（contextual_suggestions，依赖前端在切框/密码框时销毁会话以防历史串台）？[Y/n]: ' Y) || fail '未读取到上下文建议选项。'
+  case "$contextual" in
+    y|Y|yes|YES|Yes) contextual=true ;;
+    n|N|no|NO|No) contextual=false ;;
+    *) fail '无效的上下文建议选项。' ;;
+  esac
   printf '将下载%s，并备份、重新生成 %s.custom.yaml。\n' "$MODEL_NAME" "$schema"
   prepare_work
   check_target "$MODEL_FILENAME"
@@ -333,7 +339,7 @@ download_model() {
     if [ -n "$MODEL_GPL_URL" ]; then printf '\n\n'; cat "$WORK/gpl.txt"; fi
   } > "$WORK/model.LICENSE.txt"
   {
-    printf '# encoding: utf-8\n# 由 others/scripts/helper.sh 生成；原配置保存在 .rime-lince-backups/。\npatch:\n'
+    printf '# encoding: utf-8\n# 由 others/scripts/helper.sh 生成；原配置保存在 .rime-lince-backups/。\n# 回退：将 translator/contextual_suggestions 改为 false 并重新部署，或从备份恢复。\npatch:\n'
     if [ "$correction" = true ]; then printf '  "translator/enable_correction": true\n'; fi
     cat <<YAML
   grammar:
@@ -344,7 +350,7 @@ download_model() {
     non_collocation_penalty: -6
     weak_collocation_penalty: -100
     rear_penalty: -20
-  translator/contextual_suggestions: false
+  translator/contextual_suggestions: $contextual
   translator/max_homophones: 8
   translator/max_homographs: 8
 YAML
@@ -357,6 +363,9 @@ YAML
   mv -f "$WORK/model.gram" "$RIME_DIR/$MODEL_FILENAME"
   mv -f "$WORK/model.custom.yaml" "$RIME_DIR/$schema.custom.yaml"
   printf '模型与配置已写入 %s，请重新部署 Rime。\n' "$RIME_DIR"
+  if [ "$contextual" = true ]; then
+    printf '提示：已启用 contextual_suggestions；clear_composition()/Escape 不会清空 commit_history，跨输入框/密码框隔离依赖前端销毁或重置会话。回退可将其改为 false 后重新部署，或从 %s 恢复原配置。\n' "$BACKUP"
+  fi
   cleanup
   WORK=''
 }

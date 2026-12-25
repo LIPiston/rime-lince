@@ -205,7 +205,10 @@ Invoke-WebRequest https://raw.githubusercontent.com/LIPiston/rime-lince/main/oth
 
 [长句模型评估与验证](Language-Models-Evaluation.md)记录了 Qwen、华宇两版和万象的本地对比，以及自行蒸馏收益尚未验证的边界；测试样本来自 Qwen 模型上游，结果不代表独立通用排名。
 
-然后选择 GitHub 官方源或镜像加速源（默认官方源），再选择是否启用拼音纠错。helper 校验固定 SHA-256，并在模型旁写入 `<模型文件名>.LICENSE.txt`，包含来源、校验值及许可全文；华宇两版另附 LGPL 引用的 GPL 全文。镜像选项用于 GitHub 文件，补充的 GPL 全文从 GNU 网站取得。Shell 版校验需 `sha256sum` 或 `shasum`。模型或许可下载、校验失败时不替换已有模型与补丁。
+然后选择 GitHub 官方源或镜像加速源（默认官方源），选择是否启用拼音纠错（默认关闭），以及是否启用上下文搭配建议（`translator/contextual_suggestions`，Qwen 与华宇默认均开启）。helper 校验固定 SHA-256，并在模型旁写入 `<模型文件名>.LICENSE.txt`，包含来源、校验值及许可全文；华宇两版另附 LGPL 引用的 GPL 全文。镜像选项用于 GitHub 文件，补充的 GPL 全文从 GNU 网站取得。Shell 版校验需 `sha256sum` 或 `shasum`。模型或许可下载、校验失败时不替换已有模型与补丁。
+
+> [!NOTE]
+> `clear_composition()` 与 `Escape` 不会清空 librime 的 `commit_history`；启用 `contextual_suggestions` 后，跨输入框和密码框的隔离依赖前端在失焦、切框或进入密码框时销毁或重置会话。若需关闭或回退，可将 `<方案名>.custom.yaml` 中的 `translator/contextual_suggestions` 改为 `false` 并重新部署，或从 `.rime-lince-backups/` 恢复原补丁。
 
 helper 会将已有的 `<方案名>.custom.yaml`、所选同名模型及其许可附件备份到 `.rime-lince-backups/`，再重新生成语言模型补丁；原补丁不会自动合并，请按需从备份中合并其他自定义设置。选择其他模型只切换补丁引用，已下载的其他版本仍保留。完成后重新部署 Rime。三种模型沿用猞猁 helper 现有的语法参数；默认推荐不代表移植了上游完整方案或复现其评测成绩。再分发模型时请一并保留许可附件，并核对[完整来源与许可边界](licenses/Language-Models-NOTICE.md)。
 

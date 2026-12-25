@@ -295,6 +295,10 @@ function Download-Model {
     $correction = Read-Host "是否启用拼音纠错（ign → ing，Fcitx5-Android 建议开启）？[y/N]"
     if ([string]::IsNullOrWhiteSpace($correction)) { $correction = "N" }
     if ($correction -notmatch '^(y|yes|n|no)$') { throw "无效的纠错选项。" }
+    $contextual = Read-Host "是否启用上下文搭配建议（contextual_suggestions，依赖前端在切框/密码框时销毁会话以防历史串台）？[Y/n]"
+    if ([string]::IsNullOrWhiteSpace($contextual)) { $contextual = "Y" }
+    if ($contextual -notmatch '^(y|yes|n|no)$') { throw "无效的上下文建议选项。" }
+    $contextualValue = if ($contextual -match '^(y|yes)$') { "true" } else { "false" }
     Write-Host "将下载$($model.Name)，并备份、重新生成 $targetSchema.custom.yaml。"
     $work = New-WorkDirectory
     try {
@@ -321,12 +325,17 @@ function Download-Model {
         $newLicense = Join-Path $work "model.LICENSE.txt"
         [IO.File]::WriteAllText($newLicense, $licenseText, $Utf8NoBom)
         $language = [IO.Path]::GetFileNameWithoutExtension($model.Filename)
-        $lines = @("# encoding: utf-8", "# 由 others/scripts/helper.ps1 生成；原配置保存在 .rime-lince-backups/。", "patch:")
+        $lines = @(
+            "# encoding: utf-8",
+            "# 由 others/scripts/helper.ps1 生成；原配置保存在 .rime-lince-backups/。",
+            "# 回退：将 translator/contextual_suggestions 改为 false 并重新部署，或从备份恢复。",
+            "patch:"
+        )
         if ($correction -match '^(y|yes)$') { $lines += '  "translator/enable_correction": true' }
         $lines += @(
             "  grammar:", "    language: $language", "    collocation_max_length: 6", "    collocation_min_length: 3",
             "    collocation_penalty: -14", "    non_collocation_penalty: -6", "    weak_collocation_penalty: -100",
-            "    rear_penalty: -20", "  translator/contextual_suggestions: false", "  translator/max_homophones: 8", "  translator/max_homographs: 8"
+            "    rear_penalty: -20", "  translator/contextual_suggestions: $contextualValue", "  translator/max_homophones: 8", "  translator/max_homographs: 8"
         )
         $custom = Join-Path $RimeDir "$targetSchema.custom.yaml"
         $modelPath = Join-Path $RimeDir $model.Filename
@@ -340,6 +349,9 @@ function Download-Model {
         Move-Item -LiteralPath $download -Destination $modelPath -Force
         Move-Item -LiteralPath $newCustom -Destination $custom -Force
         Write-Host "模型与配置已写入 $RimeDir，请重新部署 Rime。"
+        if ($contextualValue -eq "true") {
+            Write-Host "提示：已启用 contextual_suggestions；clear_composition()/Escape 不会清空 commit_history，跨输入框/密码框隔离依赖前端销毁或重置会话。回退可将其改为 false 后重新部署，或从 $backup 恢复原配置。"
+        }
     }
     finally { Remove-Item -LiteralPath $work -Recurse -Force -ErrorAction SilentlyContinue }
 }
