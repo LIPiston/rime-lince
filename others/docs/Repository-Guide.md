@@ -73,7 +73,7 @@ CPD 每次下载完整的 Fcitx 上游词库，使用 `libime_pinyindict` 解码
 ## 输入方案与配置
 
 - `*.schema.yaml`：输入方案，定义拼写规则、翻译器、过滤器和词库引用。
-- 默认维护全拼、自然码双拼、小鹤双拼、首道双拼和九键方案。首道通过 `__include` 复用自然码功能配置，保留 `double_pinyin.schema.yaml`；`melt_eng_shoudao.schema.yaml` 和 `radical_pinyin_shoudao.schema.yaml` 是自动加载的依赖，为首道单独编译 prism，不列入主方案菜单。微软、智能 ABC、搜狗、紫光和拼音加加双拼以及各自的中英混输码表已移除，不再维护；上游同步也会保留这些码表的删除。
+- 默认维护全拼、自然码双拼、小鹤双拼、首道双拼和九键方案。三种双拼各自维护完整的开关、引擎、翻译器和拼写等配置，不继承其他中文主方案；`melt_eng_shoudao.schema.yaml` 和 `radical_pinyin_shoudao.schema.yaml` 是自动加载的依赖，为首道单独编译 prism，不列入主方案菜单。微软、智能 ABC、搜狗、紫光和拼音加加双拼以及各自的中英混输码表已移除，不再维护；上游同步也会保留这些码表的删除。
 - `*.dict.yaml`：方案引用的主词典文件，通常在文件头列出词库源文件。格式遵循仓库既有写法，与标准 YAML 略有不同。
 - `default.yaml`：全局默认设置，包括启用方案和通用行为。
 - `weasel.yaml`：小狼毫配置。
@@ -106,7 +106,7 @@ CPD 每次下载完整的 Fcitx 上游词库，使用 `libime_pinyindict` 解码
 
 英语词库和单字母中文候选的真实 Rime 回归入口为 `others/scripts/test_english_rime.py`；先编译通用 `others/scripts/rime_probe.cc`，再按[英语词库验证说明](English-Dictionary.md#验证)在新的隔离用户目录部署运行。长句模型的加载、质量和设备验证要求见[长句模型验证要求](Prediction-Validation.md)。
 
-首道音节、预编辑、英文派生、混输、拆字、辅码及功能入口可运行 `python3 -B others/scripts/test_shoudao_rime.py --work /path/to/new-test --native /path/to/native-tools --lua /path/to/librime-lua.so`；`--cache-user` 可复用隔离目录的编译词典。该入口同样只操作新建的测试用户目录。
+首道音节、预编辑、英文派生、混输、拆字、辅码及功能入口可运行 `python3 -B others/scripts/test_shoudao_rime.py --work /path/to/new-test --native /path/to/native-tools --lua /path/to/librime-lua.so`；`--cache-user` 可复用隔离目录的编译词典。该入口只操作新建的测试用户目录，仅保留首道及其英文／拆字依赖，并使用不含其他中文主方案的隔离共享目录，验证首道可以独立部署。
 
 ## 相关主题
 

@@ -3,6 +3,7 @@
 import argparse
 import json
 from pathlib import Path
+import shutil
 
 from build_shoudao_mixed import ROOT, encode
 from rime_test_helpers import Probe, stage
@@ -21,6 +22,18 @@ def main():
     args.work.mkdir(parents=True, exist_ok=False)
     user = args.work / "user"
     stage(user, args.cache_user)
+    # 只保留首道及其英文／拆字依赖，防止再次依赖自然码或其他中文主方案。
+    schemas = {"double_pinyin_shoudao", "melt_eng_shoudao", "melt_eng",
+               "radical_pinyin_shoudao", "radical_pinyin"}
+    for source in user.glob("*.schema.yaml"):
+        if source.name.removesuffix(".schema.yaml") not in schemas:
+            source.unlink()
+    (user / "default.custom.yaml").write_text(
+        "patch:\n  schema_list:\n    - schema: double_pinyin_shoudao\n", encoding="utf-8")
+    # 共享目录也去除方案和编译产物，避免已安装的配置掩盖缺失依赖。
+    shared = args.work / "shared"
+    shutil.copytree(args.shared, shared, ignore=shutil.ignore_patterns("*.schema.yaml", "build"))
+    args.shared = shared
     transcript = []
     report = {"syllables": {}, "samples": []}
     probe = Probe(args, user, transcript)
@@ -64,7 +77,7 @@ def main():
             state = probe.send("keys:" + code)
             assert state["candidates"], (code, state)
             report["samples"].append({"input": code, "candidates": state["candidates"]})
-        # 菜单的分隔项和直接翻页绑定继承原方案；实际候选翻页也必须能工作。
+        # 独立配置保留直接翻页绑定；实际候选翻页也必须能工作。
         probe.send("clear:")
         first = probe.send("keys:ei")
         second = probe.send("key:61 0")  # =

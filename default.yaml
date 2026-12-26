@@ -9,7 +9,7 @@ config_version: '2026-12-26'
 
 # 方案列表
 schema_list:
-  # 可以直接删除或注释不需要的方案；首道复用自然码配置，请保留 double_pinyin.schema.yaml
+  # 可以直接删除或注释不需要的方案；自然码、小鹤和首道各自独立维护
   # 九键复用全拼配置，请保留 lince.schema.yaml
   - schema: lince             # 猞猁拼音（全拼）
   - schema: t9                     # 中文九键（仓输入法、元书输入法）

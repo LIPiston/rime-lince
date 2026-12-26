@@ -121,7 +121,7 @@ patch:
 
 ## 首道双拼
 
-方案 ID 为 `double_pinyin_shoudao`。键位参考 [amzxyz/rime-wanxiang](https://github.com/amzxyz/rime-wanxiang/blob/95cb5af0583c52dc7df2569395561b519c0c4020/wanxiang_algebra.yaml)，使用猞猁拼音现有词库、用户词库和功能。普通单字／词组按下表输入，未列出的单字母声母和 `a/e/i/o/u/v` 韵母保持原键；`zh/ch/sh` 分别为 `v/i/e`。
+方案 ID 为 `double_pinyin_shoudao`，完整配置独立维护，不继承其他中文主方案。键位参考 [amzxyz/rime-wanxiang](https://github.com/amzxyz/rime-wanxiang/blob/95cb5af0583c52dc7df2569395561b519c0c4020/wanxiang_algebra.yaml)，使用猞猁拼音现有词库、用户词库和功能。普通单字／词组按下表输入，未列出的单字母声母和 `a/e/i/o/u/v` 韵母保持原键；`zh/ch/sh` 分别为 `v/i/e`。
 
 | 韵母 | 键 | 韵母 | 键 | 韵母 | 键 |
 | --- | --- | --- | --- | --- | --- |

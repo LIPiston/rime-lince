@@ -61,7 +61,7 @@
 
 安装完整配置并重新部署后，在方案选单中选择「首道双拼」。若个人 `default.custom.yaml` 覆盖了方案列表，在 `patch/schema_list` 中添加 `- schema: double_pinyin_shoudao` 后重新部署。首道共用 `lince.userdb`，无需迁移学习数据；自定义短语仍使用 `custom_phrase_double.txt`。
 
-首道方案复用自然码的功能配置，请保留 `double_pinyin.schema.yaml`；同时需要 `melt_eng_shoudao.schema.yaml`、`radical_pinyin_shoudao.schema.yaml` 及它们继承的英文／拆字基础方案。完整安装配方已包含这些文件。英文数字符号派生、混输和拆字自动使用首道键位，无需修改其他方案的全局补丁。键位、零声母和示例见[功能说明](Feature-Reference.md#首道双拼)。
+首道与小鹤、自然码一样独立维护完整配置，安装时无需保留其他中文主方案文件。首道需要共用词库、默认设置、Lua 和 OpenCC 等资源，以及 `melt_eng_shoudao.schema.yaml`、`radical_pinyin_shoudao.schema.yaml` 及它们继承的英文／拆字基础方案。完整安装配方已包含这些文件。英文数字符号派生、混输和拆字自动使用首道键位，无需修改其他方案的全局补丁。键位、零声母和示例见[功能说明](Feature-Reference.md#首道双拼)。
 
 ### 迁移用户词库和同步数据
 
