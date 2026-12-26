@@ -89,7 +89,7 @@ CPD 每次下载完整的 Fcitx 上游词库，使用 `libime_pinyindict` 解码
 - `others/scripts/rime_test_helpers.py` 与 `rime_probe.cc`：共享的隔离 Rime 部署 helper 和 C API 测试驱动，使用当前方案与词库，不操作日常用户目录。
 - `radical_pinyin.*.yaml` 和 `lua/search.lua`：与 [部件拆字方案上游](https://github.com/mirtlecn/rime-radical-pinyin) 关联。改动前先核对上游实现，并检查猞猁拼音所需的兼容适配。
 - [others/scripts/helper.sh](../scripts/helper.sh)、[helper.ps1](../scripts/helper.ps1)：安装、更新配置，下载语言模型和查看版本。
-- `packaging/arch/PKGBUILD`：构建安装到 `/usr/share/rime-data` 的 Arch Linux 数据包；正式版本发布时由 Release 工作流构建 `.pkg.tar.zst`。
+- `packaging/arch/PKGBUILD`：构建安装到 `/usr/share/rime-data` 的 Arch Linux 数据包；每周、手动 nightly 和正式版本标签发布均构建 `.pkg.tar.zst`，CI 按本次提交固定源码。nightly 包版本包含构建日期、运行编号和提交短 SHA；新附件全部上传成功后，清理 nightly 中本次未生成的旧附件。
 
 ## 本地验证
 

@@ -14,6 +14,9 @@ jobs:
     if: github.repository == 'LIPiston/rime-lince' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/'))
     permissions:
       contents: write
+    concurrency:
+      group: release-${{ github.ref }}
+      cancel-in-progress: false
 
     steps:
       - name: Checkout
@@ -42,10 +45,14 @@ jobs:
           cp README.md dist/README.md
 
       - name: Build Arch package
-        if: startsWith(github.ref, 'refs/tags/')
         run: |
-          sed -i "s/^pkgver=.*/pkgver=${GITHUB_REF_NAME}/" packaging/arch/PKGBUILD
-          docker run --rm -e PKGDEST=/work/dist -v "$PWD:/work" -w /work archlinux:base-devel bash -euxo pipefail -c '
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            pkgver=$GITHUB_REF_NAME
+          else
+            pkgver="$(TZ=Asia/Shanghai date +%Y.%m.%d).r${GITHUB_RUN_NUMBER}.g${GITHUB_SHA:0:7}"
+          fi
+          sed -i "s/^pkgver=.*/pkgver=${pkgver}/" packaging/arch/PKGBUILD
+          docker run --rm -e PKGDEST=/work/dist -e RIME_LINCE_REVISION="$GITHUB_SHA" -v "$PWD:/work" -w /work archlinux:base-devel bash -euxo pipefail -c '
             pacman -Syu --noconfirm
             useradd -m builder
             chown -R builder:builder /work
@@ -59,6 +66,7 @@ jobs:
           echo "time=$(date +'%Y-%m-%d %H:%M:%S UTC+8')" >> $GITHUB_OUTPUT
 
       - name: Create or update nightly release
+        id: nightly
         if: github.ref == 'refs/heads/main'
         uses: "softprops/action-gh-release@v2"
         with:
@@ -74,6 +82,7 @@ jobs:
             - `en_dicts.zip`：英文词库
             - `opencc.zip`：opencc 词库（emoji 等）
             - `all_dicts.zip`：以上四个词库的整合
+            - `rime-lince-data-*.pkg.tar.zst`：Arch Linux 数据包，包含本次构建提交的配置和词库
             - `LICENSE.txt`：猞猁拼音主体的 GPL-3.0-only 许可
 
             方案包和词库包均附有 `others/docs/Credits.md` 和许可及使用条件正文。部分词库限非商业性使用，农历数据库采用的香港天文台网站资料商用须事先取得书面授权，详见[致谢与许可](https://github.com/LIPiston/rime-lince/blob/${{ github.sha }}/others/docs/Credits.md)。
@@ -81,8 +90,25 @@ jobs:
           tag_name: nightly
           name: "nightly build"
           make_latest: true
+          fail_on_unmatched_files: true
           files: |
-            dist/*
+            dist/*.zip
+            dist/*.pkg.tar.zst
+            dist/LICENSE.txt
+            dist/README.md
+
+      - name: Remove outdated nightly assets
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_ID: ${{ steps.nightly.outputs.id }}
+        run: |
+          assets=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/releases/${RELEASE_ID}/assets" --jq '.[].name')
+          while IFS= read -r asset; do
+            if [[ -n "$asset" && ! -f "dist/$asset" ]]; then
+              gh release delete-asset nightly "$asset" --repo "$GITHUB_REPOSITORY" --yes
+            fi
+          done <<< "$assets"
 
       - name: Create stable release
         if: startsWith(github.ref, 'refs/tags/')
@@ -90,5 +116,9 @@ jobs:
         with:
           draft: true
           make_latest: true
+          fail_on_unmatched_files: true
           files: |
-            dist/*
+            dist/*.zip
+            dist/*.pkg.tar.zst
+            dist/LICENSE.txt
+            dist/README.md

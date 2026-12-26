@@ -19,11 +19,13 @@ conflicts=(
   'rime-terra-pinyin'
   'rime-ice-data'
 )
-source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
+# CI 固定到本次 checkout 的提交；独立构建默认使用对应的正式版本标签。
+_revision=${RIME_LINCE_REVISION:-${pkgver}}
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/${_revision}.tar.gz")
 sha256sums=('SKIP')
 
 package() {
-  local datadir="${srcdir}/rime-lince-${pkgver}"
+  local datadir="${srcdir}/rime-lince-${_revision}"
 
   install -dm755 "${pkgdir}/usr/share/rime-data"
   install -dm755 "${pkgdir}/usr/share/licenses/${pkgname}"
