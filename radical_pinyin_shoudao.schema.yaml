@@ -1,0 +1,19 @@
+# Rime schema
+# 首道专用拆字 prism，不改变其他方案共用的拆字输入规则。
+__include: radical_pinyin.schema.yaml:/
+
+schema:
+  schema_id: radical_pinyin_shoudao
+  name: 部件拆字 | 首道双拼
+  version: "1"
+  language: zh
+  author: LIPiston, Mirtle, amzxyz
+  description: 首道双拼的部件拆字与辅码，继承 radical_pinyin 词库。
+
+speller:
+  algebra:
+    __include: radical_pinyin.schema.yaml:/algebra_double_pinyin_shoudao
+
+translator:
+  dictionary: radical_pinyin
+  prism: radical_pinyin_shoudao

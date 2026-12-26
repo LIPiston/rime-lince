@@ -38,7 +38,7 @@
 
 `lince.dict.yaml` 是主词典引用清单，列出 Rime 加载的 `cn_dicts/` 词库，并包含少量字母、数字等条目。各词库的来源链接见[致谢与许可](Credits.md)，自动更新方式见 [Update-dicts 工作流](../../.github/workflows/Update-dicts.yml)；猞猁拼音的本地功能改动不应顺带改写这些数据。
 
-医保词库中名称里的拉丁字母统一使用大写字母编码，例如「维生素B1」为 `wei sheng su B yi`，沿用主词典的大写字母造词。不要把这些字母写成独立的小写音节：如 `l`、`b` 会被 Rime 视为完整音节，压过同键的中文简拼，使「来、了」等候选消失。两套双拼与全拼一样排除无韵母的 `m/n` 音节，让单键输入继续补全中文；双拼仍未启用多音节首字母简拼。
+医保词库中名称里的拉丁字母统一使用大写字母编码，例如「维生素B1」为 `wei sheng su B yi`，沿用主词典的大写字母造词。不要把这些字母写成独立的小写音节：如 `l`、`b` 会被 Rime 视为完整音节，压过同键的中文简拼，使「来、了」等候选消失。三套双拼与全拼一样排除无韵母的 `m/n` 音节，让单键输入继续补全中文；双拼仍未启用多音节首字母简拼。
 
 ### 词库自动更新
 
@@ -62,7 +62,8 @@ CPD 每次下载完整的 Fcitx 上游词库，使用 `libime_pinyindict` 解码
 - `en_dicts/scowl.dict.yaml`：固定 SCOWL/ESDB size 35、美式 A、变体级别 1、去重音的完整导出，共 43,735 个词形，统一权重 100；由本仓库显式重建，不再跟随 rime-ice 成品覆盖。来源和复现见[英语主词库](English-Dictionary.md)。
 - `en_dicts/en_ext.dict.yaml`：扩展英文词库，收录网络用语、产品名称、特别缩写和标准名称等。
 - `en_dicts/software.dict.yaml`：软件、开发工具和实用程序名称。
-- `en_dicts/cn_en*.txt`：全拼和各双拼直接使用的中英混合词库，跟随 rime-ice 上游同步。
+- `en_dicts/cn_en.txt`、`cn_en_double_pinyin.txt`、`cn_en_flypy.txt`：全拼、自然码、小鹤直接使用的中英混合词库，跟随 rime-ice 上游同步。
+- `en_dicts/cn_en_shoudao.txt`：首道混输表，由 `python3 -B others/scripts/build_shoudao_mixed.py` 从前述全拼／自然码成品表对齐派生；单字读音仅供确定音节边界，不重新注音，不增删或重排词条，不调整大小写或权重。`--check` 只核对产物；对齐失败时停止并人工核对上游成品。自动同步涉及源表或 `8105` 时同步重新派生，失败则取消整轮合并。
 - `melt_eng.dict.yaml`：英文方案主词典引用清单，按 software、en_ext、scowl 顺序挂载，保留补充词库带权重记录的优先级。
 
 ### OpenCC 映射
@@ -72,7 +73,7 @@ CPD 每次下载完整的 Fcitx 上游词库，使用 `libime_pinyindict` 解码
 ## 输入方案与配置
 
 - `*.schema.yaml`：输入方案，定义拼写规则、翻译器、过滤器和词库引用。
-- 默认维护全拼、自然码双拼、小鹤双拼和九键方案。微软、智能 ABC、搜狗、紫光和拼音加加双拼以及各自的中英混输码表已移除，不再维护；上游同步也会保留这些码表的删除。
+- 默认维护全拼、自然码双拼、小鹤双拼、首道双拼和九键方案。首道通过 `__include` 复用自然码功能配置，保留 `double_pinyin.schema.yaml`；`melt_eng_shoudao.schema.yaml` 和 `radical_pinyin_shoudao.schema.yaml` 是自动加载的依赖，为首道单独编译 prism，不列入主方案菜单。微软、智能 ABC、搜狗、紫光和拼音加加双拼以及各自的中英混输码表已移除，不再维护；上游同步也会保留这些码表的删除。
 - `*.dict.yaml`：方案引用的主词典文件，通常在文件头列出词库源文件。格式遵循仓库既有写法，与标准 YAML 略有不同。
 - `default.yaml`：全局默认设置，包括启用方案和通用行为。
 - `weasel.yaml`：小狼毫配置。
@@ -104,6 +105,8 @@ CPD 每次下载完整的 Fcitx 上游词库，使用 `libime_pinyindict` 解码
 上游同步脚本的历史保留、文件规则、失败取消和仅记录祖先关系的合并验证可运行 `python3 -B others/scripts/test_sync_upstream.py`。测试使用临时 Git 仓库，不访问或推送远端。
 
 英语词库和单字母中文候选的真实 Rime 回归入口为 `others/scripts/test_english_rime.py`；先编译通用 `others/scripts/rime_probe.cc`，再按[英语词库验证说明](English-Dictionary.md#验证)在新的隔离用户目录部署运行。长句模型的加载、质量和设备验证要求见[长句模型验证要求](Prediction-Validation.md)。
+
+首道音节、预编辑、英文派生、混输、拆字、辅码及功能入口可运行 `python3 -B others/scripts/test_shoudao_rime.py --work /path/to/new-test --native /path/to/native-tools --lua /path/to/librime-lua.so`；`--cache-user` 可复用隔离目录的编译词典。该入口同样只操作新建的测试用户目录。
 
 ## 相关主题
 

@@ -1,6 +1,6 @@
 # 功能输入与快捷键速查
 
-本文按当前仓库的方案配置、Lua 脚本和符号表整理。主要适用于「猞猁拼音」全拼和仓库维护的小鹤、自然码两种双拼。[九键](#九键与其他版本)另有说明。个人补丁可能改变触发词或快捷键，以实际部署的配置为准。
+本文按当前仓库的方案配置、Lua 脚本和符号表整理。主要适用于「猞猁拼音」全拼和仓库维护的小鹤、自然码、首道三种双拼。[九键](#九键与其他版本)另有说明。个人补丁可能改变触发词或快捷键，以实际部署的配置为准。
 
 [文档中心](README.md) | [项目 README](../../README.md) | [安装指南](Installation.md) | [仓库文件说明](Repository-Guide.md) | [上游更新与适配](Upstream-Integration.md)
 
@@ -11,6 +11,7 @@
 - [输入统计](#输入统计)
 - [日期、时间与农历](#日期时间与农历)
 - [拆字反查与辅码筛选](#拆字反查与辅码筛选)
+- [首道双拼](#首道双拼)
 - [计算器、数字金额、Unicode 与 UUID](#计算器数字金额unicode-与-uuid)
 - [符号输入完整索引](#符号输入完整索引)
 - [快捷键与方案开关](#快捷键与方案开关)
@@ -116,7 +117,35 @@ patch:
 
 拆字按词典收录的部件读法输入，不是任意描述字形。部分不成字部件使用约定读法，例如氵按 `shui`、宀按 `bao`、扌可按 `shou`；具体拆法参考[拆字词典](../../radical_pinyin.dict.yaml)及其文件头说明。反查候选会尽可能标出主拼音词库中的读音。
 
-双拼中的前缀仍是 `uU`。部件编码取决于已部署的[部件拆字方案](../../radical_pinyin.schema.yaml)：仓库默认选择全拼规则，所以默认仍按上面的部件全拼输入；若已按自己的双拼方式配置拆字方案，就使用相应编码。仅切换主输入方案不会自动改掉这项设置。
+双拼中的前缀仍是 `uU`。自然码和小鹤的部件编码取决于已部署的[部件拆字方案](../../radical_pinyin.schema.yaml)：仓库默认选择全拼规则，所以默认仍按上面的部件全拼输入；若已按自己的双拼方式配置拆字方案，就使用相应编码。首道通过独立依赖自动加载首道拆字规则，例如 `uUevevev` → 淼，``hu`ev`` 可按水部件筛选「湖」。
+
+## 首道双拼
+
+方案 ID 为 `double_pinyin_shoudao`。键位参考 [amzxyz/rime-wanxiang](https://github.com/amzxyz/rime-wanxiang/blob/95cb5af0583c52dc7df2569395561b519c0c4020/wanxiang_algebra.yaml)，使用猞猁拼音现有词库、用户词库和功能。普通单字／词组按下表输入，未列出的单字母声母和 `a/e/i/o/u/v` 韵母保持原键；`zh/ch/sh` 分别为 `v/i/e`。
+
+| 韵母 | 键 | 韵母 | 键 | 韵母 | 键 |
+| --- | --- | --- | --- | --- | --- |
+| iu | q | ua | w | ia / en | k |
+| uan / van | t | ue / ai | l | ve（n/l 的 üe） | b |
+| ing / uai | g | uo | o | un / vn | z |
+| ong / iong | h | iang / uang | x | eng | f |
+| ang | y | ian | n | an | j |
+| iao | p | ao | d | ei | m |
+| ie | r | ui | v | ou | s |
+| in | c | | | | |
+
+零声母整体输入：`a → aa`、`o → oo`、`e → ue`、`ei → ui`、`eng → uf`、`ang → ay`；`ai/ao/an/en/ou/er` 保留原拼写。此处明确保留 `ay`，修正参考版本 Lite 规则将它清空的情况。`j/q/x/y` 后的单独 `u` 兼容 `v`，如 `ju/jv` 都可输入「句」。
+
+| 输入 | 结果或用途 |
+| --- | --- |
+| `nihd` | 你好 |
+| `vhgo` | 中国 |
+| `eiei` | 试试 |
+| `ldbaby` | 老Baby |
+| `windowsei` | Windows 10 |
+| `uUevevev` | 淼，按 shui + shui + shui 拆字 |
+
+首道的英文派生与部件拆字使用独立 prism，切换方案即可生效；全拼、自然码和小鹤的规则保持各自设置。预编辑默认显示全拼；如需显示原始双拼编码，可在 `double_pinyin_shoudao.custom.yaml` 中设置 `patch: {translator/preedit_format: []}`。日期、时间、帮助和符号等功能仍按双拼的英文触发词与大写 `V` 前缀输入。
 
 ## 计算器、数字金额、Unicode 与 UUID
 
@@ -364,7 +393,7 @@ F4 一级菜单第 1 项为当前方案，第 2 项为当前方案设置，第 3
 
 ## 配置来源
 
-- [全拼方案](../../lince.schema.yaml)、[自然码双拼方案](../../double_pinyin.schema.yaml)和[小鹤双拼方案](../../double_pinyin_flypy.schema.yaml)：触发词、翻译器、过滤器和模式。
+- [全拼方案](../../lince.schema.yaml)、[自然码双拼方案](../../double_pinyin.schema.yaml)、[小鹤双拼方案](../../double_pinyin_flypy.schema.yaml)和[首道双拼方案](../../double_pinyin_shoudao.schema.yaml)：触发词、翻译器、过滤器和模式。
 - [全局配置](../../default.yaml)：方案选单、按键、标点。
 - [Lua 扩展](../../lua/)：日期、农历、计算器、数字金额、Unicode 等具体行为。
 - [全拼符号表](../../symbols_v.yaml)、[双拼符号表](../../symbols_caps_v.yaml)：所有符号输入编码与候选。

@@ -1,0 +1,20 @@
+# Rime schema
+# 首道专用英文拼写派生，不改变其他方案共用的英文 prism。
+__include: melt_eng.schema.yaml:/
+
+schema:
+  schema_id: melt_eng_shoudao
+  name: 首道双拼英文
+  version: "1"
+  language: en
+  input_scheme: words
+  author: LIPiston, Patrick, tumuyan
+  description: 首道双拼的英文次翻译器，继承 melt_eng 的词库与通用派生。
+
+speller:
+  algebra:
+    __include: melt_eng.schema.yaml:/algebra_double_pinyin_shoudao
+
+translator:
+  dictionary: melt_eng
+  prism: melt_eng_shoudao

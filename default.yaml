@@ -4,17 +4,18 @@
 
 
 # 要比共享目录的同名文件的 config_version 大才可以生效
-config_version: '2026-12-23'
+config_version: '2026-12-26'
 
 
 # 方案列表
 schema_list:
-  # 可以直接删除或注释不需要的方案；默认仅提供小鹤和自然码双拼，对应方案文件也可删除
+  # 可以直接删除或注释不需要的方案；首道复用自然码配置，请保留 double_pinyin.schema.yaml
   # 九键复用全拼配置，请保留 lince.schema.yaml
   - schema: lince             # 猞猁拼音（全拼）
   - schema: t9                     # 中文九键（仓输入法、元书输入法）
   - schema: double_pinyin          # 自然码双拼
   - schema: double_pinyin_flypy    # 小鹤双拼
+  - schema: double_pinyin_shoudao  # 首道双拼
 
 
 # 菜单

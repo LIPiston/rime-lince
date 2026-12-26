@@ -94,10 +94,13 @@ def main():
                 samples.extend([
                     ("lanbuff" if schema == "lince" else "ljbuff", "蓝Buff"),
                     ("laobaby" if schema == "lince" else
-                     "lkbaby" if schema == "double_pinyin" else "lcbaby", "老Baby"),
-                    ("lambdayansuan" if schema == "lince" else "lambdayjsr", "lambda演算"),
+                     "lkbaby" if schema == "double_pinyin" else
+                     "ldbaby" if schema == "double_pinyin_shoudao" else "lcbaby", "老Baby"),
+                    ("lambdayansuan" if schema == "lince" else
+                     "lambdayjst" if schema == "double_pinyin_shoudao" else "lambdayjsr", "lambda演算"),
                     ("weishengsuByi" if schema == "lince" else
-                     "wzugsuByi" if schema == "double_pinyin" else "wwugsuByi", "维生素B1"),
+                     "wzugsuByi" if schema == "double_pinyin" else
+                     "wmefsuByi" if schema == "double_pinyin_shoudao" else "wwugsuByi", "维生素B1"),
                 ])
             report["schemas"][schema] = [lookup(probe, code, word) for code, word in samples]
             # These overlapping supplemental entries intentionally have weights 2/1.

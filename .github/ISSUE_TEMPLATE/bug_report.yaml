@@ -72,6 +72,7 @@ body:
         - 猞猁拼音 全拼 lince
         - 小鹤双拼 double_pinyin_flypy
         - 自然码 double_pinyin
+        - 首道双拼 double_pinyin_shoudao
         - 仓·九宫格 t9
         - 所有方案
         - '-- 其他（在补充信息处说明）--'

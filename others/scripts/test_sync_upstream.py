@@ -150,6 +150,58 @@ class UpstreamSyncTests(unittest.TestCase):
         self.assert_stopped_cleanly()
         self.assertFalse((self.root / path).exists())
 
+    def stage_shoudao(self):
+        self.git("switch", "upstream")
+        self.write("cn_dicts/8105.dict.yaml", '---\nname: 8105\nversion: "1"\n...\n刀\tdao\t100\n')
+        self.write("en_dicts/cn_en.txt", "A刀\tAdao\n")
+        self.write("en_dicts/cn_en_double_pinyin.txt", "A刀\tAdk\n")
+        self.commit("add mixed source baseline")
+        self.git("switch", "main")
+        self.git("merge", "--no-edit", "upstream")
+        self.write(sync_upstream.SHOUDAO_TABLE, sync_upstream.build_shoudao_mixed(self.root))
+        self.commit("add derived shoudao table")
+        self.start = self.git("rev-parse", "HEAD")
+
+    def test_mixed_source_updates_rebuild_only_the_shoudao_encoding(self):
+        self.stage_shoudao()
+        target = self.upstream({
+            "en_dicts/cn_en.txt": "A刀\tAdao\nB刀\tBdao\n",
+            "en_dicts/cn_en_double_pinyin.txt": "A刀\tAdk\nB刀\tBdk\n",
+        })
+        self.sync()
+        self.assertEqual(self.git("merge-base", "HEAD", target), target)
+        self.assertEqual((self.root / sync_upstream.SHOUDAO_TABLE).read_text(),
+                         sync_upstream.build_shoudao_mixed(self.root))
+        self.assertIn("A刀\tAdd\nB刀\tBdd\n", (self.root / sync_upstream.SHOUDAO_TABLE).read_text())
+        self.assertIn("派生：", self.git("show", "-s", "--format=%B", "HEAD"))
+        for path in ("en_dicts/cn_en.txt", "en_dicts/cn_en_double_pinyin.txt"):
+            self.assertEqual((self.root / path).read_text(), self.git("show", f"{target}:{path}") + "\n")
+
+    def test_unalignable_mixed_sources_abort_the_entire_merge(self):
+        self.stage_shoudao()
+        original = (self.root / sync_upstream.SHOUDAO_TABLE).read_text()
+        self.upstream({"en_dicts/cn_en.txt": "A刀\tAdao\nB刀\tBdao\n"})
+        with self.assertRaises(ValueError):
+            self.sync()
+        self.assert_stopped_cleanly()
+        self.assertEqual((self.root / sync_upstream.SHOUDAO_TABLE).read_text(), original)
+
+    def test_upstream_cannot_override_the_shoudao_derivative(self):
+        self.stage_shoudao()
+        original = (self.root / sync_upstream.SHOUDAO_TABLE).read_text()
+        self.upstream({sync_upstream.SHOUDAO_TABLE: "unapproved encoding\n"})
+        with self.assertRaises(sync_upstream.SyncError):
+            self.sync()
+        self.assert_stopped_cleanly()
+        self.assertEqual((self.root / sync_upstream.SHOUDAO_TABLE).read_text(), original)
+
+    def test_malformed_mixed_row_aborts_without_leaving_a_merge(self):
+        self.stage_shoudao()
+        self.upstream({"en_dicts/cn_en.txt": "A刀\n"})
+        with self.assertRaises(ValueError):
+            self.sync()
+        self.assert_stopped_cleanly()
+
     def test_dictionary_deletion_blocks(self):
         self.upstream({self.data: None})
         with self.assertRaises(sync_upstream.SyncError):

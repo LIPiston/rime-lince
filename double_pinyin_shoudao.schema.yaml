@@ -1,0 +1,143 @@
+# Rime schema
+# encoding: utf-8
+# 2026-12-26 LIPiston：在猞猁双拼配置上适配首道双拼。
+# 键位参考 amzxyz/rime-wanxiang，amzxyz 及其贡献者，CC BY 4.0：
+# https://github.com/amzxyz/rime-wanxiang/blob/95cb5af0583c52dc7df2569395561b519c0c4020/wanxiang_algebra.yaml
+# https://creativecommons.org/licenses/by/4.0/
+# 改动：使用无声调词库，明确零声母编码并保留 ang → ay，适配预编辑、英文和拆字。
+# 共用自然码方案的引擎、开关和功能配置；安装时请同时保留 double_pinyin.schema.yaml。
+
+__include: double_pinyin.schema.yaml:/
+
+schema:
+  schema_id: double_pinyin_shoudao
+  name: 首道双拼
+  version: "1"
+  language: zh
+  input_scheme: double_pinyin
+  author: LIPiston, Dvel, amzxyz
+  description: |
+    猞猁拼音 - 首道双拼
+    https://github.com/LIPiston/rime-lince
+    键位参考 amzxyz/rime-wanxiang，适配猞猁拼音词库及功能。
+  dependencies:
+    - melt_eng_shoudao
+    - radical_pinyin_shoudao
+
+engine:
+  filters:
+    - lua_filter@*corrector
+    - reverse_lookup_filter@radical_reverse_lookup
+    - lua_filter@*autocap_filter
+    - lua_filter@*pin_cand_filter
+    - lua_filter@*reduce_english_filter
+    - simplifier@emoji
+    - simplifier@traditionalize
+    - lua_filter@*search@radical_pinyin_shoudao
+    - uniquifier
+
+translator:
+  dictionary: lince
+  prism: double_pinyin_shoudao
+  preedit_format:
+    # 只转换完整的小写双拼音节，以标记隔离规则，保留词典中的大写字母。
+    - xform/(^|[ '])([a-z]{2})(?=$|[ '])/$1<\U$2\E>/
+    - xform/<AA>/a/
+    - xform/<OO>/o/
+    - xform/<UE>/e/
+    - xform/<UI>/ei/
+    - xform/<UF>/eng/
+    - xform/<AY>/ang/
+    - xform/<(AI|AO|AN|EN|OU|ER)>/\L$1\E/
+    - xform/([A-Z])Q>/$1iu>/
+    - xform/([A-Z])W>/$1ua>/
+    - xform/([DJLQX])K>/$1ia>/
+    - xform/([A-Z])K>/$1en>/
+    - xform/([A-Z])T>/$1uan>/
+    - xform/([JQXY])L>/$1ue>/
+    - xform/([A-Z])L>/$1ai>/
+    - xform/([A-Z])B>/$1ve>/
+    - xform/([GKHVEI])G>/$1uai>/
+    - xform/([A-Z])G>/$1ing>/
+    - xform/([DTNLGKHEIVRZCS])O>/$1uo>/
+    - xform/([A-Z])Z>/$1un>/
+    - xform/([JQX])H>/$1iong>/
+    - xform/([A-Z])H>/$1ong>/
+    - xform/([GKHVEI])X>/$1uang>/
+    - xform/([A-Z])X>/$1iang>/
+    - xform/([A-Z])F>/$1eng>/
+    - xform/([A-Z])Y>/$1ang>/
+    - xform/([A-Z])N>/$1ian>/
+    - xform/([A-Z])J>/$1an>/
+    - xform/([A-Z])P>/$1iao>/
+    - xform/([A-Z])D>/$1ao>/
+    - xform/([A-Z])M>/$1ei>/
+    - xform/([A-Z])R>/$1ie>/
+    - xform/([DTGKHEIVRZCS])V>/$1ui>/
+    - xform/([A-Z])S>/$1ou>/
+    - xform/([A-Z])C>/$1in>/
+    - xform/([JQXY])V>/$1u>/
+    - xform/([A-Z])([AEIOUV])>/$1\L$2\E>/
+    - xform/<E/<sh/
+    - xform/<I/<ch/
+    - xform/<V/<zh/
+    - xform/<([A-Z])/<\L$1\E/
+    - xform/<([^>]+)>/$1/
+    - xform/(?<=[A-Z])\s(?=[A-Z])//
+
+speller:
+  algebra:
+    - erase/^xx$/
+    - erase/^[mn]$/
+    - xform/^([nl])ue$/$1ve/
+    - derive/^([jqxy])u$/$1v/
+    # 零声母整体编码，防止后面的韵母规则再次转换。
+    - xform/^a$/ⒶⒶ/
+    - xform/^o$/ⓄⓄ/
+    - xform/^e$/ⓊⒺ/
+    - xform/^ei$/ⓊⒾ/
+    - xform/^eng$/ⓊⒻ/
+    - xform/^ang$/ⒶⓎ/
+    - xform/^ai$/ⒶⒾ/
+    - xform/^ao$/ⒶⓄ/
+    - xform/^an$/ⒶⓃ/
+    - xform/^en$/ⒺⓃ/
+    - xform/^ou$/ⓄⓊ/
+    - xform/^er$/ⒺⓇ/
+    - xform/^sh/Ⓔ/
+    - xform/^ch/Ⓘ/
+    - xform/^zh/Ⓥ/
+    - xform/iu$/Ⓠ/
+    - xform/ua$/Ⓦ/
+    - xform/ia$/Ⓚ/
+    - xform/[uv]an$/Ⓣ/
+    - xform/ue$/Ⓛ/
+    - xform/ve$/Ⓑ/
+    - xform/(ing|uai)$/Ⓖ/
+    - xform/uo$/Ⓞ/
+    - xform/[uv]n$/Ⓩ/
+    - xform/(.)i?ong$/$1Ⓗ/
+    - xform/[iu]ang$/Ⓧ/
+    - xform/(.)en$/$1Ⓚ/
+    - xform/(.)eng$/$1Ⓕ/
+    - xform/(.)ang$/$1Ⓨ/
+    - xform/ian$/Ⓝ/
+    - xform/(.)an$/$1Ⓙ/
+    - xform/iao$/Ⓟ/
+    - xform/(.)ao$/$1Ⓓ/
+    - xform/(.)ai$/$1Ⓛ/
+    - xform/(.)ei$/$1Ⓜ/
+    - xform/ie$/Ⓡ/
+    - xform/ui$/Ⓥ/
+    - xform/(.)ou$/$1Ⓢ/
+    - xform/in$/Ⓒ/
+    - xlit/ⒶⒺⒾⓄⓊⓆⓌⓇⓉⓎⓅⓈⒹⒻⒼⒽⓂⒿⒸⓀⓁⓏⓍⓋⒷⓃ/aeiouqwrtypsdfghmjcklzxvbn/
+
+melt_eng:
+  prism: melt_eng_shoudao
+
+cn_en:
+  user_dict: en_dicts/cn_en_shoudao
+
+radical_lookup:
+  prism: radical_pinyin_shoudao

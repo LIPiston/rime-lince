@@ -6,6 +6,7 @@
 
 - [要求](#要求)
 - [从旧 ID 迁移](#从旧-id-迁移)
+  - [启用首道双拼](#启用首道双拼)
 - [安装](#安装)
   - [helper 在线安装与更新](#helper-在线安装与更新)
     - [指定操作](#指定操作)
@@ -55,6 +56,12 @@
 2026-12-23 起不再提供微软双拼。升级前先备份用户目录，并将当前方案切换为全拼、自然码或小鹤；在个人 `default.custom.yaml` 的 `schema_list` 中移除 `double_pinyin_mspy`，将英文及部件拆字补丁改为保留方案的 algebra，再重新部署。覆盖安装不会自动清理旧方案和个人补丁，确认新方案可输入后可将旧微软方案文件及专属混输表移到备份。保留共用的 `lince.userdb`，无需删除用户学习数据。
 
 补丁格式可参考 [Rime 定制指南](https://github.com/rime/home/wiki/CustomizationGuide)。
+
+### 启用首道双拼
+
+安装完整配置并重新部署后，在方案选单中选择「首道双拼」。若个人 `default.custom.yaml` 覆盖了方案列表，在 `patch/schema_list` 中添加 `- schema: double_pinyin_shoudao` 后重新部署。首道共用 `lince.userdb`，无需迁移学习数据；自定义短语仍使用 `custom_phrase_double.txt`。
+
+首道方案复用自然码的功能配置，请保留 `double_pinyin.schema.yaml`；同时需要 `melt_eng_shoudao.schema.yaml`、`radical_pinyin_shoudao.schema.yaml` 及它们继承的英文／拆字基础方案。完整安装配方已包含这些文件。英文数字符号派生、混输和拆字自动使用首道键位，无需修改其他方案的全局补丁。键位、零声母和示例见[功能说明](Feature-Reference.md#首道双拼)。
 
 ### 迁移用户词库和同步数据
 
@@ -226,7 +233,7 @@ Arch Linux 用户可在猞猁拼音 [Release](https://github.com/LIPiston/rime-l
 
 ### 东风破 Plum
 
-[东风破 Plum](https://github.com/rime/plum) 是 Rime 的配置管理工具。仓库提供一套完整安装配方，包含全拼、小鹤／自然码两种双拼、九键和配套词库。微软及其他双拼方案已移除，不再维护。安装或更新前请备份 Rime 用户目录，尤其是 `custom_phrase.txt`，旧版 Plum 会覆盖同名文件。
+[东风破 Plum](https://github.com/rime/plum) 是 Rime 的配置管理工具。仓库提供一套完整安装配方，包含全拼、小鹤／自然码／首道三种双拼、九键和配套词库。微软及其他双拼方案已移除，不再维护。安装或更新前请备份 Rime 用户目录，尤其是 `custom_phrase.txt`，旧版 Plum 会覆盖同名文件。
 
 **Plum 2** 使用 [recipe.toml](../../recipe.toml)。已有 `rime` 命令可跳过工具安装。Linux 请先安装 librime 和 Lua 插件。Linux 和 macOS 用户可在终端运行以下命令安装 Plum。
 

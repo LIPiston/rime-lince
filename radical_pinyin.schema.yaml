@@ -40,6 +40,7 @@ speller:
     __include: algebra_lince                       # 全拼
     # __include: algebra_double_pinyin                # 自然码双拼
     # __include: algebra_double_pinyin_flypy          # 小鹤双拼
+    # 首道由 radical_pinyin_shoudao 独立派生，无需修改此处。
 
 translator:
   dictionary: radical_pinyin
@@ -94,6 +95,48 @@ algebra_double_pinyin:
   - xform/ui(?=^|$|')/<v>/
   - xform/([a-z>])ou(?=^|$|')/$1<b>/
   - xform/in(?=^|$|')/<n>/
+  - xform/'|<|>//
+
+# amzxyz/rime-wanxiang 的首道键位（CC BY 4.0），LIPiston 适配：
+# https://github.com/amzxyz/rime-wanxiang/blob/95cb5af0583c52dc7df2569395561b519c0c4020/wanxiang_algebra.yaml
+# https://creativecommons.org/licenses/by/4.0/
+# 与主方案统一零声母、n/l 的 üe 和 ang → ay；不修改原有拆字方案的默认规则。
+algebra_double_pinyin_shoudao:
+  - xform/(^|')([nl])ue(?=$|')/$1$2ve/
+  - derive/(^|')([jqxy])u(?=$|')/$1$2v/
+  - xform/(^|')([ao])(?=$|')/$1<$2$2>/
+  - xform/(^|')e(?=$|')/$1<ue>/
+  - xform/(^|')ei(?=$|')/$1<ui>/
+  - xform/(^|')eng(?=$|')/$1<uf>/
+  - xform/(^|')ang(?=$|')/$1<ay>/
+  - xform/(^|')(ai|ao|an|en|ou|er)(?=$|')/$1<$2>/
+  - xform/(^|')sh/$1<e>/
+  - xform/(^|')ch/$1<i>/
+  - xform/(^|')zh/$1<v>/
+  - xform/iu(?=$|')/<q>/
+  - xform/ua(?=$|')/<w>/
+  - xform/ia(?=$|')/<k>/
+  - xform/[uv]an(?=$|')/<t>/
+  - xform/ue(?=$|')/<l>/
+  - xform/ve(?=$|')/<b>/
+  - xform/(ing|uai)(?=$|')/<g>/
+  - xform/uo(?=$|')/<o>/
+  - xform/[uv]n(?=$|')/<z>/
+  - xform/([a-z>])i?ong(?=$|')/$1<h>/
+  - xform/[iu]ang(?=$|')/<x>/
+  - xform/([a-z>])en(?=$|')/$1<k>/
+  - xform/([a-z>])eng(?=$|')/$1<f>/
+  - xform/([a-z>])ang(?=$|')/$1<y>/
+  - xform/ian(?=$|')/<n>/
+  - xform/([a-z>])an(?=$|')/$1<j>/
+  - xform/iao(?=$|')/<p>/
+  - xform/([a-z>])ao(?=$|')/$1<d>/
+  - xform/([a-z>])ai(?=$|')/$1<l>/
+  - xform/([a-z>])ei(?=$|')/$1<m>/
+  - xform/ie(?=$|')/<r>/
+  - xform/ui(?=$|')/<v>/
+  - xform/([a-z>])ou(?=$|')/$1<s>/
+  - xform/in(?=$|')/<c>/
   - xform/'|<|>//
 
 algebra_double_pinyin_flypy:

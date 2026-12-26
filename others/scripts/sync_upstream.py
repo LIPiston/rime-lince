@@ -6,6 +6,7 @@ import subprocess
 from pathlib import Path
 
 from update_dicts import entries
+from build_shoudao_mixed import build as build_shoudao_mixed
 
 
 DATA_FILES = frozenset({
@@ -28,6 +29,8 @@ RETIRED_FILES = {
     "en_dicts/cn_en_mspy.txt": "微软双拼已不再维护，维持删除",
 }
 GUIDE = "https://github.com/LIPiston/rime-lince/blob/main/others/docs/Upstream-Integration.md"
+SHOUDAO_TABLE = "en_dicts/cn_en_shoudao.txt"
+SHOUDAO_INPUTS = {"en_dicts/cn_en.txt", "en_dicts/cn_en_double_pinyin.txt", "cn_dicts/8105.dict.yaml"}
 
 
 class SyncError(RuntimeError):
@@ -148,11 +151,21 @@ def synchronize(root, upstream, report):
                 notes.append(f"`{path}`：词库格式检查通过，{count} 条。\n")
             elif path.endswith(".json"):
                 json.loads(source.read_text(encoding="utf-8"))
+        derived = []
+        if SHOUDAO_INPUTS.intersection(accepted) and tree_entry(root, head, SHOUDAO_TABLE):
+            source = root / SHOUDAO_TABLE
+            content = build_shoudao_mixed(root)
+            if source.read_text(encoding="utf-8") != content:
+                source.write_text(content, encoding="utf-8")
+                git(root, "add", "--", SHOUDAO_TABLE)
+                derived.append(SHOUDAO_TABLE)
+                notes.append(f"`{SHOUDAO_TABLE}`：按本轮全拼／自然码成品重新派生，保留词条和顺序。\n")
         git(root, "diff", "--cached", "--check")
         message = (
             f"chore(upstream): 同步 rime-ice 至 {target[:12]}\n\n"
             "使用普通 merge 保留上游原始提交、作者和历史。\n"
             + "\n".join(f"采纳：{path}" for path in accepted) + "\n"
+            + "\n".join(f"派生：{path}（沿用上游词条，仅转换首道编码）" for path in derived) + "\n"
             + "\n".join(f"保留删除：{path}；{RETIRED_FILES[path]}" for path in retired)
             + f"\n\n校验：路径规则、成品一致性、词库格式和 diff --check；未执行客户端部署。\n"
             f"Rime-Ice-Upstream: {target}\n"
