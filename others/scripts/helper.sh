@@ -569,7 +569,7 @@ choose_rerank_model() {
   printf '  %s4%s  hfl-rbt3           %sApache-2.0 · INT8-full · 21.32 MiB%s\n' "$C_BOLD" "$C_RESET" "$C_DIM" "$C_RESET"
   rerank_choice=$(prompt '请输入数字 (1-4，默认 1): ' 1) || fail '未读取到重排模型选项。'
   RERANK_REPO='LIPiston/chinese-ime-tiny-rerank'
-  RERANK_TAG=${RIME_RERANK_TAG:-v1}
+  RERANK_TAG=${RIME_RERANK_TAG:-v1.0.0}
   RERANK_VOCAB_SHA256='79996a129ce4a666c93003baaa6a90585f7fa6961987c5b40947d9dac3b955eb'
   case "$rerank_choice" in
     1)
