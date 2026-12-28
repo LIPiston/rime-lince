@@ -175,15 +175,14 @@ banner() {
   ver=$(local_version)
   printf '\n'
   hr
-  printf '  %s/\\_/\\%s  %s猞猁拼音 · Rime 配置助手%s  %s(helper.sh)%s\n' \
-    "$C_BMAGENTA" "$C_RESET" "$C_BCYAN" "$C_RESET" "$C_DIM" "$C_RESET"
-  printf ' %s( o.o )%s  %s仓库：%s%s%s  %s分支：%s%s%s  %s版本：%s%s%s\n' \
-    "$C_BMAGENTA" "$C_RESET" \
-    "$C_DIM" "$C_RESET" "$REPO" "$C_RESET" \
-    "$C_DIM" "$C_RESET" "$BRANCH" "$C_RESET" \
-    "$C_DIM" "$C_RESET" "$ver" "$C_RESET"
-  printf '  %s> ^ <%s   %s目录：%s%s\n' \
-    "$C_BMAGENTA" "$C_RESET" "$C_DIM" "$C_RESET" "$RIME_DIR"
+  printf '  %s猞猁拼音 · Rime 配置助手%s  %s(helper.sh)%s\n' \
+    "$C_BCYAN" "$C_RESET" "$C_DIM" "$C_RESET"
+  printf '  %s仓库：%s%s  %s分支：%s%s  %s版本：%s%s\n' \
+    "$C_DIM" "$C_RESET" "$REPO" \
+    "$C_DIM" "$C_RESET" "$BRANCH" \
+    "$C_DIM" "$C_RESET" "$ver"
+  printf '  %s目录：%s%s\n' \
+    "$C_DIM" "$C_RESET" "$RIME_DIR"
   hr
 }
 
@@ -692,7 +691,7 @@ menu_loop() {
       4) show_version ;;
       5) show_status ;;
       6) usage ;;
-      0) ok '再见喵～祝打字愉快！'; break ;;
+      0) ok '已退出。'; break ;;
       *) warn '请输入 0 到 6 之间的数字。' ;;
     esac
   done
