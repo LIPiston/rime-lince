@@ -1,6 +1,6 @@
 # Rime dictionary
 # encoding: utf-8
-# 自动构建于 2026-12-20
+# 自动构建于 2026-12-27
 # Minecraft 中文 Wiki
 # 来源：https://github.com/LIPiston/fcitx5-pinyin-minecraft/releases/download/nightly/minecraft-cn.dict
 # 许可：CC BY-NC-SA 3.0 https://creativecommons.org/licenses/by-nc-sa/3.0/
@@ -15,7 +15,7 @@
 # 完整来源及使用说明：others/docs/Credits.md
 ---
 name: minecraft-cn
-version: "2026-12-20"
+version: "2026-12-27"
 sort: by_weight
 ...
 八音盒	ba yin he	100
@@ -143,6 +143,7 @@ sort: by_weight
 斑驳森林	ban bo sen lin	100
 斑驳森林废弃营地地图	ban bo sen lin fei qi ying di di tu	100
 斑驳森林营地地图	ban bo sen lin ying di di tu	100
+板粉更新抑制	ban fen geng xin yi zhi	100
 斑点狼	ban dian lang	100
 斑点猪	ban dian zhu	100
 斑点羊	ban dian yang	100
@@ -236,6 +237,7 @@ sort: by_weight
 被虫蚀的錾制石砖	bei chong shi de zan zhi shi zhuan	100
 被虫蚀的圆石	bei chong shi de yuan shi	100
 北欧神话原声带	bei ou shen hua yuan sheng dai	100
+奔跑	ben pao	100
 奔赴荒野	ben fu huang ye	100
 本地酿造厂	ben di niang zao chang	100
 本地化键名	ben di hua jian ming	100
@@ -608,7 +610,7 @@ sort: by_weight
 平滑沙石	ping hua sha shi	100
 平滑沙岩	ping hua sha yan	100
 平滑砂岩	ping hua sha yan	100
-平滑闪长岩	ping hua shan zhang yan	100
+平滑闪长岩	ping hua shan chang yan	100
 平滑石	ping hua shi	100
 平滑石板	ping hua shi ban	100
 平滑石台阶	ping hua shi tai jie	100
@@ -659,6 +661,7 @@ sort: by_weight
 蒲公英盆栽	pu gong ying pen zai	100
 蒲公英黄	pu gong ying huang	100
 朴实的药水	pu shi de yao shui	100
+扑跃披风	pu yue pi feng	100
 马匹	ma pi	100
 马匹更新	ma pi geng xin	100
 马铃铜矿石	ma ling tong kuang shi	100
@@ -888,8 +891,8 @@ sort: by_weight
 磨制朱砂楼梯	mo zhi zhu sha lou ti	100
 磨制朱砂墙	mo zhi zhu sha qiang	100
 磨制朱砂双层台阶	mo zhi zhu sha shuang ceng tai jie	100
-磨制闪长岩	mo zhi shan zhang yan	100
-磨制闪长岩双层台阶	mo zhi shan zhang yan shuang ceng tai jie	100
+磨制闪长岩	mo zhi shan chang yan	100
+磨制闪长岩双层台阶	mo zhi shan chang yan shuang ceng tai jie	100
 磨制深板岩	mo zhi shen ban yan	100
 磨制深板岩双层台阶	mo zhi shen ban yan shuang ceng tai jie	100
 磨制安山岩	mo zhi an shan yan	100
@@ -1048,6 +1051,7 @@ sort: by_weight
 法器协同	fa qi xie tong	100
 发射器	fa she qi	100
 发射器矿车	fa she qi kuang che	100
+发射行为	fa she xing wei	100
 发射行为定义格式	fa she xing wei ding yi ge shi	100
 发送命令反馈	fa song ming ling fan kui	100
 发芽紫水晶	fa ya zi shui jing	100
@@ -1201,6 +1205,7 @@ sort: by_weight
 翡翠矿	fei cui kuang	100
 翡翠矿石	fei cui kuang shi	100
 废物	fei wu	100
+粉板更新抑制	fen ban geng xin yi zhi	100
 分屏	fen ping	100
 粉末	fen mo	100
 粉蹄猪	fen ti zhu	100
@@ -1429,6 +1434,7 @@ sort: by_weight
 打包	da bao	100
 打包机	da bao ji	100
 大房间	da fang jian	100
+大富翁	da fu weng	100
 大电影	da dian ying	100
 大都市	da du shi	100
 搭塔	da ta	100
@@ -1436,6 +1442,7 @@ sort: by_weight
 大厅	da ting	100
 大厅之下	da ting zhi xia	100
 大脑	da nao	100
+大陆性噪声	da lu xing zao sheng	100
 搭高	da gao	100
 搭高高	da gao gao	100
 大海带	da hai dai	100
@@ -1684,9 +1691,11 @@ sort: by_weight
 洞穴与山崖预览数据包	dong xue yu shan ya yu lan shu ju bao	100
 洞穴与山崖原声带	dong xue yu shan ya yuan sheng dai	100
 冻尸	dong shi	100
+冻尸披风	dong shi pi feng	100
 冻尸刷怪蛋	dong shi shua guai dan	100
 动作栏	dong zuo lan	100
 冻洋	dong yang	100
+冬翼披风	dong yi pi feng	100
 冻原	dong yuan	100
 动物	dong wu	100
 动物狂欢	dong wu kuang huan	100
@@ -1732,6 +1741,7 @@ sort: by_weight
 地形	di xing	100
 地形特征	di xing te zheng	100
 地形生成	di xing sheng cheng	100
+地产大亨	di chan da heng	100
 滴石	di shi	100
 滴水	di shui	100
 滴水石	di shui shi	100
@@ -1933,6 +1943,7 @@ sort: by_weight
 堆肥桶	dui fei tong	100
 堆分打包机	dui fen da bao ji	100
 堆叠组件	dui die zu jian	100
+堆叠溢出更新抑制	dui die yi chu geng xin yi zhi	100
 对话框	dui hua kuang	100
 对话框标签	dui hua kuang biao qian	100
 对话框定义格式	dui hua kuang ding yi ge shi	100
@@ -2475,6 +2486,7 @@ sort: by_weight
 内部天空光照	nei bu tian kong guang zhao	100
 内部光照等级	nei bu guang zhao deng ji	100
 内联边界检测器	nei lian bian jie jian ce qi	100
+内存溢出更新抑制	nei cun yi chu geng xin yi zhi	100
 内网穿透	nei wang chuan tou	100
 能量之弓	neng liang zhi gong	100
 能见度	neng jian du	100
@@ -2664,6 +2676,7 @@ sort: by_weight
 累积惩罚	lei ji cheng fa	100
 雷雨	lei yu	100
 冷酷战甲	leng ku zhan jia	100
+冷肩披风	leng jian pi feng	100
 棱镜披风	leng jing pi feng	100
 冷却	leng que	100
 冷针叶林	leng zhen ye lin	100
@@ -3834,6 +3847,7 @@ sort: by_weight
 护盾图腾	hu dun tu teng	100
 护腿	hu tui	100
 狐狸	hu li	100
+狐狸披风	hu li pi feng	100
 狐狸甲	hu li jia	100
 狐狸刷怪蛋	hu li shua guai dan	100
 胡萝卜	hu luo bo	100
@@ -4741,6 +4755,7 @@ sort: by_weight
 起始楼梯	qi shi lou ti	100
 旗子	qi zi	100
 弃用的铁砧	qi yong de tie zhen	100
+奇异性噪声	qi yi xing zao sheng	100
 企鹅	qi e	100
 奇厄教主	qi e jiao zhu	100
 切比雪夫	qie bi xue fu	100
@@ -4832,6 +4847,7 @@ sort: by_weight
 潜影盒储存	qian ying he chu cun	100
 潜影箱	qian ying xiang	100
 侵蚀变种	qin shi bian zhong	100
+侵蚀度噪声	qin shi du zao sheng	100
 墙壁	qiang bi	100
 墙壁和桥墩	qiang bi he qiao dun	100
 抢夺	qiang duo	100
@@ -4864,6 +4880,7 @@ sort: by_weight
 强制打开存档	qiang zhi da kai cun dang	100
 强制加载区块保存格式	qiang zhi jia zai qu kuai bao cun ge shi	100
 强制加载区块存储格式	qiang zhi jia zai qu kuai cun chu ge shi	100
+强转抑制	qiang zhuan yi zhi	100
 强壮根茎	qiang zhuang gen jing	100
 强充能	qiang chong neng	100
 墙上的白桦木告示牌	qiang shang de bai hua mu gao shi pai	100
@@ -5607,6 +5624,7 @@ sort: by_weight
 迅捷药水	xun jie yao shui	100
 寻声守卫	xun sheng shou wei	100
 循声守卫	xun sheng shou wei	100
+雪崩披风	xue beng pi feng	100
 雪片	xue pian	100
 雪魔像	xue mo xiang	100
 雪魔像披风	xue mo xiang pi feng	100
@@ -5624,7 +5642,9 @@ sort: by_weight
 雪傀儡防御炮	xue kui lei fang yu pao	100
 雪傀儡刷怪蛋	xue kui lei shua guai dan	100
 雪狐	xue hu	100
+雪狐披风	xue hu pi feng	100
 雪球	xue qiu	100
+雪球大战	xue qiu da zhan	100
 雪球菜单	xue qiu cai dan	100
 学习有方更新	xue xi you fang geng xin	100
 雪线	xue xian	100
@@ -5697,6 +5717,7 @@ sort: by_weight
 战士之缚	zhan shi zhi fu	100
 展示实体	zhan shi shi ti	100
 战术性钓鱼	zhan shu xing diao yu	100
+栈溢出更新抑制	zhan yi chu geng xin yi zhi	100
 占位符方块	zhan wei fu fang kuai	100
 长鼻羊	zhang bi yang	100
 长柄刀	zhang bing dao	100
@@ -6124,8 +6145,10 @@ sort: by_weight
 猪音效变种定义格式	zhu yin xiao bian zhong ding yi ge shi	100
 蛛网	zhu wang	100
 竹按钮	zhu an niu	100
+桌面游戏	zhuo mian you xi	100
 灼烧	zhuo shao	100
 着色器	zhuo se qi	100
+桌游	zhuo you	100
 坠落	zhui luo	100
 追逐天空	zhui zhu tian kong	100
 追逐天空原声带	zhui zhu tian kong yuan sheng dai	100
@@ -6372,6 +6395,7 @@ sort: by_weight
 齿轮	chi lun	100
 迟缓之箭	chi huan zhi jian	100
 迟缓药水	chi huan yao shui	100
+赤石科技	chi shi ke ji	100
 炽足兽	chi zu shou	100
 炽足兽刷怪蛋	chi zu shou shua guai dan	100
 尺寸	chi cun	100
@@ -6460,6 +6484,7 @@ sort: by_weight
 沙漠村庄	sha mo cun zhuang	100
 沙漠渔夫小屋	sha mo yu fu xiao wu	100
 沙风怪旗帜样式	sha feng guai qi zhi yang shi	100
+沙雕红石	sha diao hong shi	100
 沙滩	sha tan	100
 砂糖	sha tang	100
 砂土	sha tu	100
@@ -6508,13 +6533,14 @@ sort: by_weight
 珊瑚扇	shan hu shan	100
 珊瑚丛	shan hu cong	100
 善魂	shan hun	100
+山脊性	shan ji xing	100
 山丘	shan qiu	100
-闪长岩	shan zhang yan	100
-闪长岩板	shan zhang yan ban	100
-闪长岩台阶	shan zhang yan tai jie	100
-闪长岩楼梯	shan zhang yan lou ti	100
-闪长岩墙	shan zhang yan qiang	100
-闪长岩双层台阶	shan zhang yan shuang ceng tai jie	100
+闪长岩	shan chang yan	100
+闪长岩板	shan chang yan ban	100
+闪长岩台阶	shan chang yan tai jie	100
+闪长岩楼梯	shan chang yan lou ti	100
+闪长岩墙	shan chang yan qiang	100
+闪长岩双层台阶	shan chang yan shuang ceng tai jie	100
 闪石	shan shi	100
 杉树木头	shan shu mu tou	100
 杉树树苗	shan shu shu miao	100
@@ -6781,6 +6807,7 @@ sort: by_weight
 史蒂夫公司供应箱	shi di fu gong si gong ying xiang	100
 史蒂夫企业补给箱	shi di fu qi ye bu ji xiang	100
 湿地类生物群系	shi di lei sheng wu qun xi	100
+湿度噪声	shi du zao sheng	100
 石台阶	shi tai jie	100
 石滩	shi tan	100
 石头	shi tou	100
@@ -7337,8 +7364,8 @@ sort: by_weight
 錾制朱砂	zan zhi zhu sha	100
 錾制沙石	zan zhi sha shi	100
 錾制砂岩	zan zhi sha yan	100
-錾制闪长岩台阶	zan zhi shan zhang yan tai jie	100
-錾制闪长岩楼梯	zan zhi shan zhang yan lou ti	100
+錾制闪长岩台阶	zan zhi shan chang yan tai jie	100
+錾制闪长岩楼梯	zan zhi shan chang yan lou ti	100
 錾制深板岩	zan zhi shen ban yan	100
 錾制石砖	zan zhi shi zhuan	100
 錾制石英块	zan zhi shi ying kuai	100
@@ -8497,6 +8524,7 @@ sort: by_weight
 云存储	yun cun chu	100
 月亮	yue liang	100
 悦灵	yue ling	100
+悦灵披风	yue ling pi feng	100
 悦灵刷怪蛋	yue ling shua guai dan	100
 月光小径	yue guang xiao jing	100
 月光传感器	yue guang chuan gan qi	100
@@ -8617,8 +8645,10 @@ sort: by_weight
 伪和平	wei he ping	100
 卫魂图腾	wei hun tu teng	100
 危机纹样陶片	wei ji wen yang tao pian	100
+微嵌入	wei qian ru	100
 围墙	wei qiang	100
 围墙大门	wei qiang da men	100
+微隙效应	wei xi xiao ying	100
 微笑的苦力怕	wei xiao de ku li pa	100
 危险陶片	wei xian tao pian	100
 位置	wei zhi	100
@@ -8652,6 +8682,7 @@ sort: by_weight
 温带猪	wen dai zhu	100
 文档披风	wen dang pi feng	100
 温度	wen du	100
+温度噪声	wen du zao sheng	100
 温暖如家	wen nuan ru jia	100
 纹理	wen li	100
 纹理包	wen li bao	100
@@ -8768,6 +8799,7 @@ sort: by_weight
 无延迟科技	wu yan chi ke ji	100
 无烟营火	wu yan ying huo	100
 午夜鸡	wu ye ji	100
+无用红石	wu yong hong shi	100
 无味的药水	wu wei de yao shui	100
 阿莱	a lai	100
 阿莱克斯	a lai ke si	100
