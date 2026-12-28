@@ -370,14 +370,110 @@ YAML
   WORK=''
 }
 
+choose_rerank_model() {
+  cat <<'MENU'
+请选择 ONNX 神经重排模型（来自 LIPiston/chinese-ime-tiny-rerank）：
+1. bge-small-zh-v15（默认推荐，MIT，INT8-full，12.93 MiB）
+2. minirbt-h256（Apache-2.0，INT8，9.67 MiB）
+3. minirbt-h288（Apache-2.0，INT8-full，6.50 MiB）
+4. hfl-rbt3（Apache-2.0，INT8-full，21.32 MiB）
+MENU
+  rerank_choice=$(prompt '请输入数字 (1-4，默认 1): ' 1) || fail '未读取到重排模型选项。'
+  RERANK_REPO='LIPiston/chinese-ime-tiny-rerank'
+  RERANK_TAG=${RIME_RERANK_TAG:-v1}
+  RERANK_VOCAB_SHA256='79996a129ce4a666c93003baaa6a90585f7fa6961987c5b40947d9dac3b955eb'
+  case "$rerank_choice" in
+    1)
+      RERANK_NAME='bge-small-zh-v15'
+      RERANK_ZIP='bge-small-zh-v15-v1.zip'
+      RERANK_ZIP_SHA256='d1c8aaa667753229b1d95cb5fdbfb370881b340a7a4193a425485a1d721e822d'
+      RERANK_MODEL_SHA256='cbc6fce40b47e9c08600a61024748ed9ff30af88e059b6957760115345290d9c'
+      RERANK_LICENSE='MIT (BAAI/bge-small-zh-v1.5)'
+      ;;
+    2)
+      RERANK_NAME='minirbt-h256'
+      RERANK_ZIP='minirbt-h256-v1.zip'
+      RERANK_ZIP_SHA256='a6c1ad6b4cabeea5b68124e164d8935192c346fa03148eafe5b2c39fba78b8ed'
+      RERANK_MODEL_SHA256='873d257c6468647f6b8976a866a2ae2a09a0af02d3398b766e1f44c550e48036'
+      RERANK_LICENSE='Apache-2.0 (hfl/minirbt-h256)'
+      ;;
+    3)
+      RERANK_NAME='minirbt-h288'
+      RERANK_ZIP='minirbt-h288-v1.zip'
+      RERANK_ZIP_SHA256='409c199c0fc6a9da616bd3dbdfb996f2eed47bf3adf3fc35adf49c6cfcf1a495'
+      RERANK_MODEL_SHA256='ce7512188992dc8343439ae957432f608483c391a6bdd6551662d4617d0ccc44'
+      RERANK_LICENSE='Apache-2.0 (hfl/minirbt-h288)'
+      ;;
+    4)
+      RERANK_NAME='hfl-rbt3'
+      RERANK_ZIP='hfl-rbt3-v1.zip'
+      RERANK_ZIP_SHA256='49936d468ac64b8920049c9a2f1252937e3ac652ad09c75eeeec829b8ec020be'
+      RERANK_MODEL_SHA256='c53852f808099ccdd73a4bc3ac92e5e606c2151e5af831f425a0848e7ef66fd5'
+      RERANK_LICENSE='Apache-2.0 (hfl/rbt3)'
+      ;;
+    *) fail '无效的重排模型选项。' ;;
+  esac
+  RERANK_ORIGINAL_URL="https://github.com/$RERANK_REPO/releases/download/$RERANK_TAG/$RERANK_ZIP"
+  RERANK_URL=$RERANK_ORIGINAL_URL
+  cat <<'MENU'
+请选择下载源：
+1. GitHub 官方源（默认）
+2. 镜像加速源
+MENU
+  src_choice=$(prompt '请输入数字 (1-2，默认 1): ' 1) || fail '未读取到下载源选项。'
+  case "$src_choice" in
+    1) ;;
+    2) RERANK_URL="https://gh-proxy.org/$RERANK_URL" ;;
+    *) fail '无效的下载源选项。' ;;
+  esac
+}
+
+download_rerank_model() {
+  command -v unzip >/dev/null 2>&1 || fail '需要 unzip 解压 ONNX 重排模型包。'
+  target_dir=${1:-${RIME_RERANK_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/rime-rerankd}}
+  choose_rerank_model
+  printf '将下载 %s (%s) 到 %s。\n' "$RERANK_NAME" "$RERANK_LICENSE" "$target_dir"
+  mkdir -p "$target_dir"
+  prepare_work
+  download "$RERANK_URL" "$WORK/rerank.zip"
+  [ -s "$WORK/rerank.zip" ] || fail '重排模型下载为空，未修改配置。'
+  verify_sha256 "$WORK/rerank.zip" "$RERANK_ZIP_SHA256"
+  mkdir "$WORK/rerank_extract"
+  unzip -q "$WORK/rerank.zip" -d "$WORK/rerank_extract"
+  model_src=$(find "$WORK/rerank_extract" -type f -name 'model.onnx' | head -n 1)
+  vocab_src=$(find "$WORK/rerank_extract" -type f -name 'vocab-pruned.txt' | head -n 1)
+  notice_src=$(find "$WORK/rerank_extract" -type f -name 'NOTICE.md' | head -n 1)
+  [ -n "$model_src" ] && [ -n "$vocab_src" ] || fail '重排模型包缺少 model.onnx 或 vocab-pruned.txt。'
+  verify_sha256 "$model_src" "$RERANK_MODEL_SHA256"
+  verify_sha256 "$vocab_src" "$RERANK_VOCAB_SHA256"
+  cp "$model_src" "$target_dir/model.onnx.next"
+  cp "$vocab_src" "$target_dir/vocab-pruned.txt.next"
+  mv -f "$target_dir/model.onnx.next" "$target_dir/model.onnx"
+  mv -f "$target_dir/vocab-pruned.txt.next" "$target_dir/vocab-pruned.txt"
+  if [ -n "$notice_src" ]; then
+    cp "$notice_src" "$target_dir/NOTICE.md"
+  fi
+  printf '来源：https://github.com/%s\n模型：%s\n下载：%s\nZip SHA-256：%s\nModel SHA-256：%s\nVocab SHA-256：%s\n许可：%s\n' \
+    "$RERANK_REPO" "$RERANK_NAME" "$RERANK_ORIGINAL_URL" \
+    "$RERANK_ZIP_SHA256" "$RERANK_MODEL_SHA256" "$RERANK_VOCAB_SHA256" "$RERANK_LICENSE" \
+    > "$target_dir/MODEL_SOURCE.txt"
+  printf 'ONNX 重排模型已安装到：%s\n' "$target_dir"
+  printf '后续步骤：使用 rime-rerankd 加载 model.onnx 与 vocab-pruned.txt，并在方案 *.custom.yaml 挂载 lua_filter@*rerank_filter。\n'
+  printf '参考：https://github.com/LIPiston/rime-lince / rime-rerankd contrib/rime_rerank.custom.yaml.example\n'
+  cleanup
+  WORK=''
+}
+
 usage() {
   cat <<'USAGE'
 用法（在 Rime 用户目录运行）：
   sh others/scripts/helper.sh                         打开菜单
   sh others/scripts/helper.sh --install               安装/更新配置
   sh others/scripts/helper.sh --grammar [方案名]      下载语言模型
+  sh others/scripts/helper.sh --rerank [目标目录]     下载 ONNX 神经重排模型（chinese-ime-tiny-rerank）
   sh others/scripts/helper.sh --version               查看当前版本（网络失败时显示本地记录）
 可用 RIME_DIR 指定用户目录，RIME_REPO / RIME_BRANCH 指定来源（默认 LIPiston/rime-lince / main）。
+可用 RIME_RERANK_DIR 指定重排模型目录（默认 ~/.local/share/rime-rerankd）。
 在线运行：
   curl -fsSL https://raw.githubusercontent.com/LIPiston/rime-lince/main/others/scripts/helper.sh | sh
 USAGE
@@ -387,18 +483,20 @@ main() {
   case "${1:-menu}" in
     --install|install|update) install_or_update ;;
     --grammar|grammar) download_model "${2:-}" ;;
+    --rerank|rerank) download_rerank_model "${2:-}" ;;
     --version|version) show_version ;;
     --help|-h|help) usage ;;
     menu)
       while :; do
-        printf '\nRime 配置助手\n1. 安装/更新\n2. 下载语言模型\n3. 当前版本\n0. 退出\n'
+        printf '\nRime 配置助手\n1. 安装/更新\n2. 下载语言模型\n3. 下载 ONNX 重排模型\n4. 当前版本\n0. 退出\n'
         choice=$(prompt '请选择操作: ' '') || fail '未读取到菜单选项。'
         case "$choice" in
           1) install_or_update ;;
           2) download_model ;;
-          3) show_version ;;
+          3) download_rerank_model ;;
+          4) show_version ;;
           0) break ;;
-          *) printf '请输入 0、1、2 或 3。\n' ;;
+          *) printf '请输入 0、1、2、3 或 4。\n' ;;
         esac
       done ;;
     *) usage; exit 1 ;;
