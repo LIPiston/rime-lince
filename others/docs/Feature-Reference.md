@@ -117,7 +117,14 @@ patch:
 
 拆字按词典收录的部件读法输入，不是任意描述字形。部分不成字部件使用约定读法，例如氵按 `shui`、宀按 `bao`、扌可按 `shou`；具体拆法参考[拆字词典](../../radical_pinyin.dict.yaml)及其文件头说明。反查候选会尽可能标出主拼音词库中的读音。
 
-双拼中的前缀仍是 `uU`。自然码和小鹤的部件编码取决于已部署的[部件拆字方案](../../radical_pinyin.schema.yaml)：仓库默认选择全拼规则，所以默认仍按上面的部件全拼输入；若已按自己的双拼方式配置拆字方案，就使用相应编码。首道通过独立依赖自动加载首道拆字规则，例如 `uUevevev` → 淼，``hu`ev`` 可按水部件筛选「湖」。
+双拼中的前缀仍是 `uU`。自然码、小鹤和首道已各自通过独立依赖自动加载对应的双拼拆字 prism（共用同一份[部件拆字词典](../../radical_pinyin.dict.yaml)），无需手动修改全局拆字方案：
+
+| 方案 | 依赖方案 ID | 淼（三水） | 湖（`hu` + 水辅码） |
+| --- | --- | --- | --- |
+| 全拼 | `radical_pinyin` | `uUshuishuishui` | ``hu`shui`` |
+| 自然码双拼 | `radical_pinyin_double_pinyin` | `uUuvuvuv` | ``hu`uv`` |
+| 小鹤双拼 | `radical_pinyin_flypy` | `uUuvuvuv` | ``hu`uv`` |
+| 首道双拼 | `radical_pinyin_shoudao` | `uUevevev` | ``hu`ev`` |
 
 ## 首道双拼
 

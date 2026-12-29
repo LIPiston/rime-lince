@@ -10,7 +10,7 @@
 #
 # 目前配置中有个别功能仍然是全拼拼写，不能自动适配，所以需要手动修改一下：
 # - 英文中部分符号的派生规则：在英文方案文件 melt_eng.schema.yaml > speller > algebra 修改为对应的双拼拼写运算
-# - 部件拆字的拼写规则：在部件拆字方案 radical_pinyin.schema.yaml > speller > algebra 修改为对应的双拼拼写运算
+# 部件拆字已通过 radical_pinyin_flypy 独立 prism 自动适配小鹤双拼。
 # 打个补丁一劳永逸，补丁写法参考 [常见问题](https://github.com/iDvel/rime-ice/issues/133) 或 others/patch_examples/ 文件夹
 
 
@@ -26,8 +26,8 @@ schema:
     猞猁拼音 - 小鹤双拼
     https://github.com/LIPiston/rime-lince
   dependencies:
-    - melt_eng        # 英文输入，作为次翻译器挂载到拼音方案
-    - radical_pinyin  # 部件拆字，反查及辅码
+    - melt_eng              # 英文输入，作为次翻译器挂载到拼音方案
+    - radical_pinyin_flypy  # 部件拆字，反查及辅码（小鹤专用 prism）
 
 
 # 开关
@@ -99,7 +99,7 @@ engine:
     - lua_filter@*reduce_english_filter             # 降低部分英语单词在候选项的位置
     - simplifier@emoji                              # Emoji
     - simplifier@traditionalize                     # 简繁切换
-    - lua_filter@*search@radical_pinyin             # 部件拆字辅码
+    - lua_filter@*search@radical_pinyin_flypy             # 部件拆字辅码
     - uniquifier                                    # 去重
 
 
@@ -289,6 +289,7 @@ punctuator:
 radical_lookup:
   tag: radical_lookup
   dictionary: radical_pinyin
+  prism: radical_pinyin_flypy
   enable_user_dict: false
   prefix: "uU"  # 反查前缀（反查时前缀会消失影响打英文所以设定为两个字母，或可改成一个非字母符号），与 recognizer/patterns/radical_lookup 匹配
   tips: "  〔拆字〕"

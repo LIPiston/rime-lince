@@ -1,0 +1,19 @@
+# Rime schema
+# 小鹤双拼专用拆字 prism，不改变其他方案共用的拆字输入规则。
+__include: radical_pinyin.schema.yaml:/
+
+schema:
+  schema_id: radical_pinyin_flypy
+  name: 部件拆字 | 小鹤双拼
+  version: "1"
+  language: zh
+  author: LIPiston, Mirtle
+  description: 小鹤双拼的部件拆字与辅码，继承 radical_pinyin 词库。
+
+speller:
+  algebra:
+    __include: radical_pinyin.schema.yaml:/algebra_double_pinyin_flypy
+
+translator:
+  dictionary: radical_pinyin
+  prism: radical_pinyin_flypy

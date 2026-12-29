@@ -73,7 +73,7 @@ CPD 每次下载完整的 Fcitx 上游词库，使用 `libime_pinyindict` 解码
 ## 输入方案与配置
 
 - `*.schema.yaml`：输入方案，定义拼写规则、翻译器、过滤器和词库引用。
-- 默认维护全拼、自然码双拼、小鹤双拼、首道双拼和九键方案。三种双拼各自维护完整的开关、引擎、翻译器和拼写等配置，不继承其他中文主方案；`melt_eng_shoudao.schema.yaml` 和 `radical_pinyin_shoudao.schema.yaml` 是自动加载的依赖，为首道单独编译 prism，不列入主方案菜单。微软、智能 ABC、搜狗、紫光和拼音加加双拼以及各自的中英混输码表已移除，不再维护；上游同步也会保留这些码表的删除。
+- 默认维护全拼、自然码双拼、小鹤双拼、首道双拼和九键方案。三种双拼各自维护完整的开关、引擎、翻译器和拼写等配置，不继承其他中文主方案；`radical_pinyin_double_pinyin.schema.yaml`、`radical_pinyin_flypy.schema.yaml` 和 `radical_pinyin_shoudao.schema.yaml` 以及 `melt_eng_shoudao.schema.yaml` 是自动加载的依赖，为对应双拼方案单独编译 prism，不列入主方案菜单。微软、智能 ABC、搜狗、紫光和拼音加加双拼以及各自的中英混输码表已移除，不再维护；上游同步也会保留这些码表的删除。
 - `*.dict.yaml`：方案引用的主词典文件，通常在文件头列出词库源文件。格式遵循仓库既有写法，与标准 YAML 略有不同。
 - `default.yaml`：全局默认设置，包括启用方案和通用行为。
 - `weasel.yaml`：小狼毫配置。

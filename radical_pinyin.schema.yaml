@@ -36,11 +36,9 @@ speller:
   alphabet: "abcdefghijklmnopqrstuvwxyz;"
   delimiter: " '"
   algebra:
-    # 根据当前所用拼音方案选择 __include 的值
+    # 默认供全拼方案使用；自然码、小鹤和首道分别由 radical_pinyin_double_pinyin、
+    # radical_pinyin_flypy 和 radical_pinyin_shoudao 独立派生，无需修改此处。
     __include: algebra_lince                       # 全拼
-    # __include: algebra_double_pinyin                # 自然码双拼
-    # __include: algebra_double_pinyin_flypy          # 小鹤双拼
-    # 首道由 radical_pinyin_shoudao 独立派生，无需修改此处。
 
 translator:
   dictionary: radical_pinyin
