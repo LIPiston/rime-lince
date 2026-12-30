@@ -1,0 +1,23 @@
+# Rime dictionary
+# encoding: utf-8
+#
+# ------- 特别收录 -------
+#
+# 个人自定义词条（朋友名字、项目名称等）
+# 格式：词条、编码、词频，用 Tab 分隔；名称中的空格不写入编码，词频默认 100。
+#
+---
+name: sth-special
+version: "2026-12-30"
+sort: by_weight
+...
+
+Aliment	Aliment	100
+Conium	Conium	100
+CoroutineMC	CoroutineMC	100
+Kalmia	Kalmia	100
+Neko	Neko	100
+Ovatoxin	Ovatoxin	100
+Oxype	Oxype	100
+Sepals	Sepals	100
+草awa	caoawa	100
