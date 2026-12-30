@@ -8,48 +8,220 @@
 #
 ---
 name: software
-version: "2026-12-20"
+version: "2026-12-30"
 sort: by_weight
 ...
 
-Audacity	Audacity	100
+Ableton Live	AbletonLive	100
+AFFiNE	AFFiNE	100
+Affinity Designer	AffinityDesigner	100
+Affinity Photo	AffinityPhoto	100
+Affinity Publisher	AffinityPublisher	100
+Alfred	Alfred	100
+Android Studio	AndroidStudio	100
+Anki	Anki	100
+AnyDesk	AnyDesk	100
+Anytype	Anytype	100
+Apifox	Apifox	100
+Ardour	Ardour	100
+aria2	aria2	100
 Aseprite	Aseprite	100
+ATLauncher	ATLauncher	100
+Audacity	Audacity	100
+Audiobookshelf	Audiobookshelf	100
 balenaEtcher	balenaEtcher	100
+Bambu Studio	BambuStudio	100
+BandiView	BandiView	100
+Battle.net	Battle.net	100
+Bazzite	Bazzite	100
+BBDown	BBDown	100
+Beekeeper Studio	BeekeeperStudio	100
+Blender	Blender	100
 Brave Browser	BraveBrowser	100
+Bruno	Bruno	100
+Btop	Btop	100
+Caddy	Caddy	100
+Chiaki	Chiaki	100
+Clash Nyanpasu	ClashNyanpasu	100
+Clonezilla	Clonezilla	100
+Cloudflared	Cloudflared	100
+Conda	Conda	100
+Coolify	Coolify	100
+Cura	Cura	100
+CurseForge	CurseForge	100
 DaVinci Resolve	DaVinciResolve	100
 Deluge	Deluge	100
+Deno	Deno	100
+DingTalk	DingTalk	100
+Docker	Docker	100
+Dockge	Dockge	100
 Dolphin Emulator	DolphinEmulator	100
+DownKyi	DownKyi	100
+Draw.io	Draw.io	100
+EA App	EAApp	100
+Emacs	Emacs	100
+Emby	Emby	100
 Etcher	Etcher	100
+eza	eza	100
+Fastfetch	Fastfetch	100
+Feishu	Feishu	100
 FileZilla	FileZilla	100
+FinalShell	FinalShell	100
+FL Studio	FLStudio	100
+FlClash	FlClash	100
+Flow Launcher	FlowLauncher	100
+foobar2000	foobar2000	100
+Free Download Manager	FreeDownloadManager	100
 FreeCAD	FreeCAD	100
+fzf	fzf	100
+GarageBand	GarageBand	100
 Geany	Geany	100
+GeoGebra	GeoGebra	100
+GIMP	GIMP	100
+GitHub Desktop	GitHubDesktop	100
+GitKraken	GitKraken	100
+GOG Galaxy	GOGGalaxy	100
+GOverlay	GOverlay	100
+GParted	GParted	100
+Gradle	Gradle	100
+HAProxy	HAProxy	100
+HeidiSQL	HeidiSQL	100
+Helix	Helix	100
 Heroic Games Launcher	HeroicGamesLauncher	100
+Hiddify	Hiddify	100
+Home Assistant	HomeAssistant	100
+Hoppscotch	Hoppscotch	100
+Htop	Htop	100
+Hyprland	Hyprland	100
+ImageMagick	ImageMagick	100
+Immich	Immich	100
 Inkscape	Inkscape	100
+IrfanView	IrfanView	100
+Jellyfin	Jellyfin	100
+Jupyter	Jupyter	100
+JupyterLab	JupyterLab	100
+Karing	Karing	100
+KDE Connect	KDEConnect	100
+Kdenlive	Kdenlive	100
+Kibana	Kibana	100
 KiCad	KiCad	100
+Kodi	Kodi	100
 Konsole	Konsole	100
 Krita	Krita	100
+Lazydocker	Lazydocker	100
+Lazygit	Lazygit	100
+LICEcap	LICEcap	100
+Lightroom	Lightroom	100
+Listary	Listary	100
+LMMS	LMMS	100
+LocalSend	LocalSend	100
+Logic Pro	LogicPro	100
+Logstash	Logstash	100
 Lutris	Lutris	100
+MangoHud	MangoHud	100
+Mattermost	Mattermost	100
 Meld	Meld	100
+Mihomo Party	MihomoParty	100
+MiKTeX	MiKTeX	100
+Mockoon	Mockoon	100
+Modrinth	Modrinth	100
+mpv	mpv	100
 Mullvad VPN	MullvadVPN	100
+MultiMC	MultiMC	100
+MuseScore	MuseScore	100
+NanaZip	NanaZip	100
+Nautilus	Nautilus	100
+Navidrome	Navidrome	100
+NekoBox	NekoBox	100
+Nekoray	Nekoray	100
+Neofetch	Neofetch	100
+Nextcloud	Nextcloud	100
+Nginx	Nginx	100
+Notion Calendar	NotionCalendar	100
+Nushell	Nushell	100
 OBS	OBS	100
 OBS Studio	OBSStudio	100
+Obsidian	Obsidian	100
+Okular	Okular	100
 ONLYOFFICE	ONLYOFFICE	100
+OpenSSH	OpenSSH	100
+OpenSSL	OpenSSL	100
+OpenVPN	OpenVPN	100
+OrcaSlicer	OrcaSlicer	100
+Overleaf	Overleaf	100
+Paperless-ngx	Paperless-ngx	100
+Parsec	Parsec	100
 PCSX2	PCSX2	100
+PeaZip	PeaZip	100
+Penpot	Penpot	100
+PicGo	PicGo	100
+PixPin	PixPin	100
+Playnite	Playnite	100
+PlayOnLinux	PlayOnLinux	100
+Plex	Plex	100
+Podman	Podman	100
+Portainer	Portainer	100
+PowerToys	PowerToys	100
+Premiere Pro	PremierePro	100
+Prism Launcher	PrismLauncher	100
+Proton Drive	ProtonDrive	100
+Proton Pass	ProtonPass	100
 Proton VPN	ProtonVPN	100
+Proxmox	Proxmox	100
+PrusaSlicer	PrusaSlicer	100
+QEMU	QEMU	100
+Redis Insight	RedisInsight	100
+RemNote	RemNote	100
 RetroArch	RetroArch	100
 rime	rime	100
 rime-lince	rime-lince	100
+Ripgrep	Ripgrep	100
+RStudio	RStudio	100
 Rufus	Rufus	100
 Ryujinx	Ryujinx	100
+ScreenToGif	ScreenToGif	100
 Scribus	Scribus	100
 Shotcut	Shotcut	100
 Signal Desktop	SignalDesktop	100
+SimpleScreenRecorder	SimpleScreenRecorder	100
+SiYuan	SiYuan	100
+SmartGit	SmartGit	100
+Snipaste	Snipaste	100
+SpaceSniffer	SpaceSniffer	100
+Spyder	Spyder	100
+Starship	Starship	100
 Stellarium	Stellarium	100
+Synology	Synology	100
+TeX Live	TeXLive	100
+Thunar	Thunar	100
+Thunderbird	Thunderbird	100
 Tor Browser	TorBrowser	100
+TreeSize	TreeSize	100
+Trilium	Trilium	100
+TrueNAS	TrueNAS	100
+Typst	Typst	100
+Ubisoft Connect	UbisoftConnect	100
 Unity Hub	UnityHub	100
+Unraid	Unraid	100
 Unreal Engine	UnrealEngine	100
+Uptime Kuma	UptimeKuma	100
+Vencord	Vencord	100
+Ventoy	Ventoy	100
+Vesktop	Vesktop	100
+Virt-Manager	Virt-Manager	100
 VLC	VLC	100
 VSCodium	VSCodium	100
+Waybar	Waybar	100
+WinDirStat	WinDirStat	100
+WinRAR	WinRAR	100
+WizTree	WizTree	100
+XnView	XnView	100
 Yakuake	Yakuake	100
+Yazi	Yazi	100
 YubiKey Manager	YubiKeyManager	100
 Zed	Zed	100
+Zellij	Zellij	100
+Zen Browser	ZenBrowser	100
+ZeroTier	ZeroTier	100
+Zoxide	Zoxide	100
+Zulip	Zulip	100
