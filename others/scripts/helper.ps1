@@ -237,6 +237,7 @@ function Get-ModelDownload {
             $license = "GPL 第 3 版（上游仓库声明）；教师模型与语料保留各自条款"
             $licenseUrl = "https://raw.githubusercontent.com/LufsX/rime/01f2125a13f0d8feb22c2582d2e2582c133ba320/LICENSE"
             $licenseSha256 = "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+            $nonCollocationPenalty = -7
         }
         { $_ -in @("2", "3") } {
             if ($modelChoice -eq "2") {
@@ -255,6 +256,7 @@ function Get-ModelDownload {
             $licenseUrl = "https://raw.githubusercontent.com/lotem/rime-octagram-data/8ceef1b42eb77e86501382a52e85c309c0f2f04c/LICENSE"
             $licenseSha256 = "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768"
             $gplUrl = "https://www.gnu.org/licenses/gpl-3.0.txt"
+            $nonCollocationPenalty = -10
         }
         default { throw "无效的模型选项。" }
     }
@@ -276,6 +278,7 @@ function Get-ModelDownload {
         Name = $name; Url = $url; Filename = $filename; Sha256 = $sha256
         Origin = $origin; OriginalUrl = $originalUrl; License = $license
         LicenseUrl = $licenseUrl; LicenseSha256 = $licenseSha256; GplUrl = $gplUrl
+        NonCollocationPenalty = $nonCollocationPenalty
     }
 }
 
@@ -334,7 +337,7 @@ function Download-Model {
         if ($correction -match '^(y|yes)$') { $lines += '  "translator/enable_correction": true' }
         $lines += @(
             "  grammar:", "    language: $language", "    collocation_max_length: 6", "    collocation_min_length: 3",
-            "    collocation_penalty: -14", "    non_collocation_penalty: -6", "    weak_collocation_penalty: -100",
+            "    collocation_penalty: -14", "    non_collocation_penalty: $($model.NonCollocationPenalty)", "    weak_collocation_penalty: -100",
             "    rear_penalty: -20", "  translator/contextual_suggestions: $contextualValue", "  translator/max_homophones: 8", "  translator/max_homographs: 8"
         )
         $custom = Join-Path $RimeDir "$targetSchema.custom.yaml"

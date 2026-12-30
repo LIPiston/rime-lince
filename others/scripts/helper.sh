@@ -429,6 +429,7 @@ choose_model_source() {
       MODEL_LICENSE='GPL 第 3 版（上游仓库声明）；教师模型与语料保留各自条款'
       MODEL_LICENSE_URL='https://raw.githubusercontent.com/LufsX/rime/01f2125a13f0d8feb22c2582d2e2582c133ba320/LICENSE'
       MODEL_LICENSE_SHA256='3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986'
+      MODEL_NON_COLLOCATION_PENALTY='-7'
       ;;
     2|3)
       if [ "$model_choice" = 2 ]; then
@@ -446,6 +447,7 @@ choose_model_source() {
       MODEL_LICENSE_URL='https://raw.githubusercontent.com/lotem/rime-octagram-data/8ceef1b42eb77e86501382a52e85c309c0f2f04c/LICENSE'
       MODEL_LICENSE_SHA256='da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768'
       MODEL_GPL_URL='https://www.gnu.org/licenses/gpl-3.0.txt'
+      MODEL_NON_COLLOCATION_PENALTY='-10'
       ;;
     *) fail '无效的模型选项。' ;;
   esac
@@ -507,7 +509,7 @@ download_model() {
     collocation_max_length: 6
     collocation_min_length: 3
     collocation_penalty: -14
-    non_collocation_penalty: -6
+    non_collocation_penalty: ${MODEL_NON_COLLOCATION_PENALTY}
     weak_collocation_penalty: -100
     rear_penalty: -20
   translator/contextual_suggestions: $contextual
