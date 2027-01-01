@@ -17,6 +17,7 @@
 - [萌娘百科词库](https://github.com/outloudvi/mw2fcitx)
 - 自动更新的 [Minecraft 词库](https://github.com/LIPiston/fcitx5-pinyin-minecraft)
 - 小狼毫配有 macOS、Windows 10/11 和微信键盘风格主题，来源与作者见[致谢与许可：皮肤与配色](others/docs/Credits.md#皮肤与配色)
+- 鼠须管可选 macOS Liquid Glass 横向候选栏主题，安装方法见[安装指南](others/docs/Installation.md#鼠须管-macos-liquid-glass-主题)
 
 ## 许可
 
