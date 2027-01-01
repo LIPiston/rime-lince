@@ -8,6 +8,7 @@
 - [从旧 ID 迁移](#从旧-id-迁移)
   - [启用首道双拼](#启用首道双拼)
 - [安装](#安装)
+  - [鼠须管 macOS Liquid Glass 主题](#鼠须管-macos-liquid-glass-主题)
   - [helper 在线安装与更新](#helper-在线安装与更新)
     - [指定操作](#指定操作)
     - [语言模型](#语言模型)
@@ -135,6 +136,20 @@ if ($LASTEXITCODE -ne 0) { throw "Rime 同步失败" }
 
 > [!IMPORTANT]
 > 本项目维护手动、helper、Plum 安装方式。其余方式由社区维护，如遇问题，请在本项目 issue 中反馈。
+
+### 鼠须管 macOS Liquid Glass 主题
+
+仓库提供适用于鼠须管的横向候选栏主题，包含浅色和深色配色、半透明背景及全圆角候选样式。此主题通过个人补丁安装，不会改动输入方案或词库。
+
+1. 备份 `~/Library/Rime/squirrel.custom.yaml`。如果文件已存在，先把其中自己的设置保留并合并，不要直接覆盖。
+2. 将 [`squirrel.custom.yaml`](../themes/squirrel.custom.yaml) 复制到 `~/Library/Rime/squirrel.custom.yaml`。
+3. 在菜单栏鼠须管菜单中选择「重新部署」，或在终端运行：
+
+   ```bash
+   "/Library/Input Methods/Squirrel.app/Contents/MacOS/Squirrel" --reload
+   ```
+
+主题用 `style/color_scheme` 与 `style/color_scheme_dark` 随系统外观切换。要恢复原样，可从备份还原 `squirrel.custom.yaml` 后再次重新部署。
 
 ### helper 在线安装与更新
 

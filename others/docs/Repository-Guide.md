@@ -78,6 +78,7 @@ CPD 每次下载完整的 Fcitx 上游词库，使用 `libime_pinyindict` 解码
 - `default.yaml`：全局默认设置，包括启用方案和通用行为。
 - `weasel.yaml`：小狼毫配置。
 - `squirrel.yaml`：鼠须管配置。
+- `others/themes/squirrel.custom.yaml`：可选的鼠须管 macOS Liquid Glass 个人主题模板；安装说明见[鼠须管主题](Installation.md#鼠须管-macos-liquid-glass-主题)。
 - `recipe.toml` 和 `recipe.yaml` 分别供 Plum 2 和旧版 Plum 完整安装。两份配方应包含相同的文件。Plum 2 将词库源文件放到 `source`，将 Lua、OpenCC、自定义短语和中英混输表放到 `assets`。
 - `symbols_v.yaml`、`symbols_caps_v.yaml` 等 `symbols*` 文件：控制 `v`/`V` 模式下的符号输入。
 - `custom_phrase.txt`：全拼自定义短语。
